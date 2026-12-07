@@ -1,0 +1,30 @@
+"use client";
+
+import React from "react";
+import { CalendarCheck2 } from "lucide-react";
+import { useBooking } from "@/components/booking/BookingProvider";
+
+interface BookTriggerButtonProps {
+  label?: string;
+  roomName?: string;
+  className?: string;
+}
+
+export function BookTriggerButton({
+  label = "Book Direct",
+  roomName,
+  className = "btn-shimmer inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#C9973E] px-6 text-sm font-bold text-[#0B2239] shadow-md hover:bg-[#d8a74e] active:scale-[0.98] transition cursor-pointer",
+}: BookTriggerButtonProps) {
+  const { openBookingSheet } = useBooking();
+
+  return (
+    <button
+      type="button"
+      onClick={() => openBookingSheet(roomName ? { roomName } : undefined)}
+      className={className}
+    >
+      <CalendarCheck2 className="h-4 w-4" />
+      {label}
+    </button>
+  );
+}

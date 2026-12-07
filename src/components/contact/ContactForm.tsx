@@ -1,0 +1,257 @@
+"use client";
+
+import React, { useState } from "react";
+import { CheckCircle2, MessageCircle, Phone, Send } from "lucide-react";
+import { HOTEL, ROOMS, getWhatsAppUrl } from "@/data/hotel";
+
+export function ContactForm() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [roomType, setRoomType] = useState(ROOMS[0].name);
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [guests, setGuests] = useState("2 Adults");
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [result, setResult] = useState<{
+    referenceId: string;
+    whatsappUrl: string;
+  } | null>(null);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    if (!name.trim() || phone.trim().length < 7) {
+      setError("Please enter your full name and a valid mobile number.");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          phone: phone.trim(),
+          roomType,
+          checkIn,
+          checkOut,
+          guests,
+          message: message.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setError(data.error || "Unable to submit right now. Please WhatsApp or Call.");
+      } else {
+        setResult({
+          referenceId: data.referenceId,
+          whatsappUrl: data.whatsappUrl,
+        });
+      }
+    } catch {
+      setError("Network error. Please call 083192 27897 or message on WhatsApp.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const instantWhatsapp = getWhatsAppUrl(
+    `Hello Hotel Dreamland Puri,\nName: ${name || "Guest"}\nPhone: ${phone || "Not shared"}\nRoom: ${roomType}\nCheck-in: ${checkIn || "Flexible"}\nCheck-out: ${checkOut || "Flexible"}\nGuests: ${guests}${message ? `\nMessage: ${message}` : ""}`
+  );
+
+  return (
+    <div className="rounded-3xl bg-white border border-[#E7E1D6] p-6 sm:p-8 shadow-sm">
+      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#0F6D72]">
+        Direct Booking & Inquiry Form
+      </p>
+      <h2 className="mt-1 font-display text-3xl font-bold text-[#0B2239]">
+        Send a Room or Event Inquiry
+      </h2>
+      <p className="mt-2 text-sm text-[#526273]">
+        Ask about 4th/5th floor sea-view availability, family multi-room group rates, early 9:00 AM check-in, or Bhubaneswar Airport shuttle pickup.
+      </p>
+
+      {result ? (
+        <div className="mt-6 rounded-2xl bg-[#FAF8F4] border border-[#E7E1D6] p-6 text-center space-y-4">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#0F6D72]/15 text-[#0F6D72]">
+            <CheckCircle2 className="h-7 w-7" />
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0F6D72]">
+              Reference: {result.referenceId}
+            </p>
+            <h3 className="mt-1 font-display text-2xl font-bold text-[#0B2239]">
+              Inquiry Received, {name}
+            </h3>
+            <p className="mt-2 text-sm text-[#526273]">
+              Tap below to send your inquiry straight to our reception desk on WhatsApp for immediate confirmation.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <a
+              href={result.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0F6D72] px-5 text-sm font-semibold text-white"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Confirm via WhatsApp
+            </a>
+            <button
+              type="button"
+              onClick={() => setResult(null)}
+              className="inline-flex h-11 items-center justify-center rounded-xl border border-[#E7E1D6] bg-white px-5 text-sm font-semibold text-[#0B2239] cursor-pointer"
+            >
+              Send Another Inquiry
+            </button>
+          </div>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
+                Guest Full Name *
+              </label>
+              <input
+                type="text"
+                required
+                placeholder="Your full name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
+                Mobile / WhatsApp Number *
+              </label>
+              <input
+                type="tel"
+                required
+                placeholder="+91 98XXXXXXXX"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
+                Preferred Room Type
+              </label>
+              <select
+                value={roomType}
+                onChange={(e) => setRoomType(e.target.value)}
+                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+              >
+                {ROOMS.map((r) => (
+                  <option key={r.slug} value={r.name}>
+                    {r.name}
+                  </option>
+                ))}
+                <option value="Sea-View Banquet / Conference Hall">
+                  Sea-View Banquet / Conference Hall
+                </option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
+                Number of Guests
+              </label>
+              <select
+                value={guests}
+                onChange={(e) => setGuests(e.target.value)}
+                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+              >
+                <option>1 Adult</option>
+                <option>2 Adults</option>
+                <option>2 Adults + 1 Child</option>
+                <option>3 Adults</option>
+                <option>4 Guests (Family)</option>
+                <option>5+ Guests (Group / Banquet)</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
+                Check-in Date
+              </label>
+              <input
+                type="date"
+                value={checkIn}
+                onChange={(e) => setCheckIn(e.target.value)}
+                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
+                Check-out Date
+              </label>
+              <input
+                type="date"
+                value={checkOut}
+                onChange={(e) => setCheckOut(e.target.value)}
+                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
+              Special Requests / Train Arrival Time
+            </label>
+            <textarea
+              rows={3}
+              placeholder="e.g., Need 4th/5th floor sea-view room, airport pickup, or early morning arrival..."
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              className="w-full rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] p-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+            />
+          </div>
+
+          {error ? (
+            <p className="rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-700">
+              {error}
+            </p>
+          ) : null}
+
+          <div className="flex flex-col sm:flex-row gap-3 pt-1">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="flex-1 h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0B2239] px-6 text-sm font-semibold text-white hover:bg-[#0F6D72] disabled:opacity-60 active:scale-[0.98] transition cursor-pointer"
+            >
+              <Send className="h-4 w-4 text-[#C9973E]" />
+              {submitting ? "Sending Inquiry..." : "Submit Direct Inquiry"}
+            </button>
+
+            <a
+              href={instantWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#0F6D72] px-5 text-sm font-semibold text-white hover:bg-[#138086] active:scale-[0.98] transition"
+            >
+              <MessageCircle className="h-4 w-4" />
+              WhatsApp Desk
+            </a>
+
+            <a
+              href={HOTEL.phoneHref}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-[#E7E1D6] bg-[#FAF8F4] px-5 text-sm font-semibold text-[#0B2239] hover:border-[#0B2239] active:scale-[0.98] transition"
+            >
+              <Phone className="h-4 w-4 text-[#C9973E]" />
+              Call
+            </a>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+}

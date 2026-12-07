@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+:root {
+  --bg-sand: #faf8f4;
+  --surface: #ffffff;
+  --navy: #0b2239;
+  --teal: #0f6d72;
+  --gold: #c9973e;
+  --ink: #12202e;
+  --muted: #526273;
+  --border-warm: #e7e1d6;
+}
+
+@theme inline {
+  --color-background: var(--bg-sand);
+  --color-foreground: var(--ink);
+  --color-navy: var(--navy);
+  --color-teal: var(--teal);
+  --color-gold: var(--gold);
+  --color-muted: var(--muted);
+  --color-border: var(--border-warm);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-sand);
+  color: var(--ink);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Hide scrollbars on horizontal native-like snap carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Native Android Material-style sheet animation */
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Slow cinematic Ken Burns motion for vivid hero showcase */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Ambient coastal aura pulse */
+@keyframes auraPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.08);
+  }
+}
+
+.animate-aura {
+  animation: auraPulse 9s ease-in-out infinite;
+}
+
+/* Dual-layer coastal wave motion */
+@keyframes waveDrift {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-3%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes waveDriftReverse {
+  0% {
+    transform: translateX(-3%);
+  }
+  50% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-3%);
+  }
+}
+
+.animate-wave-slow {
+  animation: waveDrift 14s ease-in-out infinite;
+}
+
+.animate-wave-reverse {
+  animation: waveDriftReverse 10s ease-in-out infinite;
+}
+
+/* Metallic button shimmer */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  transition: none;
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmerSweep 0.85s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-aura,
+  .animate-wave-slow,
+  .animate-wave-reverse {
+    animation: none !important;
+  }
+}
