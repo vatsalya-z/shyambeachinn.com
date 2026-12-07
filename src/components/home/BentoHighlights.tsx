@@ -1,0 +1,179 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, MapPin, Star, Utensils, Waves } from "lucide-react";
+import {
+  AnimatedCounter,
+  InteractiveCard,
+  Reveal,
+} from "@/components/motion/MotionPrimitives";
+import { HOTEL } from "@/data/hotel";
+
+export function BentoHighlights() {
+  return (
+    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6D72]">
+            The Dreamland Distinction
+          </p>
+          <h2 className="mt-1 font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-[#0B2239] leading-tight">
+            Where Sacred Puri Meets the Quiet Bay
+          </h2>
+        </div>
+        <Link
+          href="/about"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F6D72] hover:text-[#0B2239] transition shrink-0"
+        >
+          Property Fact Sheet &amp; Amenities
+          <ArrowUpRight className="h-4 w-4" />
+        </Link>
+      </Reveal>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        {/* LEFT TALL VISUAL BENTO (5 cols) */}
+        <Reveal direction="left" className="lg:col-span-5">
+          <InteractiveCard className="group relative h-[320px] sm:h-[380px] lg:h-full lg:min-h-[410px] overflow-hidden rounded-3xl border border-[#E7E1D6] bg-[#0B2239]">
+            <Image
+              src="/images/views/balcony-sea-view.jpg"
+              alt="Balcony view of Golden Beach and Bay of Bengal from Hotel Dreamland Puri"
+              fill
+              sizes="(max-width: 1024px) 95vw, 42vw"
+              className="object-cover transition duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#071829]/95 via-[#071829]/30 to-transparent" />
+            <div className="absolute top-4 left-4">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 backdrop-blur-xs px-3 py-1 text-[11px] font-bold text-[#0B2239]">
+                <Waves className="h-3.5 w-3.5 text-[#0F6D72]" />
+                0 m Across Golden Beach
+              </span>
+            </div>
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white space-y-1.5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C9973E]">
+                Baliapanda Seafront · Near Puri Lighthouse
+              </p>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold leading-snug">
+                Peaceful, Less-Crowded Beachfront Right Outside
+              </h3>
+              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                Cross New Marine Drive Road straight onto clean sands while staying 5–7 minutes from bustling Swargadwar.
+              </p>
+            </div>
+          </InteractiveCard>
+        </Reveal>
+
+        {/* RIGHT 7-COL STACK */}
+        <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
+          {/* TOP METRICS NAVY BANNER */}
+          <Reveal direction="right">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071829] via-[#0B2239] to-[#0E334F] p-5 sm:p-7 text-white border border-white/10 shadow-md">
+              <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#C9973E]/20 blur-2xl" />
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
+                <div className="space-y-1">
+                  <p className="text-[11px] uppercase tracking-wider text-white/65 flex items-center gap-1">
+                    <Star className="h-3 w-3 fill-[#C9973E] text-[#C9973E]" />
+                    Google Rating
+                  </p>
+                  <p className="font-display text-3xl sm:text-4xl font-bold text-[#C9973E]">
+                    <AnimatedCounter target={HOTEL.rating.value} decimals={1} />
+                    <span className="text-base font-sans text-white/70">/5</span>
+                  </p>
+                  <p className="text-[11px] text-white/75">
+                    <AnimatedCounter target={HOTEL.rating.count} /> Reviews
+                  </p>
+                </div>
+
+                <div className="space-y-1">
+                  <p className="text-[11px] uppercase tracking-wider text-white/65 flex items-center gap-1">
+                    <MapPin className="h-3 w-3 text-[#5EEAD4]" />
+                    Jagannath Temple
+                  </p>
+                  <p className="font-display text-3xl sm:text-4xl font-bold text-white">
+                    <AnimatedCounter target={3} />{" "}
+                    <span className="text-base font-sans font-semibold text-[#5EEAD4]">km</span>
+                  </p>
+                  <p className="text-[11px] text-white/75">10–12 min auto</p>
+                </div>
+
+                <div className="space-y-1">
+                  <p className="text-[11px] uppercase tracking-wider text-white/65">
+                    Puri Railway Stn
+                  </p>
+                  <p className="font-display text-3xl sm:text-4xl font-bold text-white">
+                    <AnimatedCounter target={5} />{" "}
+                    <span className="text-base font-sans font-semibold text-[#5EEAD4]">km</span>
+                  </p>
+                  <p className="text-[11px] text-white/75">15 min drive</p>
+                </div>
+
+                <div className="space-y-1">
+                  <p className="text-[11px] uppercase tracking-wider text-white/65">
+                    Direct Rooms
+                  </p>
+                  <p className="font-display text-3xl sm:text-4xl font-bold text-[#E7B75F]">
+                    <AnimatedCounter target={2999} prefix="₹" />
+                  </p>
+                  <p className="text-[11px] text-white/75">9 AM Check-in</p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* BOTTOM TWO VISUAL TILES */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 flex-1">
+            <Reveal delay={0.08}>
+              <InteractiveCard className="group relative h-[220px] sm:h-full sm:min-h-[215px] overflow-hidden rounded-3xl border border-[#E7E1D6] bg-[#0B2239]">
+                <Image
+                  src="/images/dining/bengali-thali.jpg"
+                  alt="Authentic Bengali Thali at Bay View Multicuisine Restaurant"
+                  fill
+                  sizes="(max-width: 768px) 94vw, 28vw"
+                  className="object-cover transition duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071829]/92 via-[#071829]/25 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#C9973E]">
+                    <Utensils className="h-3 w-3" />
+                    Bay View Restaurant
+                  </span>
+                  <h3 className="mt-0.5 font-display text-xl sm:text-2xl font-bold">
+                    Authentic Bengali Cuisine
+                  </h3>
+                  <p className="mt-1 text-xs text-white/80">
+                    Steamed rice, fish curry, aloo posto &amp; breakfast spread
+                  </p>
+                </div>
+              </InteractiveCard>
+            </Reveal>
+
+            <Reveal delay={0.14}>
+              <InteractiveCard className="group relative h-[220px] sm:h-full sm:min-h-[215px] overflow-hidden rounded-3xl border border-[#E7E1D6] bg-[#0B2239]">
+                <Image
+                  src="/images/amenities/banquet-hall.jpg"
+                  alt="Sea-View Banquet and Conference Hall at Hotel Dreamland Puri"
+                  fill
+                  sizes="(max-width: 768px) 94vw, 28vw"
+                  className="object-cover transition duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071829]/92 via-[#071829]/25 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
+                  <span className="inline-block text-[10px] font-semibold uppercase tracking-wider text-[#5EEAD4]">
+                    Events &amp; Gatherings
+                  </span>
+                  <h3 className="mt-0.5 font-display text-xl sm:text-2xl font-bold">
+                    AC Sea-View Banquet Hall
+                  </h3>
+                  <p className="mt-1 text-xs text-white/80">
+                    Panoramic Bay of Bengal windows for family functions
+                  </p>
+                </div>
+              </InteractiveCard>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
