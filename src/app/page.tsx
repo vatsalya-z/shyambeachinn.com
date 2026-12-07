@@ -2,17 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Bell,
-  Car,
-  CheckCircle2,
-  ExternalLink,
-  MapPin,
-  Sparkles,
-  Star,
-  Utensils,
-  Waves,
-  Wind,
-} from "lucide-react";
+  FaCar,
+  FaCheckCircle,
+  FaConciergeBell,
+  FaCrown,
+  FaSnowflake,
+  FaStar,
+  FaUmbrellaBeach,
+} from "react-icons/fa";
+import { IoLocationSharp, IoOpenOutline, IoRestaurant } from "react-icons/io5";
 import {
   AMENITIES,
   DINING_HIGHLIGHTS,
@@ -27,10 +25,14 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { BentoHighlights } from "@/components/home/BentoHighlights";
 import { SignatureRoomsShowcase } from "@/components/home/SignatureRoomsShowcase";
 import {
+  AnimatedProgressBar,
+  CenterFocusBand,
+  ClipRevealImage,
+  EditorialHeadline,
+  HorizontalCardDeck,
   InteractiveCard,
+  ParallaxFrame,
   Reveal,
-  StaggerContainer,
-  StaggerItem,
 } from "@/components/motion/MotionPrimitives";
 import { BookTriggerButton } from "@/components/sections/BookTriggerButton";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
@@ -44,20 +46,43 @@ export const metadata: Metadata = {
 };
 
 function AmenityIcon({ name }: { name: string }) {
-  const cls = "h-5 w-5 text-[#0F6D72]";
   switch (name) {
     case "waves":
-      return <Waves className={cls} />;
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-[#0284C7]">
+          <FaUmbrellaBeach className="h-4 w-4" />
+        </span>
+      );
     case "utensils":
-      return <Utensils className={cls} />;
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-[#EA580C]">
+          <IoRestaurant className="h-4 w-4" />
+        </span>
+      );
     case "wind":
-      return <Wind className={cls} />;
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-[#0891B2]">
+          <FaSnowflake className="h-4 w-4" />
+        </span>
+      );
     case "sparkles":
-      return <Sparkles className={cls} />;
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-[#D97706]">
+          <FaCrown className="h-4 w-4" />
+        </span>
+      );
     case "car":
-      return <Car className={cls} />;
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-[#4F46E5]">
+          <FaCar className="h-4 w-4" />
+        </span>
+      );
     default:
-      return <Bell className={cls} />;
+      return (
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#0F6D72]">
+          <FaConciergeBell className="h-4 w-4" />
+        </span>
+      );
   }
 }
 
@@ -89,18 +114,20 @@ export default function HomePage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <Reveal direction="left" className="lg:col-span-5 space-y-5">
+            <Reveal direction="left" className="lg:col-span-5 space-y-5 text-center lg:text-left">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C9973E]">
                 In-House Culinary Signature
               </p>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight">
-                {HOTEL.restaurantName}
+                <EditorialHeadline
+                  segments={[{ text: HOTEL.restaurantName }]}
+                />
               </h2>
               <p className="text-sm sm:text-base text-white/80 leading-relaxed">
                 Praised across Google reviews for authentic, hygienic Bengali homestyle thalis — steaming basmati rice, jhuri aloo bhaja, aloo posto, fresh coastal fish curry, crispy South Indian dosas, morning puris, and open-air patio dining.
               </p>
 
-              <div className="flex flex-wrap gap-2 pt-1">
+              <div className="flex flex-wrap justify-center lg:justify-start gap-2 pt-1">
                 {[
                   "Authentic Bengali Thali",
                   "Coastal Fish Curry",
@@ -117,121 +144,156 @@ export default function HomePage() {
                 ))}
               </div>
 
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="hidden lg:flex flex-wrap gap-3 pt-2">
                 <BookTriggerButton label="Inquire Stay + Dining" />
                 <Link
                   href="/gallery"
-                  className="inline-flex h-12 items-center gap-2 rounded-2xl bg-white/10 border border-white/20 px-5 text-sm font-semibold text-white hover:bg-white/20 transition"
+                  className="inline-flex h-12 items-center gap-2 rounded-2xl bg-white/10 border border-white/20 px-5 text-sm font-semibold text-white hover:bg-white/20 hover:-translate-y-0.5 transition"
                 >
                   Explore Dining Photos
                 </Link>
               </div>
             </Reveal>
 
-            <StaggerContainer className="lg:col-span-7 grid grid-cols-2 gap-3.5 sm:gap-4">
+            <HorizontalCardDeck
+              direction="alternate"
+              stagger={0.09}
+              className="lg:col-span-7 grid grid-cols-2 gap-3.5 sm:gap-4"
+            >
               {DINING_HIGHLIGHTS.map((dish) => (
-                <StaggerItem key={dish.title}>
-                  <InteractiveCard className="group overflow-hidden rounded-2xl bg-white/8 backdrop-blur-md border border-white/12 hover:border-[#C9973E]/60 transition">
-                    <div className="relative aspect-[4/3] overflow-hidden">
-                      <Image
-                        src={dish.image}
-                        alt={dish.title}
-                        fill
-                        sizes="(max-width: 768px) 46vw, 28vw"
-                        className="object-cover transition duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="p-3.5 sm:p-4">
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-[#5EEAD4]">
-                        {dish.subtitle}
-                      </p>
-                      <h3 className="mt-0.5 font-display text-lg sm:text-xl font-bold text-white">
-                        {dish.title}
-                      </h3>
-                    </div>
-                  </InteractiveCard>
-                </StaggerItem>
+                <InteractiveCard
+                  key={dish.title}
+                  className="group overflow-hidden rounded-2xl bg-white/8 backdrop-blur-md border border-white/12 hover:border-[#C9973E]/60 hover:shadow-xl transition"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image
+                      src={dish.image}
+                      alt={dish.title}
+                      fill
+                      sizes="(max-width: 768px) 46vw, 28vw"
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-3.5 sm:p-4 transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#5EEAD4]">
+                      {dish.subtitle}
+                    </p>
+                    <h3 className="mt-0.5 font-display text-lg sm:text-xl font-bold text-white">
+                      {dish.title}
+                    </h3>
+                  </div>
+                </InteractiveCard>
               ))}
-            </StaggerContainer>
+            </HorizontalCardDeck>
+          </div>
+
+          {/* Mobile Centered Buttons Below Culinary Grid */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:hidden">
+            <BookTriggerButton label="Inquire Stay + Dining" />
+            <Link
+              href="/gallery"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-white/10 border border-white/20 px-5 text-sm font-semibold text-white hover:bg-white/20 transition"
+            >
+              Explore Dining Photos
+            </Link>
           </div>
         </div>
       </section>
 
       {/* 5. OVERLAPPING FACILITIES & HONEST AMENITIES */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 overflow-x-clip">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <Reveal direction="left" className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
-            <div className="col-span-2 relative aspect-[16/9] overflow-hidden rounded-3xl border border-[#E7E1D6] shadow-sm">
-              <Image
-                src="/images/amenities/reception-desk.jpg"
-                alt="Hotel Dreamland Puri 24/7 Reception & Travel Desk"
-                fill
-                sizes="(max-width: 1024px) 95vw, 48vw"
-                className="object-cover"
-              />
+          <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
+            <ClipRevealImage
+              wipe="bottom"
+              className="col-span-2 relative aspect-[16/9] overflow-hidden rounded-3xl border border-[#E7E1D6] shadow-sm group"
+            >
+              <ParallaxFrame speed={5} className="h-full w-full">
+                <Image
+                  src="/images/amenities/reception-desk.jpg"
+                  alt="Hotel Dreamland Puri 24/7 Reception & Travel Desk"
+                  fill
+                  sizes="(max-width: 1024px) 95vw, 48vw"
+                  className="object-cover transition duration-700 group-hover:scale-105"
+                />
+              </ParallaxFrame>
               <div className="absolute bottom-3 left-3 rounded-full bg-[#071829]/85 backdrop-blur-xs px-3.5 py-1 text-xs font-semibold text-white">
                 24/7 Reception &amp; Puri Travel Desk
               </div>
-            </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E7E1D6]">
+            </ClipRevealImage>
+            <ClipRevealImage
+              wipe="left"
+              delay={0.08}
+              className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E7E1D6] group"
+            >
               <Image
                 src="/images/amenities/lobby-beach-view.jpg"
                 alt="Ground floor lobby lounge overlooking Golden Beach"
                 fill
                 sizes="(max-width: 1024px) 46vw, 24vw"
-                className="object-cover"
+                className="object-cover transition duration-700 group-hover:scale-105"
               />
-            </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E7E1D6]">
+            </ClipRevealImage>
+            <ClipRevealImage
+              wipe="right"
+              delay={0.14}
+              className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E7E1D6] group"
+            >
               <Image
                 src="/images/exterior/restaurant-patio.jpg"
-                alt="Open-air wicker patio seating at Hotel Dreamland Puri"
+                alt="Bay View Multicuisine Restaurant frontage at Hotel Dreamland Puri"
                 fill
                 sizes="(max-width: 1024px) 46vw, 24vw"
-                className="object-cover"
+                className="object-cover transition duration-700 group-hover:scale-105"
               />
-            </div>
-          </Reveal>
+            </ClipRevealImage>
+          </div>
 
           <Reveal direction="right" className="lg:col-span-6 space-y-5">
-            <div>
+            <div className="text-center lg:text-left">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6D72]">
                 Guest Amenities &amp; Hospitality
               </p>
               <h2 className="mt-1 font-display text-3xl sm:text-4xl font-bold text-[#0B2239]">
-                Thoughtful Coastal Comforts, Zero Hidden Surprises
+                <EditorialHeadline
+                  segments={[
+                    { text: "Thoughtful Coastal Comforts, Zero Hidden Surprises" },
+                  ]}
+                />
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <HorizontalCardDeck
+              direction="right"
+              stagger={0.065}
+              className="grid grid-cols-2 gap-2.5 sm:gap-3.5"
+            >
               {AMENITIES.featured.map((item) => (
                 <InteractiveCard
                   key={item.title}
-                  className="rounded-2xl bg-white border border-[#E7E1D6] p-4 shadow-2xs hover:border-[#0F6D72]/50 transition"
+                  className="rounded-2xl bg-white border border-[#E7E1D6] p-3 md:p-4 shadow-2xs hover:border-[#0F6D72]/50 hover:shadow-md transition"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0F6D72]/10">
-                      <AmenityIcon name={item.icon} />
-                    </div>
-                    <h3 className="text-sm font-bold text-[#0B2239]">
+                  <div className="flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-2.5">
+                    <AmenityIcon name={item.icon} />
+                    <h3 className="text-xs md:text-sm font-bold text-[#0B2239] leading-snug">
                       {item.title}
                     </h3>
                   </div>
-                  <p className="mt-2 text-xs text-[#526273] leading-relaxed">
+                  <p className="mt-1.5 md:mt-2 text-[11px] md:text-xs text-[#526273] leading-relaxed line-clamp-3 md:line-clamp-none">
                     {item.detail}
                   </p>
                 </InteractiveCard>
               ))}
-            </div>
+            </HorizontalCardDeck>
 
-            <div className="rounded-2xl bg-white border border-[#E7E1D6] p-4 text-xs text-[#526273] flex flex-wrap items-center justify-between gap-3">
+            <div className="rounded-2xl bg-white border border-[#E7E1D6] p-4 text-xs text-[#526273] flex flex-col text-center md:flex-row md:text-left items-center justify-between gap-2.5 md:gap-3">
               <span>
                 <strong className="text-[#0B2239]">Transparent Policy:</strong>{" "}
                 Paid Wi-Fi &amp; paid breakfast; free open parking in front of the hotel.
               </span>
               <Link
                 href="/about"
-                className="font-semibold text-[#0F6D72] hover:underline"
+                className="font-semibold text-[#0F6D72] hover:underline shrink-0"
               >
                 Full Fact Sheet →
               </Link>
@@ -243,7 +305,7 @@ export default function HomePage() {
       {/* 6. GOOGLE REVIEWS WITH REAL RATING BREAKDOWN */}
       <section className="bg-white border-y border-[#E7E1D6] py-12 md:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 text-center md:text-left">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6D72]">
                 Verified Google Business Profile Reviews
@@ -257,17 +319,17 @@ export default function HomePage() {
               href={HOTEL.gmbUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F4] border border-[#E7E1D6] px-4 py-2 text-xs sm:text-sm font-semibold text-[#0B2239] hover:border-[#0F6D72] transition self-start"
+              className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#FAF8F4] border border-[#E7E1D6] px-4 py-2 text-xs sm:text-sm font-semibold text-[#0B2239] hover:border-[#0F6D72] transition"
             >
-              <Star className="h-4 w-4 fill-[#C9973E] text-[#C9973E]" />
+              <FaStar className="h-4 w-4 text-[#FBBC05]" />
               View on Google Maps
-              <ExternalLink className="h-3.5 w-3.5 text-[#526273]" />
+              <IoOpenOutline className="h-3.5 w-3.5 text-[#526273]" />
             </a>
           </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Rating Breakdown Card */}
-            <Reveal direction="left" className="lg:col-span-4 rounded-3xl bg-[#071829] text-white p-6 space-y-5 shadow-md">
+            <CenterFocusBand className="lg:col-span-4 rounded-3xl bg-[#071829] text-white p-6 space-y-5 shadow-md">
               <div className="flex items-end justify-between border-b border-white/15 pb-4">
                 <div>
                   <p className="text-xs uppercase tracking-wider text-white/65">
@@ -281,12 +343,12 @@ export default function HomePage() {
                 <div className="text-right">
                   <div className="flex items-center justify-end gap-0.5">
                     {[1, 2, 3, 4].map((i) => (
-                      <Star
+                      <FaStar
                         key={i}
-                        className="h-4 w-4 fill-[#C9973E] text-[#C9973E]"
+                        className="h-4 w-4 text-[#FBBC05]"
                       />
                     ))}
-                    <Star className="h-4 w-4 fill-[#C9973E]/50 text-[#C9973E]" />
+                    <FaStar className="h-4 w-4 text-[#FBBC05]/45" />
                   </div>
                   <p className="mt-1 text-xs text-white/75">
                     {HOTEL.rating.count.toLocaleString("en-IN")} total ratings
@@ -303,9 +365,9 @@ export default function HomePage() {
                         {row.stars} ★
                       </span>
                       <div className="flex-1 h-2 rounded-full bg-white/12 overflow-hidden">
-                        <div
+                        <AnimatedProgressBar
+                          percent={pct}
                           className="h-full rounded-full bg-gradient-to-r from-[#C9973E] to-[#E7B75F]"
-                          style={{ width: `${pct}%` }}
                         />
                       </div>
                       <span className="w-10 text-right text-white/70">
@@ -319,101 +381,136 @@ export default function HomePage() {
               <p className="text-[11px] text-white/70 leading-relaxed pt-1">
                 Guests highlight 4th &amp; 5th floor sea views, polite reception hospitality, and authentic Bengali meals.
               </p>
-            </Reveal>
+            </CenterFocusBand>
 
-            {/* Swipeable Quote Deck on Mobile, 2x2 Grid on Desktop */}
-            <div className="lg:col-span-8 flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible">
-              {REVIEWS.slice(0, 4).map((review, idx) => (
-                <Reveal
+            {/* Native 2x2 Grid on Mobile & Desktop */}
+            <HorizontalCardDeck
+              direction="converge"
+              stagger={0.08}
+              className="lg:col-span-8 grid grid-cols-2 gap-2.5 sm:gap-4"
+            >
+              {REVIEWS.slice(0, 4).map((review) => (
+                <InteractiveCard
                   key={review.author}
-                  delay={idx * 0.06}
-                  className="w-[84vw] sm:w-[68vw] md:w-auto shrink-0 snap-start"
+                  className="h-full flex flex-col justify-between rounded-2xl bg-[#FAF8F4] border border-[#E7E1D6] p-3 md:p-5 hover:border-[#C9973E]/60 hover:shadow-md transition"
                 >
-                  <article className="h-full flex flex-col justify-between rounded-2xl bg-[#FAF8F4] border border-[#E7E1D6] p-5 hover:border-[#C9973E]/60 transition">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-0.5">
-                          {Array.from({ length: review.rating }).map((_, i) => (
-                            <Star
-                              key={i}
-                              className="h-3.5 w-3.5 fill-[#C9973E] text-[#C9973E]"
-                            />
-                          ))}
-                        </div>
-                        <span className="text-[11px] text-[#526273]">
-                          {review.dateText}
-                        </span>
+                  <div>
+                    <div className="flex flex-col items-start gap-1 md:flex-row md:items-center md:justify-between md:gap-2">
+                      <div className="flex items-center gap-0.5">
+                        {Array.from({ length: review.rating }).map((_, i) => (
+                          <FaStar
+                            key={i}
+                            className="h-3 w-3 md:h-3.5 md:w-3.5 text-[#FBBC05]"
+                          />
+                        ))}
                       </div>
-                      <p className="mt-3 text-sm text-[#12202E] leading-relaxed">
-                        “{review.quote}”
+                      <span className="text-[10px] md:text-[11px] text-[#526273]">
+                        {review.dateText}
+                      </span>
+                    </div>
+                    <p className="mt-2 md:mt-3 text-xs md:text-sm text-[#12202E] leading-relaxed line-clamp-4 md:line-clamp-none">
+                      “{review.quote}”
+                    </p>
+                  </div>
+                  <div className="mt-3 md:mt-4 pt-2.5 md:pt-3 border-t border-[#E7E1D6] flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-[11px] md:text-xs font-bold text-[#0B2239] truncate">
+                        {review.author}
+                      </p>
+                      <p className="text-[10px] md:text-[11px] text-[#526273] truncate">
+                        {review.badge || review.tripType || "Verified Guest"}
                       </p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-[#E7E1D6] flex items-center justify-between gap-2">
-                      <div>
-                        <p className="text-xs font-bold text-[#0B2239]">
-                          {review.author}
-                        </p>
-                        <p className="text-[11px] text-[#526273]">
-                          {review.badge || review.tripType || "Verified Guest"}
-                        </p>
-                      </div>
-                      <CheckCircle2 className="h-4 w-4 text-[#0F6D72]" />
-                    </div>
-                  </article>
-                </Reveal>
+                    <FaCheckCircle className="h-3.5 w-3.5 md:h-4 md:w-4 text-[#16A34A] shrink-0" />
+                  </div>
+                </InteractiveCard>
               ))}
-            </div>
+            </HorizontalCardDeck>
+          </div>
+
+          {/* Mobile Centered Google Maps Button Below Reviews Section */}
+          <div className="mt-6 flex justify-center md:hidden">
+            <a
+              href={HOTEL.gmbUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FAF8F4] border border-[#E7E1D6] px-5 py-2.5 text-xs font-semibold text-[#0B2239] shadow-2xs active:scale-95 transition"
+            >
+              <FaStar className="h-3.5 w-3.5 text-[#FBBC05]" />
+              View on Google Maps
+              <IoOpenOutline className="h-3.5 w-3.5 text-[#526273]" />
+            </a>
           </div>
         </div>
       </section>
 
       {/* 7. PURI COASTAL JOURNEY (LANDMARKS) */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 overflow-x-clip">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 text-center md:text-left">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6D72]">
               Connected Coastal Address · {HOTEL.address.plusCode}
             </p>
             <h2 className="mt-1 font-display text-3xl sm:text-4xl font-bold text-[#0B2239]">
-              Your Puri Itinerary From Our Doorstep
+              <EditorialHeadline
+                segments={[{ text: "Your Puri Itinerary From Our Doorstep" }]}
+              />
             </h2>
           </div>
           <a
             href={HOTEL.directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F6D72] hover:text-[#0B2239] shrink-0"
+            className="hidden md:inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F6D72] hover:text-[#0B2239] shrink-0"
           >
-            <MapPin className="h-4 w-4" />
+            <IoLocationSharp className="h-4 w-4 text-[#EA4335]" />
             Open Google Directions
           </a>
         </Reveal>
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <HorizontalCardDeck
+          direction="left"
+          stagger={0.075}
+          className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4"
+        >
           {LANDMARKS.map((lm, i) => (
-            <StaggerItem key={lm.name}>
-              <InteractiveCard className="h-full rounded-2xl bg-white border border-[#E7E1D6] p-5 shadow-2xs hover:border-[#0F6D72]/45 transition">
-                <div className="flex items-start justify-between gap-2">
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#0B2239] text-[11px] font-bold text-[#C9973E]">
-                    0{i + 1}
-                  </span>
-                  <span className="rounded-full bg-[#0F6D72]/10 px-2.5 py-1 text-[11px] font-bold text-[#0F6D72]">
-                    {lm.distance}
-                  </span>
-                </div>
-                <h3 className="mt-3 font-display text-xl font-bold text-[#0B2239]">
-                  {lm.name}
-                </h3>
-                <p className="mt-0.5 text-xs font-semibold text-[#C9973E]">
-                  {lm.travelTime}
-                </p>
-                <p className="mt-2 text-xs sm:text-sm text-[#526273] leading-relaxed">
-                  {lm.description}
-                </p>
-              </InteractiveCard>
-            </StaggerItem>
+            <InteractiveCard
+              key={lm.name}
+              className="h-full rounded-2xl bg-white border border-[#E7E1D6] p-3 md:p-5 shadow-2xs hover:border-[#0F6D72]/45 hover:shadow-md transition"
+            >
+              <div className="flex items-start justify-between gap-1.5 md:gap-2">
+                <span className="inline-flex h-6 w-6 md:h-7 md:w-7 items-center justify-center rounded-full bg-[#0B2239] text-[10px] md:text-[11px] font-bold text-[#C9973E] shrink-0">
+                  0{i + 1}
+                </span>
+                <span className="rounded-full bg-[#0F6D72]/10 px-2 md:px-2.5 py-0.5 md:py-1 text-[10px] md:text-[11px] font-bold text-[#0F6D72]">
+                  {lm.distance}
+                </span>
+              </div>
+              <h3 className="mt-2.5 md:mt-3 font-display text-base md:text-xl font-bold text-[#0B2239] leading-snug">
+                {lm.name}
+              </h3>
+              <p className="mt-0.5 text-[11px] md:text-xs font-semibold text-[#C9973E]">
+                {lm.travelTime}
+              </p>
+              <p className="mt-1.5 md:mt-2 text-[11px] sm:text-xs md:text-sm text-[#526273] leading-relaxed line-clamp-3 md:line-clamp-none">
+                {lm.description}
+              </p>
+            </InteractiveCard>
           ))}
-        </StaggerContainer>
+        </HorizontalCardDeck>
+
+        {/* Mobile Centered Directions Button Below Landmarks Section */}
+        <div className="mt-6 flex justify-center md:hidden">
+          <a
+            href={HOTEL.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-[#E7E1D6] px-5 py-2.5 text-xs font-semibold text-[#0F6D72] shadow-xs active:scale-95 transition"
+          >
+            <IoLocationSharp className="h-4 w-4 text-[#EA4335]" />
+            Open Google Directions
+          </a>
+        </div>
       </section>
 
       {/* 8. AEO / GEO FAQ ACCORDION */}

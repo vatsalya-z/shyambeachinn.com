@@ -102,9 +102,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${cormorant.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF8F4] text-[#12202E]">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-[#FAF8F4] text-[#12202E]"
+      >
         <MotionProvider>
           <BookingProvider>
             <Navbar />

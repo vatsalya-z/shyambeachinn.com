@@ -2,9 +2,12 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { IoChevronDown } from "react-icons/io5";
 import type { FaqItem } from "@/data/hotel";
-import { Reveal } from "@/components/motion/MotionPrimitives";
+import {
+  EditorialHeadline,
+  Reveal,
+} from "@/components/motion/MotionPrimitives";
 
 interface FaqAccordionProps {
   items: FaqItem[];
@@ -26,7 +29,7 @@ export function FaqAccordion({
           {eyebrow}
         </p>
         <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#0B2239]">
-          {heading}
+          <EditorialHeadline segments={[{ text: heading }]} />
         </h2>
       </Reveal>
 
@@ -45,7 +48,7 @@ export function FaqAccordion({
                 className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm sm:text-base font-semibold text-[#0B2239] hover:bg-[#FAF8F4]/70 transition cursor-pointer"
               >
                 <span>{item.question}</span>
-                <ChevronDown
+                <IoChevronDown
                   className={`h-5 w-5 shrink-0 text-[#0F6D72] transition-transform duration-200 ${
                     isOpen ? "rotate-180" : ""
                   }`}

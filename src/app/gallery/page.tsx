@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { MessageCircle, Phone } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import { IoCall } from "react-icons/io5";
 import { GALLERY_IMAGES, HOTEL, getWhatsAppUrl } from "@/data/hotel";
+import { GALLERY_HERO_SLIDES } from "@/data/heroSlides";
 import { getBreadcrumbSchema, getGallerySchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { PremiumHero } from "@/components/motion/PremiumHero";
@@ -26,13 +28,9 @@ export default function GalleryPage() {
         ])}
       />
 
-      {/* ART-DIRECTED RESPONSIVE HERO */}
+      {/* ART-DIRECTED RESPONSIVE GLASS-SHATTER HERO */}
       <PremiumHero
-        desktopImage="/images/hero/gallery-desktop.jpg"
-        mobileImage="/images/hero/gallery-mobile.jpg"
-        imageAlt="Sea View Room overlooking Golden Beach and Bay of Bengal at Hotel Dreamland Puri"
-        imageCaption="32 Verified GMB Photos"
-        imageSubcaption="Exterior · Sea Views · Rooms · Bengali Dining"
+        slides={GALLERY_HERO_SLIDES}
         eyebrow="Verified Google Business Profile Photos"
         title={
           <>
@@ -48,16 +46,16 @@ export default function GalleryPage() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#0F6D72] px-5 text-sm font-semibold text-white hover:bg-[#138086] transition"
+              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#128C7E] px-5 text-sm font-semibold text-white hover:bg-[#0f7a6d] transition"
             >
-              <MessageCircle className="h-4 w-4" />
+              <FaWhatsapp className="h-4 w-4 text-white" />
               WhatsApp
             </a>
             <a
               href={HOTEL.phoneHref}
               className="inline-flex h-12 items-center gap-2 rounded-2xl bg-white/12 border border-white/25 px-5 text-sm font-semibold text-white hover:bg-white/20 transition"
             >
-              <Phone className="h-4 w-4 text-[#C9973E]" />
+              <IoCall className="h-4 w-4 text-[#38BDF8]" />
               {HOTEL.phoneDisplay}
             </a>
           </>

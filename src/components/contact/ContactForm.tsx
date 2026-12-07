@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, MessageCircle, Phone, Send } from "lucide-react";
+import { FaCheckCircle, FaWhatsapp } from "react-icons/fa";
+import { IoCall, IoSend } from "react-icons/io5";
 import { HOTEL, ROOMS, getWhatsAppUrl } from "@/data/hotel";
 
 export function ContactForm() {
@@ -63,20 +64,22 @@ export function ContactForm() {
 
   return (
     <div className="rounded-3xl bg-white border border-[#E7E1D6] p-6 sm:p-8 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#0F6D72]">
-        Direct Booking & Inquiry Form
-      </p>
-      <h2 className="mt-1 font-display text-3xl font-bold text-[#0B2239]">
-        Send a Room or Event Inquiry
-      </h2>
-      <p className="mt-2 text-sm text-[#526273]">
-        Ask about 4th/5th floor sea-view availability, family multi-room group rates, early 9:00 AM check-in, or Bhubaneswar Airport shuttle pickup.
-      </p>
+      <div className="text-center md:text-left">
+        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#0F6D72]">
+          Direct Booking & Inquiry Form
+        </p>
+        <h2 className="mt-1 font-display text-3xl font-bold text-[#0B2239]">
+          Send a Room or Event Inquiry
+        </h2>
+        <p className="mt-2 text-sm text-[#526273]">
+          Ask about 4th/5th floor sea-view availability, family multi-room group rates, early 9:00 AM check-in, or Bhubaneswar Airport shuttle pickup.
+        </p>
+      </div>
 
       {result ? (
         <div className="mt-6 rounded-2xl bg-[#FAF8F4] border border-[#E7E1D6] p-6 text-center space-y-4">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#0F6D72]/15 text-[#0F6D72]">
-            <CheckCircle2 className="h-7 w-7" />
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-[#16A34A]">
+            <FaCheckCircle className="h-7 w-7" />
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-[#0F6D72]">
@@ -94,9 +97,9 @@ export function ContactForm() {
               href={result.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0F6D72] px-5 text-sm font-semibold text-white"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#128C7E] px-5 text-sm font-semibold text-white"
             >
-              <MessageCircle className="h-4 w-4" />
+              <FaWhatsapp className="h-4 w-4 text-white" />
               Confirm via WhatsApp
             </a>
             <button
@@ -222,13 +225,13 @@ export function ContactForm() {
             </p>
           ) : null}
 
-          <div className="flex flex-col sm:flex-row gap-3 pt-1">
+          <div className="flex flex-col sm:flex-row items-center sm:items-stretch gap-3 pt-1">
             <button
               type="submit"
               disabled={submitting}
-              className="flex-1 h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0B2239] px-6 text-sm font-semibold text-white hover:bg-[#0F6D72] disabled:opacity-60 active:scale-[0.98] transition cursor-pointer"
+              className="w-full sm:flex-1 min-h-12 h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0B2239] px-6 text-sm font-semibold text-white hover:bg-[#0F6D72] disabled:opacity-60 active:scale-[0.98] transition cursor-pointer"
             >
-              <Send className="h-4 w-4 text-[#C9973E]" />
+              <IoSend className="h-4 w-4 text-[#C9973E]" />
               {submitting ? "Sending Inquiry..." : "Submit Direct Inquiry"}
             </button>
 
@@ -236,17 +239,17 @@ export function ContactForm() {
               href={instantWhatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#0F6D72] px-5 text-sm font-semibold text-white hover:bg-[#138086] active:scale-[0.98] transition"
+              className="w-full sm:w-auto inline-flex min-h-12 h-12 items-center justify-center gap-2 rounded-2xl bg-[#128C7E] px-5 text-sm font-semibold text-white hover:bg-[#0f7a6d] active:scale-[0.98] transition"
             >
-              <MessageCircle className="h-4 w-4" />
+              <FaWhatsapp className="h-4 w-4 text-white" />
               WhatsApp Desk
             </a>
 
             <a
               href={HOTEL.phoneHref}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-[#E7E1D6] bg-[#FAF8F4] px-5 text-sm font-semibold text-[#0B2239] hover:border-[#0B2239] active:scale-[0.98] transition"
+              className="w-full sm:w-auto inline-flex min-h-12 h-12 items-center justify-center gap-2 rounded-2xl border border-[#E7E1D6] bg-[#FAF8F4] px-5 text-sm font-semibold text-[#0B2239] hover:border-[#0284C7] active:scale-[0.98] transition"
             >
-              <Phone className="h-4 w-4 text-[#C9973E]" />
+              <IoCall className="h-4 w-4 text-[#0284C7]" />
               Call
             </a>
           </div>

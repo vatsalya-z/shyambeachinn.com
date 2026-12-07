@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { CalendarCheck2, Download, MessageCircle, Phone, X } from "lucide-react";
+import { motion } from "motion/react";
+import { FaWhatsapp } from "react-icons/fa";
+import { IoCall, IoClose, IoDownload } from "react-icons/io5";
 import { HOTEL, getWhatsAppUrl } from "@/data/hotel";
-import { useBooking } from "@/components/booking/BookingProvider";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -12,11 +12,9 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export function FloatingCta() {
-  const { openBookingSheet } = useBooking();
   const [installPrompt, setInstallPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [dismissedInstall, setDismissedInstall] = useState(false);
-  const [showMobileFab, setShowMobileFab] = useState(false);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -25,15 +23,8 @@ export function FloatingCta() {
     };
     window.addEventListener("beforeinstallprompt", handler);
 
-    const onScroll = () => {
-      setShowMobileFab(window.scrollY > 280);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
     return () => {
       window.removeEventListener("beforeinstallprompt", handler);
-      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
@@ -44,10 +35,12 @@ export function FloatingCta() {
     setInstallPrompt(null);
   }
 
+  const installVisible = Boolean(installPrompt && !dismissedInstall);
+
   return (
     <>
       {/* Android Chrome PWA Install Banner when eligible */}
-      {installPrompt && !dismissedInstall ? (
+      {installVisible ? (
         <div className="fixed bottom-[82px] left-3 right-3 z-30 md:hidden flex items-center justify-between gap-2 rounded-2xl bg-[#0B2239] px-3.5 py-2.5 text-white shadow-xl border border-white/10">
           <div className="min-w-0">
             <p className="text-xs font-semibold truncate">
@@ -63,7 +56,7 @@ export function FloatingCta() {
               onClick={handleInstall}
               className="inline-flex items-center gap-1 rounded-full bg-[#C9973E] px-3 py-1.5 text-xs font-bold text-[#0B2239]"
             >
-              <Download className="h-3.5 w-3.5" />
+              <IoDownload className="h-3.5 w-3.5" />
               Install
             </button>
             <button
@@ -72,82 +65,54 @@ export function FloatingCta() {
               onClick={() => setDismissedInstall(true)}
               className="p-1 text-white/70 hover:text-white"
             >
-              <X className="h-4 w-4" />
+              <IoClose className="h-4 w-4" />
             </button>
           </div>
         </div>
       ) : null}
 
-      {/* Mobile Material 3 Extended FAB — only appears after scrolling past hero */}
-      <AnimatePresence>
-        {showMobileFab && (!installPrompt || dismissedInstall) ? (
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.92 }}
-            transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="fixed bottom-[78px] right-4 z-30 flex md:hidden items-center gap-2"
-          >
-            <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
-              className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F6D72] text-white shadow-lg border border-white/20 active:scale-95 transition"
-            >
-              <MessageCircle className="h-5 w-5" />
-            </a>
-            <button
-              type="button"
-              onClick={() => openBookingSheet()}
-              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#0B2239] px-4 text-xs font-semibold text-white shadow-lg border border-[#C9973E]/40 active:scale-95 transition"
-            >
-              <CalendarCheck2 className="h-4 w-4 text-[#C9973E]" />
-              Book Direct
-            </button>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {/* Desktop-Only Floating Call & WhatsApp Widget */}
+      <motion.aside
+        aria-label="Quick Call and WhatsApp Widget"
+        initial={{ opacity: 0, y: 18, scale: 0.92 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: "spring", stiffness: 320, damping: 26, delay: 0.25 }}
+        className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-3"
+      >
+        {/* Call Button */}
+        <a
+          href={HOTEL.phoneHref}
+          aria-label={`Call ${HOTEL.phoneDisplay}`}
+          className="group flex items-center gap-2.5"
+        >
+          <span className="inline-flex items-center rounded-full bg-[#0B2239]/92 backdrop-blur-md border border-white/15 px-3 py-1.5 text-xs font-semibold text-white shadow-lg opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none">
+            Call {HOTEL.phoneDisplay}
+          </span>
+          <span className="flex h-13 w-13 items-center justify-center rounded-full bg-[#0B2239] text-[#C9973E] border border-[#C9973E]/45 shadow-[0_10px_28px_rgba(11,34,57,0.38)] group-hover:bg-[#13314f] group-hover:scale-105 active:scale-95 transition">
+            <IoCall className="h-6 w-6" aria-hidden="true" />
+          </span>
+        </a>
 
-      {/* Desktop Bottom-Right Quick Dock — reveals cleanly on scroll */}
-      <AnimatePresence>
-        {showMobileFab ? (
-          <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 18, scale: 0.94 }}
-            transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="hidden md:flex fixed bottom-6 right-6 z-30 flex-col items-end gap-2.5"
-          >
-            <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#0F6D72] px-4 py-2.5 text-xs font-semibold text-white shadow-lg hover:bg-[#0B2239] transition"
-            >
-              <MessageCircle className="h-4 w-4" />
-              WhatsApp Reception
-            </a>
-            <div className="flex items-center gap-2">
-              <a
-                href={HOTEL.phoneHref}
-                className="inline-flex items-center gap-2 rounded-full bg-white border border-[#E7E1D6] px-4 py-2.5 text-xs font-semibold text-[#0B2239] shadow-md hover:border-[#0F6D72] transition"
-              >
-                <Phone className="h-3.5 w-3.5 text-[#0F6D72]" />
-                {HOTEL.phoneDisplay}
-              </a>
-              <button
-                type="button"
-                onClick={() => openBookingSheet()}
-                className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-[#0B2239] px-4 py-2.5 text-xs font-semibold text-white shadow-lg hover:bg-[#13314f] cursor-pointer transition"
-              >
-                <CalendarCheck2 className="h-4 w-4 text-[#C9973E]" />
-                Quick Book
-              </button>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+        {/* WhatsApp Button */}
+        <a
+          href={getWhatsAppUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          className="group relative flex items-center gap-2.5"
+        >
+          <span className="inline-flex items-center rounded-full bg-[#071829]/92 backdrop-blur-md border border-white/15 px-3 py-1.5 text-xs font-semibold text-white shadow-lg opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none">
+            WhatsApp Reception
+          </span>
+          <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_rgba(37,211,102,0.42)] border border-white/30 group-hover:bg-[#20bd5a] group-hover:scale-105 active:scale-95 transition">
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full bg-[#25D366]/45 animate-ping [animation-duration:2.8s]"
+            />
+            <FaWhatsapp className="relative h-7 w-7" aria-hidden="true" />
+          </span>
+        </a>
+      </motion.aside>
     </>
   );
 }

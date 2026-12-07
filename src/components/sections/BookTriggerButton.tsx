@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CalendarCheck2 } from "lucide-react";
+import { FaCalendarCheck } from "react-icons/fa";
 import { useBooking } from "@/components/booking/BookingProvider";
 
 interface BookTriggerButtonProps {
@@ -23,7 +23,7 @@ export function BookTriggerButton({
       onClick={() => openBookingSheet(roomName ? { roomName } : undefined)}
       className={className}
     >
-      <CalendarCheck2 className="h-4 w-4" />
+      <FaCalendarCheck className="h-4 w-4" />
       {label}
     </button>
   );

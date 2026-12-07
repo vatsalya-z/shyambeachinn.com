@@ -1,6 +1,13 @@
 import React from "react";
 import Link from "next/link";
-import { Clock, ExternalLink, MapPin, MessageCircle, Phone, Star, Waves } from "lucide-react";
+import { FaStar, FaWhatsapp } from "react-icons/fa";
+import {
+  IoCall,
+  IoLocationSharp,
+  IoOpenOutline,
+  IoTime,
+} from "react-icons/io5";
+import { BrandCrest } from "@/components/icons/BrandIcons";
 import { HOTEL, getWhatsAppUrl } from "@/data/hotel";
 
 export function Footer() {
@@ -12,7 +19,7 @@ export function Footer() {
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#C9973E]">
-                <Waves className="h-5 w-5" />
+                <BrandCrest className="h-5 w-5" />
               </div>
               <div>
                 <p className="font-display text-2xl font-bold leading-none">
@@ -32,11 +39,11 @@ export function Footer() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-white/20 transition"
             >
-              <Star className="h-3.5 w-3.5 fill-[#C9973E] text-[#C9973E]" />
+              <FaStar className="h-3.5 w-3.5 text-[#FBBC05]" />
               <span>
                 {HOTEL.rating.value}/5 ({HOTEL.rating.count.toLocaleString("en-IN")} Google Reviews)
               </span>
-              <ExternalLink className="h-3 w-3 opacity-75" />
+              <IoOpenOutline className="h-3.5 w-3.5 opacity-75" />
             </a>
           </div>
 
@@ -53,12 +60,12 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/about" className="hover:text-white transition">
-                  About & Amenities
+                  About &amp; Amenities
                 </Link>
               </li>
               <li>
                 <Link href="/rooms" className="hover:text-white transition">
-                  Rooms & Sea-View Suites
+                  Rooms &amp; Sea-View Suites
                 </Link>
               </li>
               <li>
@@ -68,7 +75,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/contact" className="hover:text-white transition">
-                  Contact & Directions
+                  Contact &amp; Directions
                 </Link>
               </li>
             </ul>
@@ -77,11 +84,11 @@ export function Footer() {
           {/* Official NAP & Timings */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-[#C9973E] mb-4">
-              Address & Timings
+              Address &amp; Timings
             </h3>
             <div className="space-y-3 text-sm text-white/80">
               <div className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[#C9973E] shrink-0 mt-0.5" />
+                <IoLocationSharp className="h-4 w-4 text-[#FF6B5B] shrink-0 mt-0.5" />
                 <div>
                   <p>{HOTEL.address.full}</p>
                   <p className="text-xs text-white/60 mt-1">
@@ -90,7 +97,7 @@ export function Footer() {
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Clock className="h-4 w-4 text-[#C9973E] shrink-0 mt-0.5" />
+                <IoTime className="h-4 w-4 text-[#FBBF24] shrink-0 mt-0.5" />
                 <div>
                   <p>Check-in: {HOTEL.checkInTime}</p>
                   <p>Check-out: {HOTEL.checkOutTime}</p>
@@ -109,16 +116,16 @@ export function Footer() {
                 href={HOTEL.phoneHref}
                 className="flex items-center gap-2.5 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition"
               >
-                <Phone className="h-4 w-4 text-[#C9973E]" />
+                <IoCall className="h-4 w-4 text-[#38BDF8]" />
                 Call {HOTEL.phoneDisplay}
               </a>
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 rounded-xl bg-[#0F6D72] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#13858b] transition"
+                className="flex items-center gap-2.5 rounded-xl bg-[#128C7E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0f7a6d] transition"
               >
-                <MessageCircle className="h-4 w-4" />
+                <FaWhatsapp className="h-4 w-4 text-white" />
                 WhatsApp Reception
               </a>
               <p className="text-xs text-white/65 pt-1">

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { MessageCircle, Phone } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import { IoCall } from "react-icons/io5";
 import { HOTEL, ROOMS, ROOM_FAQS, getWhatsAppUrl } from "@/data/hotel";
+import { ROOMS_HERO_SLIDES } from "@/data/heroSlides";
 import {
   getBreadcrumbSchema,
   getFaqSchema,
@@ -8,7 +10,10 @@ import {
 } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { PremiumHero } from "@/components/motion/PremiumHero";
-import { Reveal } from "@/components/motion/MotionPrimitives";
+import {
+  CenterFocusBand,
+  EditorialHeadline,
+} from "@/components/motion/MotionPrimitives";
 import { BookTriggerButton } from "@/components/sections/BookTriggerButton";
 import { RoomsClient } from "@/components/rooms/RoomsClient";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
@@ -33,13 +38,9 @@ export default function RoomsPage() {
         ])}
       />
 
-      {/* ART-DIRECTED RESPONSIVE HERO */}
+      {/* ART-DIRECTED RESPONSIVE GLASS-SHATTER HERO */}
       <PremiumHero
-        desktopImage="/images/hero/rooms-desktop.jpg"
-        mobileImage="/images/hero/rooms-mobile.jpg"
-        imageAlt="Renovated Deluxe Double Room with tufted headboard and split AC at Hotel Dreamland Puri"
-        imageCaption="Newly Renovated Wing"
-        imageSubcaption="4th & 5th Floor Sea-View Balconies Available"
+        slides={ROOMS_HERO_SLIDES}
         eyebrow="Accommodations · 9:00 AM Check-in"
         title={
           <>
@@ -54,16 +55,16 @@ export default function RoomsPage() {
               href={getWhatsAppUrl("Hello Hotel Dreamland Puri, please share current room tariffs and sea-view room availability.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#0F6D72] px-5 text-sm font-semibold text-white hover:bg-[#138086] transition"
+              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#128C7E] px-5 text-sm font-semibold text-white hover:bg-[#0f7a6d] transition"
             >
-              <MessageCircle className="h-4 w-4" />
+              <FaWhatsapp className="h-4 w-4 text-white" />
               WhatsApp Tariff
             </a>
             <a
               href={HOTEL.phoneHref}
               className="inline-flex h-12 items-center gap-2 rounded-2xl bg-white/12 border border-white/25 px-5 text-sm font-semibold text-white hover:bg-white/20 transition"
             >
-              <Phone className="h-4 w-4 text-[#C9973E]" />
+              <IoCall className="h-4 w-4 text-[#38BDF8]" />
               {HOTEL.phoneDisplay}
             </a>
           </>
@@ -80,13 +81,15 @@ export default function RoomsPage() {
 
       {/* COMPARISON TABLE FOR AEO & GUEST CLARITY */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-        <Reveal className="rounded-3xl bg-white border border-[#E7E1D6] p-6 sm:p-8 shadow-2xs">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6D72]">
-            Quick Comparison
-          </p>
-          <h2 className="mt-1 font-display text-3xl font-bold text-[#0B2239] mb-5">
-            Compare Room Categories
-          </h2>
+        <CenterFocusBand className="rounded-3xl bg-white border border-[#E7E1D6] p-6 sm:p-8 shadow-2xs">
+          <div className="text-center md:text-left">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6D72]">
+              Quick Comparison
+            </p>
+            <h2 className="mt-1 font-display text-3xl font-bold text-[#0B2239] mb-5">
+              <EditorialHeadline segments={[{ text: "Compare Room Categories" }]} />
+            </h2>
+          </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="bg-[#FAF8F4] text-xs uppercase tracking-wider text-[#526273]">
@@ -115,7 +118,7 @@ export default function RoomsPage() {
               </tbody>
             </table>
           </div>
-        </Reveal>
+        </CenterFocusBand>
       </section>
 
       <FaqAccordion

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useId, useState } from "react";
-import { Calendar, CalendarCheck2, Users } from "lucide-react";
+import { FaCalendarCheck, FaUsers } from "react-icons/fa";
+import { IoCalendar } from "react-icons/io5";
 import { ROOMS } from "@/data/hotel";
 import { useBooking } from "@/components/booking/BookingProvider";
 
@@ -30,7 +31,7 @@ export function QuickAvailabilityBar() {
             htmlFor={`${baseId}-checkin`}
             className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#526273] mb-1 px-1"
           >
-            <Calendar className="h-3 w-3 text-[#0F6D72]" />
+            <IoCalendar className="h-3 w-3 text-[#2563EB]" />
             Check-in (9 AM)
           </label>
           <input
@@ -47,7 +48,7 @@ export function QuickAvailabilityBar() {
             htmlFor={`${baseId}-checkout`}
             className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#526273] mb-1 px-1"
           >
-            <Calendar className="h-3 w-3 text-[#0F6D72]" />
+            <IoCalendar className="h-3 w-3 text-[#2563EB]" />
             Check-out (7 AM)
           </label>
           <input
@@ -64,7 +65,7 @@ export function QuickAvailabilityBar() {
             htmlFor={`${baseId}-guests`}
             className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#526273] mb-1 px-1"
           >
-            <Users className="h-3 w-3 text-[#0F6D72]" />
+            <FaUsers className="h-3 w-3 text-[#0F6D72]" />
             Guests
           </label>
           <select
@@ -107,7 +108,7 @@ export function QuickAvailabilityBar() {
           type="submit"
           className="btn-shimmer h-11 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B2239] px-4 text-sm font-semibold text-white hover:bg-[#0F6D72] active:scale-[0.98] transition cursor-pointer"
         >
-          <CalendarCheck2 className="h-4 w-4 text-[#C9973E]" />
+          <FaCalendarCheck className="h-4 w-4 text-[#C9973E]" />
           Check Availability
         </button>
       </div>

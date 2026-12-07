@@ -2,15 +2,8 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import {
-  CalendarCheck2,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  MessageCircle,
-  Phone,
-  Users,
-} from "lucide-react";
+import { FaCalendarCheck, FaCheck, FaUsers, FaWhatsapp } from "react-icons/fa";
+import { IoCall, IoChevronBack, IoChevronForward } from "react-icons/io5";
 import { HOTEL, getWhatsAppUrl, type RoomCategory } from "@/data/hotel";
 import { useBooking } from "@/components/booking/BookingProvider";
 
@@ -43,7 +36,7 @@ export function RoomCard({ room, compact = false }: RoomCardProps) {
   return (
     <article
       id={room.slug}
-      className="group flex flex-col overflow-hidden rounded-3xl bg-white border border-[#E7E1D6] shadow-xs hover:shadow-md transition"
+      className="group flex flex-col overflow-hidden rounded-3xl bg-white border border-[#E7E1D6] shadow-xs hover:shadow-xl hover:-translate-y-1 hover:border-[#C9973E]/55 transition-all duration-300"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0B2239]/5">
         <Image
@@ -51,13 +44,14 @@ export function RoomCard({ room, compact = false }: RoomCardProps) {
           alt={`${room.name} at Hotel Dreamland Puri`}
           fill
           sizes="(max-width: 768px) 92vw, (max-width: 1200px) 48vw, 33vw"
-          className="object-cover transition duration-500 group-hover:scale-[1.03]"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between p-3 bg-gradient-to-b from-black/45 to-transparent">
-          <span className="rounded-full bg-[#0B2239]/85 backdrop-blur-xs px-3 py-1 text-[11px] font-semibold text-white">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#071829]/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 flex items-center justify-between p-2 md:p-3 bg-gradient-to-b from-black/45 to-transparent">
+          <span className="rounded-full bg-[#0B2239]/85 backdrop-blur-xs px-2 md:px-3 py-0.5 md:py-1 text-[9px] md:text-[11px] font-semibold text-white truncate max-w-[92%]">
             {room.statusBadge}
           </span>
-          <span className="rounded-full bg-white/92 backdrop-blur-xs px-2.5 py-1 text-[11px] font-semibold text-[#0B2239]">
+          <span className="hidden md:inline-block rounded-full bg-white/92 backdrop-blur-xs px-2.5 py-1 text-[11px] font-semibold text-[#0B2239]">
             {room.floorInfo}
           </span>
         </div>
@@ -70,7 +64,7 @@ export function RoomCard({ room, compact = false }: RoomCardProps) {
               aria-label="Previous room photo"
               className="absolute left-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-xs hover:bg-black/70 transition cursor-pointer"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <IoChevronBack className="h-4 w-4" />
             </button>
             <button
               type="button"
@@ -78,7 +72,7 @@ export function RoomCard({ room, compact = false }: RoomCardProps) {
               aria-label="Next room photo"
               className="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-xs hover:bg-black/70 transition cursor-pointer"
             >
-              <ChevronRight className="h-4 w-4" />
+              <IoChevronForward className="h-4 w-4" />
             </button>
             <div className="absolute bottom-2.5 inset-x-0 flex justify-center gap-1.5">
               {images.map((src, idx) => (
@@ -97,76 +91,79 @@ export function RoomCard({ room, compact = false }: RoomCardProps) {
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0F6D72]">
+      <div className="flex flex-1 flex-col p-3 md:p-5">
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-1 md:gap-3">
+          <div className="min-w-0">
+            <p className="text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.1em] md:tracking-[0.12em] text-[#0F6D72] truncate">
               {room.viewType}
             </p>
-            <h3 className="mt-1 font-display text-2xl font-bold text-[#0B2239] leading-snug">
+            <h3 className="mt-0.5 md:mt-1 font-display text-base sm:text-xl md:text-2xl font-bold text-[#0B2239] leading-snug line-clamp-2 md:line-clamp-none">
               {room.name}
             </h3>
           </div>
-          <div className="text-right shrink-0">
-            <p className="text-[11px] text-[#526273]">From</p>
-            <p className="text-lg font-bold text-[#0B2239]">
+          <div className="flex items-baseline gap-1 md:block md:text-right shrink-0">
+            <p className="hidden md:block text-[11px] text-[#526273]">From</p>
+            <p className="text-sm md:text-lg font-bold text-[#0B2239]">
               ₹{room.startingTariff.toLocaleString("en-IN")}
             </p>
             <p className="text-[10px] text-[#526273]">/ night</p>
           </div>
         </div>
 
-        <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-[#526273]">
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF8F4] border border-[#E7E1D6] px-2.5 py-1 font-medium">
-            <Users className="h-3.5 w-3.5 text-[#0F6D72]" />
+        <div className="mt-2 md:mt-2.5 flex flex-wrap items-center gap-1.5 md:gap-2 text-[10px] md:text-xs text-[#526273]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF8F4] border border-[#E7E1D6] px-2 md:px-2.5 py-0.5 md:py-1 font-medium">
+            <FaUsers className="h-3 w-3 md:h-3.5 md:w-3.5 text-[#0F6D72]" />
             {room.occupancy}
           </span>
-          <span className="rounded-full bg-[#FAF8F4] border border-[#E7E1D6] px-2.5 py-1 font-medium">
+          <span className="hidden sm:inline-block rounded-full bg-[#FAF8F4] border border-[#E7E1D6] px-2.5 py-1 font-medium">
             {room.bedConfig}
           </span>
         </div>
 
-        <p className="mt-3 text-sm text-[#526273] leading-relaxed">
+        <p className="mt-2 md:mt-3 text-[11px] md:text-sm text-[#526273] leading-relaxed line-clamp-2 md:line-clamp-none">
           {room.description}
         </p>
 
         {!compact ? (
-          <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#12202E]">
+          <ul className="hidden md:grid mt-4 grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#12202E]">
             {room.highlights.map((item) => (
               <li key={item} className="flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-[#0F6D72] shrink-0" />
+                <FaCheck className="h-3 w-3 text-[#16A34A] shrink-0" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
         ) : null}
 
-        <div className="mt-auto pt-5 space-y-2">
+        <div className="mt-auto pt-3 md:pt-5 space-y-1.5 md:space-y-2">
           <button
             type="button"
             onClick={() => openBookingSheet({ roomName: room.name })}
-            className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0B2239] px-4 text-sm font-semibold text-white hover:bg-[#0F6D72] active:scale-[0.98] transition cursor-pointer"
+            className="w-full h-9 md:h-11 inline-flex items-center justify-center gap-1.5 md:gap-2 rounded-xl md:rounded-2xl bg-[#0B2239] px-2.5 md:px-4 text-[11px] md:text-sm font-semibold text-white hover:bg-[#0F6D72] active:scale-[0.98] transition cursor-pointer"
           >
-            <CalendarCheck2 className="h-4 w-4 text-[#C9973E]" />
-            Book Direct Inquiry
+            <FaCalendarCheck className="h-3.5 w-3.5 md:h-4 md:w-4 text-[#C9973E] shrink-0" />
+            <span className="md:hidden">Book</span>
+            <span className="hidden md:inline">Book Direct Inquiry</span>
           </button>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-1.5 md:gap-2">
             <a
               href={whatsappRoomUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#0F6D72]/10 text-[#0F6D72] text-xs font-semibold hover:bg-[#0F6D72]/20 active:scale-[0.98] transition"
+              className="inline-flex h-8 md:h-10 items-center justify-center gap-1 md:gap-1.5 rounded-lg md:rounded-xl bg-[#128C7E]/12 text-[#128C7E] text-[10px] md:text-xs font-semibold hover:bg-[#128C7E]/20 active:scale-[0.98] transition"
             >
-              <MessageCircle className="h-3.5 w-3.5" />
-              WhatsApp
+              <FaWhatsapp className="h-3.5 w-3.5 md:h-4 md:w-4 text-[#25D366] shrink-0" />
+              <span className="md:hidden">Chat</span>
+              <span className="hidden md:inline">WhatsApp</span>
             </a>
             <a
               href={HOTEL.phoneHref}
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] text-[#0B2239] text-xs font-semibold hover:border-[#0B2239] active:scale-[0.98] transition"
+              className="inline-flex h-8 md:h-10 items-center justify-center gap-1 md:gap-1.5 rounded-lg md:rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] text-[#0B2239] text-[10px] md:text-xs font-semibold hover:border-[#0284C7] active:scale-[0.98] transition"
             >
-              <Phone className="h-3.5 w-3.5 text-[#C9973E]" />
-              Call Desk
+              <IoCall className="h-3 w-3 md:h-3.5 md:w-3.5 text-[#0284C7] shrink-0" />
+              <span className="md:hidden">Call</span>
+              <span className="hidden md:inline">Call Desk</span>
             </a>
           </div>
         </div>

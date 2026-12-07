@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, MapPin, MessageCircle, Phone, Star, Utensils } from "lucide-react";
+import { FaCheck, FaStar, FaWhatsapp } from "react-icons/fa";
+import { IoCall, IoLocationSharp, IoRestaurant } from "react-icons/io5";
 import {
   AMENITIES,
   HOTEL,
   LANDMARKS,
   getWhatsAppUrl,
 } from "@/data/hotel";
+import { ABOUT_HERO_SLIDES } from "@/data/heroSlides";
 import { getBreadcrumbSchema, getHotelSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { PremiumHero } from "@/components/motion/PremiumHero";
-import { Reveal } from "@/components/motion/MotionPrimitives";
+import {
+  CenterFocusBand,
+  ClipRevealImage,
+  EditorialHeadline,
+  HorizontalCardDeck,
+  ParallaxFrame,
+  Reveal,
+} from "@/components/motion/MotionPrimitives";
 import { BookTriggerButton } from "@/components/sections/BookTriggerButton";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 
@@ -33,13 +42,9 @@ export default function AboutPage() {
         ])}
       />
 
-      {/* ART-DIRECTED RESPONSIVE HERO */}
+      {/* ART-DIRECTED RESPONSIVE GLASS-SHATTER HERO */}
       <PremiumHero
-        desktopImage="/images/hero/about-desktop.jpg"
-        mobileImage="/images/hero/about-mobile.jpg"
-        imageAlt="Air-conditioned Sea-View Banquet Hall and ocean windows at Hotel Dreamland Puri"
-        imageCaption="Sea-View Banquet & Heritage"
-        imageSubcaption="Baliapanda, New Marine Drive Rd, Puri"
+        slides={ABOUT_HERO_SLIDES}
         eyebrow="Our Story · Golden Beach, Puri"
         title={
           <>
@@ -59,9 +64,9 @@ export default function AboutPage() {
             </Link>
             <a
               href={HOTEL.phoneHref}
-              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#0F6D72] px-5 text-sm font-semibold text-white hover:bg-[#138086] transition"
+              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#0284C7] px-5 text-sm font-semibold text-white hover:bg-[#0369A1] transition"
             >
-              <Phone className="h-4 w-4" />
+              <IoCall className="h-4 w-4" />
               {HOTEL.phoneDisplay}
             </a>
           </>
@@ -74,14 +79,18 @@ export default function AboutPage() {
       />
 
       {/* HERITAGE & HOSPITALITY */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 overflow-x-clip">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <Reveal direction="left" className="lg:col-span-6 space-y-4">
+          <Reveal direction="left" className="lg:col-span-6 space-y-4 text-center lg:text-left">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6D72]">
               Warm Puri Hospitality
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B2239]">
-              A Peaceful Stretch of Beach, Minutes From Sacred Heritage
+              <EditorialHeadline
+                segments={[
+                  { text: "A Peaceful Stretch of Beach, Minutes From Sacred Heritage" },
+                ]}
+              />
             </h2>
             <p className="text-sm sm:text-base text-[#526273] leading-relaxed">
               Situated in Ballia Panda along New Marine Drive Road beside Hotel Sonar Bangla and near the Puri Lighthouse, Hotel Dreamland Puri offers guests a calmer, clutter-free beach experience right outside our gates while keeping Swargadwar (5–7 min) and Shree Jagannath Temple (3 km) easily accessible.
@@ -89,94 +98,135 @@ export default function AboutPage() {
             <p className="text-sm sm:text-base text-[#526273] leading-relaxed">
               Inside, our reception desk greets pilgrims under the blessings of Lord Jagannath, Balabhadra, and Subhadra — helping families with travel arrangements, early morning train arrivals, and local sightseeing.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="hidden lg:flex flex-wrap gap-3 pt-2">
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#0F6D72] px-5 text-sm font-semibold text-white hover:bg-[#0B2239] transition"
+                className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#128C7E] px-5 text-sm font-semibold text-white hover:bg-[#0f7a6d] hover:-translate-y-0.5 transition"
               >
-                <MessageCircle className="h-4 w-4" />
+                <FaWhatsapp className="h-4 w-4 text-white" />
                 Message Front Desk
               </a>
               <a
                 href={HOTEL.gmbUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-2xl border border-[#E7E1D6] bg-white px-5 text-sm font-semibold text-[#0B2239] hover:border-[#0F6D72] transition"
+                className="inline-flex h-11 items-center gap-2 rounded-2xl border border-[#E7E1D6] bg-white px-5 text-sm font-semibold text-[#0B2239] hover:border-[#0F6D72] hover:-translate-y-0.5 transition"
               >
-                <Star className="h-4 w-4 fill-[#C9973E] text-[#C9973E]" />
+                <FaStar className="h-4 w-4 text-[#FBBC05]" />
                 Read 1,285 Google Reviews
               </a>
             </div>
           </Reveal>
 
-          <Reveal direction="right" className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E7E1D6]">
+          <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
+            <ClipRevealImage
+              wipe="left"
+              className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E7E1D6] group"
+            >
               <Image
                 src="/images/amenities/reception-desk.jpg"
                 alt="Hotel Dreamland Puri Reception and Travel Desk"
                 fill
                 sizes="(max-width: 1024px) 46vw, 24vw"
-                className="object-cover"
+                className="object-cover transition duration-700 group-hover:scale-105"
               />
-            </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E7E1D6]">
+            </ClipRevealImage>
+            <ClipRevealImage
+              wipe="right"
+              delay={0.08}
+              className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E7E1D6] group"
+            >
               <Image
                 src="/images/exterior/ornate-entrance.jpg"
                 alt="Hotel Dreamland Puri entrance"
                 fill
                 sizes="(max-width: 1024px) 46vw, 24vw"
-                className="object-cover"
+                className="object-cover transition duration-700 group-hover:scale-105"
               />
-            </div>
-            <div className="col-span-2 relative aspect-[16/9] overflow-hidden rounded-2xl border border-[#E7E1D6]">
-              <Image
-                src="/images/exterior/restaurant-patio.jpg"
-                alt="Outdoor patio seating outside Bay View Multicuisine Restaurant"
-                fill
-                sizes="(max-width: 1024px) 94vw, 48vw"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
+            </ClipRevealImage>
+            <ClipRevealImage
+              wipe="bottom"
+              delay={0.14}
+              className="col-span-2 relative aspect-[16/9] overflow-hidden rounded-2xl border border-[#E7E1D6] group"
+            >
+              <ParallaxFrame speed={5} className="h-full w-full">
+                <Image
+                  src="/images/exterior/restaurant-patio.jpg"
+                  alt="Bay View Multicuisine Restaurant entrance and facade terrace at Hotel Dreamland Puri"
+                  fill
+                  sizes="(max-width: 1024px) 94vw, 48vw"
+                  className="object-cover transition duration-700 group-hover:scale-105"
+                />
+              </ParallaxFrame>
+            </ClipRevealImage>
+          </div>
+        </div>
+
+        {/* Mobile Centered Buttons Below Heritage Section */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:hidden">
+          <a
+            href={getWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-[#128C7E] px-5 text-sm font-semibold text-white transition"
+          >
+            <FaWhatsapp className="h-4 w-4 text-white" />
+            Message Front Desk
+          </a>
+          <a
+            href={HOTEL.gmbUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[#E7E1D6] bg-white px-5 text-sm font-semibold text-[#0B2239] transition"
+          >
+            <FaStar className="h-4 w-4 text-[#FBBC05]" />
+            Read 1,285 Google Reviews
+          </a>
         </div>
       </section>
 
       {/* STRUCTURED FACT SHEET & AMENITIES (AEO / GEO GOLD) */}
-      <section className="bg-white border-y border-[#E7E1D6] py-12 md:py-16">
+      <section className="bg-white border-y border-[#E7E1D6] py-12 md:py-16 overflow-x-clip">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-2xl mb-8">
+          <Reveal className="max-w-2xl mb-8 text-center lg:text-left mx-auto lg:mx-0">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6D72]">
               Official Property Fact Sheet
             </p>
             <h2 className="mt-1 font-display text-3xl sm:text-4xl font-bold text-[#0B2239]">
-              Amenities, Policies & Verified Details
+              <EditorialHeadline
+                segments={[{ text: "Amenities, Policies & Verified Details" }]}
+              />
             </h2>
             <p className="mt-2 text-sm text-[#526273]">
               Everything we offer — and everything we clearly disclose so your Puri trip has zero surprises.
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <Reveal direction="left" className="rounded-3xl bg-[#FAF8F4] border border-[#E7E1D6] p-6">
+          <HorizontalCardDeck
+            direction="converge"
+            stagger={0.12}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-8"
+          >
+            <div className="rounded-3xl bg-[#FAF8F4] border border-[#E7E1D6] p-6">
               <h3 className="font-display text-2xl font-bold text-[#0B2239] mb-4 flex items-center gap-2">
-                <Utensils className="h-5 w-5 text-[#0F6D72]" />
+                <IoRestaurant className="h-5 w-5 text-[#EA580C]" />
                 Available Facilities
               </h3>
               <ul className="space-y-2.5 text-sm text-[#12202E]">
                 {AMENITIES.includedList.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-[#0F6D72] shrink-0 mt-0.5" />
+                    <FaCheck className="h-3.5 w-3.5 text-[#16A34A] shrink-0 mt-1" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </div>
 
-            <Reveal direction="right" className="rounded-3xl bg-[#FAF8F4] border border-[#E7E1D6] p-6">
+            <div className="rounded-3xl bg-[#FAF8F4] border border-[#E7E1D6] p-6">
               <h3 className="font-display text-2xl font-bold text-[#0B2239] mb-4 flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-[#C9973E]" />
+                <IoLocationSharp className="h-5 w-5 text-[#EA4335]" />
                 Key Policies & Honest Disclosures
               </h3>
               <dl className="divide-y divide-[#E7E1D6] text-sm">
@@ -193,15 +243,15 @@ export default function AboutPage() {
                   </dd>
                 </div>
               </dl>
-            </Reveal>
-          </div>
+            </div>
+          </HorizontalCardDeck>
         </div>
       </section>
 
       {/* LANDMARKS TABLE */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <Reveal>
-          <h2 className="font-display text-3xl font-bold text-[#0B2239] mb-6">
+        <CenterFocusBand>
+          <h2 className="font-display text-3xl font-bold text-[#0B2239] mb-6 text-center md:text-left">
             Distances From Hotel Dreamland Puri
           </h2>
           <div className="overflow-x-auto rounded-2xl border border-[#E7E1D6] bg-white">
@@ -226,7 +276,7 @@ export default function AboutPage() {
               </tbody>
             </table>
           </div>
-        </Reveal>
+        </CenterFocusBand>
       </section>
 
       <CtaBanner />

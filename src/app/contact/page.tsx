@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
-import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import {
+  IoCall,
+  IoLocationSharp,
+  IoOpenOutline,
+  IoTime,
+} from "react-icons/io5";
 import { CONTACT_FAQS, HOTEL, LANDMARKS, getWhatsAppUrl } from "@/data/hotel";
+import { CONTACT_HERO_SLIDES } from "@/data/heroSlides";
 import {
   getBreadcrumbSchema,
   getFaqSchema,
@@ -9,10 +16,11 @@ import {
 import { JsonLd } from "@/components/JsonLd";
 import { PremiumHero } from "@/components/motion/PremiumHero";
 import {
+  ClipRevealImage,
+  EditorialHeadline,
+  HorizontalCardDeck,
   InteractiveCard,
   Reveal,
-  StaggerContainer,
-  StaggerItem,
 } from "@/components/motion/MotionPrimitives";
 import { BookTriggerButton } from "@/components/sections/BookTriggerButton";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -38,13 +46,9 @@ export default function ContactPage() {
         ])}
       />
 
-      {/* ART-DIRECTED RESPONSIVE HERO + 4 ACTION TILES */}
+      {/* ART-DIRECTED RESPONSIVE GLASS-SHATTER HERO + 4 ACTION TILES */}
       <PremiumHero
-        desktopImage="/images/hero/contact-desktop.jpg"
-        mobileImage="/images/hero/contact-mobile.jpg"
-        imageAlt="Hotel Dreamland Puri Reception and Travel Desk with Lord Jagannath shrine"
-        imageCaption="24/7 Reception & Travel Desk"
-        imageSubcaption="Plus Code: QRQ3+F9 Puri, Odisha"
+        slides={CONTACT_HERO_SLIDES}
         eyebrow="24/7 Reception & Travel Desk"
         title={
           <>
@@ -60,34 +64,38 @@ export default function ContactPage() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#0F6D72] px-5 text-sm font-semibold text-white hover:bg-[#138086] transition"
+              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#128C7E] px-5 text-sm font-semibold text-white hover:bg-[#0f7a6d] transition"
             >
-              <MessageCircle className="h-4 w-4" />
+              <FaWhatsapp className="h-4 w-4 text-white" />
               WhatsApp Desk
             </a>
             <a
               href={HOTEL.phoneHref}
               className="inline-flex h-12 items-center gap-2 rounded-2xl bg-white/12 border border-white/25 px-5 text-sm font-semibold text-white hover:bg-white/20 transition"
             >
-              <Phone className="h-4 w-4 text-[#C9973E]" />
+              <IoCall className="h-4 w-4 text-[#38BDF8]" />
               {HOTEL.phoneDisplay}
             </a>
           </>
         }
         bottomSlot={
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <HorizontalCardDeck
+            direction="converge"
+            stagger={0.07}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-3.5"
+          >
             <a
               href={HOTEL.phoneHref}
-              className="flex items-center gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 hover:bg-white/18 active:scale-[0.98] transition"
+              className="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3 md:p-4 hover:bg-white/18 hover:-translate-y-0.5 active:scale-[0.98] transition"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#C9973E] text-[#0B2239]">
-                <Phone className="h-5 w-5" />
+              <div className="flex h-9 w-9 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-xl bg-sky-500/20 text-[#38BDF8]">
+                <IoCall className="h-4 w-4 md:h-5 md:w-5" />
               </div>
-              <div>
-                <p className="text-[11px] uppercase tracking-wider text-white/70">
+              <div className="min-w-0">
+                <p className="text-[10px] md:text-[11px] uppercase tracking-wider text-white/70">
                   Call Front Desk
                 </p>
-                <p className="text-base font-bold text-white">
+                <p className="text-xs sm:text-sm md:text-base font-bold text-white truncate">
                   {HOTEL.phoneDisplay}
                 </p>
               </div>
@@ -97,16 +105,16 @@ export default function ContactPage() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3.5 rounded-2xl bg-[#0F6D72] border border-white/15 p-4 hover:bg-[#138086] active:scale-[0.98] transition"
+              className="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-3.5 rounded-2xl bg-[#128C7E] border border-white/15 p-3 md:p-4 hover:bg-[#0f7a6d] hover:-translate-y-0.5 active:scale-[0.98] transition"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#0F6D72]">
-                <MessageCircle className="h-5 w-5" />
+              <div className="flex h-9 w-9 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white">
+                <FaWhatsapp className="h-5 w-5 md:h-6 md:w-6" />
               </div>
-              <div>
-                <p className="text-[11px] uppercase tracking-wider text-white/80">
+              <div className="min-w-0">
+                <p className="text-[10px] md:text-[11px] uppercase tracking-wider text-white/80">
                   WhatsApp Chat
                 </p>
-                <p className="text-base font-bold text-white">
+                <p className="text-xs sm:text-sm md:text-base font-bold text-white truncate">
                   +91 83192 27897
                 </p>
               </div>
@@ -116,35 +124,35 @@ export default function ContactPage() {
               href={HOTEL.directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4 hover:bg-white/18 active:scale-[0.98] transition"
+              className="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3 md:p-4 hover:bg-white/18 hover:-translate-y-0.5 active:scale-[0.98] transition"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-[#C9973E]">
-                <MapPin className="h-5 w-5" />
+              <div className="flex h-9 w-9 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-xl bg-red-500/20 text-[#FF6B5B]">
+                <IoLocationSharp className="h-4 w-4 md:h-5 md:w-5" />
               </div>
-              <div>
-                <p className="text-[11px] uppercase tracking-wider text-white/70">
+              <div className="min-w-0">
+                <p className="text-[10px] md:text-[11px] uppercase tracking-wider text-white/70">
                   Google Maps
                 </p>
-                <p className="text-base font-bold text-white">
+                <p className="text-xs sm:text-sm md:text-base font-bold text-white truncate">
                   {HOTEL.address.plusCode}
                 </p>
               </div>
             </a>
 
-            <div className="flex items-center gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-[#C9973E]">
-                <Clock className="h-5 w-5" />
+            <div className="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3 md:p-4">
+              <div className="flex h-9 w-9 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-[#FBBF24]">
+                <IoTime className="h-4 w-4 md:h-5 md:w-5" />
               </div>
-              <div>
-                <p className="text-[11px] uppercase tracking-wider text-white/70">
+              <div className="min-w-0">
+                <p className="text-[10px] md:text-[11px] uppercase tracking-wider text-white/70">
                   Check-in / Check-out
                 </p>
-                <p className="text-sm font-bold text-white">
+                <p className="text-xs md:text-sm font-bold text-white">
                   {HOTEL.checkInTime} / {HOTEL.checkOutTime}
                 </p>
               </div>
             </div>
-          </div>
+          </HorizontalCardDeck>
         }
       />
 
@@ -181,14 +189,14 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-2.5 pt-2">
+              <div className="flex flex-wrap justify-center md:justify-start gap-2.5 pt-2">
                 <a
                   href={HOTEL.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#0B2239] px-4 text-xs font-semibold text-white"
                 >
-                  <MapPin className="h-3.5 w-3.5 text-[#C9973E]" />
+                  <IoLocationSharp className="h-3.5 w-3.5 text-[#FF6B5B]" />
                   Open in Google Maps
                 </a>
                 <a
@@ -198,12 +206,15 @@ export default function ContactPage() {
                   className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-4 text-xs font-semibold text-[#0B2239]"
                 >
                   View GMB Listing
-                  <ExternalLink className="h-3.5 w-3.5" />
+                  <IoOpenOutline className="h-3.5 w-3.5" />
                 </a>
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-3xl border border-[#E7E1D6] bg-white shadow-xs">
+            <ClipRevealImage
+              wipe="bottom"
+              className="overflow-hidden rounded-3xl border border-[#E7E1D6] bg-white shadow-xs"
+            >
               <iframe
                 title="Hotel Dreamland Puri Google Maps Location"
                 src={HOTEL.mapsEmbedUrl}
@@ -213,35 +224,46 @@ export default function ContactPage() {
                 referrerPolicy="no-referrer-when-downgrade"
                 className="w-full border-0"
               />
-            </div>
+            </ClipRevealImage>
           </Reveal>
         </div>
       </section>
 
       {/* HOW TO REACH */}
-      <section className="bg-white border-y border-[#E7E1D6] py-12">
+      <section className="bg-white border-y border-[#E7E1D6] py-12 overflow-x-clip">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <h2 className="font-display text-3xl font-bold text-[#0B2239] mb-6">
-              How to Reach Hotel Dreamland Puri
+            <h2 className="font-display text-3xl font-bold text-[#0B2239] mb-6 text-center md:text-left">
+              <EditorialHeadline
+                segments={[{ text: "How to Reach Hotel Dreamland Puri" }]}
+              />
             </h2>
           </Reveal>
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <HorizontalCardDeck
+            direction="right"
+            stagger={0.08}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4"
+          >
             {LANDMARKS.slice(2).map((item) => (
-              <StaggerItem key={item.name}>
-                <InteractiveCard className="h-full rounded-2xl bg-[#FAF8F4] border border-[#E7E1D6] p-5">
-                  <p className="text-xs font-bold text-[#0F6D72]">{item.distance}</p>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[#0B2239]">
-                    From {item.name}
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold text-[#C9973E]">
-                    {item.travelTime}
-                  </p>
-                  <p className="mt-2 text-sm text-[#526273]">{item.description}</p>
-                </InteractiveCard>
-              </StaggerItem>
+              <InteractiveCard
+                key={item.name}
+                className="h-full rounded-2xl bg-[#FAF8F4] border border-[#E7E1D6] p-3.5 md:p-5 hover:border-[#0F6D72]/50 hover:shadow-md transition"
+              >
+                <p className="text-[11px] md:text-xs font-bold text-[#0F6D72]">
+                  {item.distance}
+                </p>
+                <h3 className="mt-1 font-display text-base md:text-xl font-bold text-[#0B2239] leading-snug">
+                  From {item.name}
+                </h3>
+                <p className="mt-1 text-[11px] md:text-xs font-semibold text-[#C9973E]">
+                  {item.travelTime}
+                </p>
+                <p className="mt-1.5 md:mt-2 text-[11px] md:text-sm text-[#526273] leading-relaxed line-clamp-3 md:line-clamp-none">
+                  {item.description}
+                </p>
+              </InteractiveCard>
             ))}
-          </StaggerContainer>
+          </HorizontalCardDeck>
         </div>
       </section>
 

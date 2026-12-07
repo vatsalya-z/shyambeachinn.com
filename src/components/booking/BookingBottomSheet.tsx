@@ -1,14 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import {
-  Calendar,
-  CheckCircle2,
-  MessageCircle,
-  Phone,
-  Users,
-  X,
-} from "lucide-react";
+import { FaCheckCircle, FaUsers, FaWhatsapp } from "react-icons/fa";
+import { IoCalendar, IoCall, IoClose } from "react-icons/io5";
 import { HOTEL, ROOMS, getWhatsAppUrl } from "@/data/hotel";
 import type { BookingPrefill } from "@/components/booking/BookingProvider";
 
@@ -124,7 +118,7 @@ export function BookingBottomSheet({
               aria-label="Close booking sheet"
               className="flex h-10 w-10 items-center justify-center rounded-full bg-white border border-[#E7E1D6] text-[#12202E] active:scale-95 transition"
             >
-              <X className="h-5 w-5" />
+              <IoClose className="h-5 w-5" />
             </button>
           </div>
         </div>
@@ -132,8 +126,8 @@ export function BookingBottomSheet({
         <div className="p-5">
           {confirmation ? (
             <div className="rounded-2xl bg-white border border-[#E7E1D6] p-5 text-center space-y-4">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#0F6D72]/15 text-[#0F6D72]">
-                <CheckCircle2 className="h-7 w-7" />
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-[#16A34A]">
+                <FaCheckCircle className="h-7 w-7" />
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#0F6D72]">
@@ -151,16 +145,16 @@ export function BookingBottomSheet({
                   href={confirmation.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#0F6D72] px-5 text-sm font-semibold text-white shadow-sm active:scale-[0.98] transition"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#128C7E] px-5 text-sm font-semibold text-white shadow-sm active:scale-[0.98] transition"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <FaWhatsapp className="h-4 w-4 text-white" />
                   Send Details on WhatsApp Now
                 </a>
                 <a
                   href={HOTEL.phoneHref}
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-[#0B2239]/20 bg-white px-5 text-sm font-semibold text-[#0B2239] active:scale-[0.98] transition"
                 >
-                  <Phone className="h-4 w-4" />
+                  <IoCall className="h-4 w-4 text-[#0284C7]" />
                   Call Front Desk ({HOTEL.phoneDisplay})
                 </a>
               </div>
@@ -187,7 +181,7 @@ export function BookingBottomSheet({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-[#0F6D72]" />
+                    <IoCalendar className="h-3.5 w-3.5 text-[#2563EB]" />
                     Check-in (9 AM)
                   </label>
                   <input
@@ -199,7 +193,7 @@ export function BookingBottomSheet({
                 </div>
                 <div>
                   <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-[#0F6D72]" />
+                    <IoCalendar className="h-3.5 w-3.5 text-[#2563EB]" />
                     Check-out (7 AM)
                   </label>
                   <input
@@ -214,7 +208,7 @@ export function BookingBottomSheet({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
-                    <Users className="h-3.5 w-3.5 text-[#0F6D72]" />
+                    <FaUsers className="h-3.5 w-3.5 text-[#0F6D72]" />
                     Guests
                   </label>
                   <select
@@ -292,16 +286,16 @@ export function BookingBottomSheet({
                     href={whatsappDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center justify-center gap-1.5 rounded-2xl bg-[#0F6D72] px-3 text-xs sm:text-sm font-semibold text-white active:scale-[0.98] transition"
+                    className="inline-flex h-11 items-center justify-center gap-1.5 rounded-2xl bg-[#128C7E] px-3 text-xs sm:text-sm font-semibold text-white active:scale-[0.98] transition"
                   >
-                    <MessageCircle className="h-4 w-4" />
+                    <FaWhatsapp className="h-4 w-4 text-white" />
                     WhatsApp Now
                   </a>
                   <a
                     href={HOTEL.phoneHref}
                     className="inline-flex h-11 items-center justify-center gap-1.5 rounded-2xl border border-[#E7E1D6] bg-white px-3 text-xs sm:text-sm font-semibold text-[#0B2239] active:scale-[0.98] transition"
                   >
-                    <Phone className="h-4 w-4 text-[#C9973E]" />
+                    <IoCall className="h-4 w-4 text-[#0284C7]" />
                     Call {HOTEL.phoneDisplay}
                   </a>
                 </div>

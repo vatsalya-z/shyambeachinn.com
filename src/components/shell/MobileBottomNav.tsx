@@ -4,14 +4,40 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { BedDouble, Home, Images, Info, PhoneCall } from "lucide-react";
+import {
+  IoBed,
+  IoBedOutline,
+  IoCall,
+  IoCallOutline,
+  IoHome,
+  IoHomeOutline,
+  IoImages,
+  IoImagesOutline,
+  IoInformationCircle,
+  IoInformationCircleOutline,
+} from "react-icons/io5";
 
 const TABS = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/rooms", label: "Rooms", icon: BedDouble },
-  { href: "/gallery", label: "Gallery", icon: Images },
-  { href: "/about", label: "About", icon: Info },
-  { href: "/contact", label: "Contact", icon: PhoneCall },
+  { href: "/", label: "Home", icon: IoHomeOutline, activeIcon: IoHome },
+  { href: "/rooms", label: "Rooms", icon: IoBedOutline, activeIcon: IoBed },
+  {
+    href: "/gallery",
+    label: "Gallery",
+    icon: IoImagesOutline,
+    activeIcon: IoImages,
+  },
+  {
+    href: "/about",
+    label: "About",
+    icon: IoInformationCircleOutline,
+    activeIcon: IoInformationCircle,
+  },
+  {
+    href: "/contact",
+    label: "Contact",
+    icon: IoCallOutline,
+    activeIcon: IoCall,
+  },
 ];
 
 export function MobileBottomNav() {
@@ -25,7 +51,7 @@ export function MobileBottomNav() {
       <div className="grid grid-cols-5 h-[66px] px-1">
         {TABS.map((tab) => {
           const active = pathname === tab.href;
-          const Icon = tab.icon;
+          const Icon = active ? tab.activeIcon : tab.icon;
           return (
             <Link
               key={tab.href}
@@ -47,7 +73,6 @@ export function MobileBottomNav() {
                       ? "text-[#0F6D72]"
                       : "text-[#526273] group-hover:text-[#0B2239]"
                   }`}
-                  strokeWidth={active ? 2.3 : 1.9}
                 />
               </span>
               <span

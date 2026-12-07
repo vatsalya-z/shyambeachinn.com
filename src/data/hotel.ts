@@ -295,8 +295,8 @@ export const GALLERY_IMAGES: GalleryItem[] = [
   {
     id: "ext-6",
     src: "/images/exterior/night-courtyard.jpg",
-    alt: "Front tiled terrace courtyard at Hotel Dreamland Puri at night",
-    caption: "Front tiled courtyard looking straight toward the beach at night",
+    alt: "Evening facade and illuminated entry forecourt at Hotel Dreamland Puri",
+    caption: "Spotless evening elevation along New Marine Drive Road, Puri",
     category: "Exterior",
     aspect: "portrait",
   },
@@ -311,8 +311,8 @@ export const GALLERY_IMAGES: GalleryItem[] = [
   {
     id: "ext-8",
     src: "/images/exterior/restaurant-patio.jpg",
-    alt: "Outdoor wicker patio seating outside Bay View Multicuisine Restaurant",
-    caption: "Open-air patio seating outside Bay View Multicuisine Restaurant",
+    alt: "Bay View Multicuisine Restaurant frontage and illuminated steps at Hotel Dreamland Puri",
+    caption: "Bay View Multicuisine Restaurant dining frontage & landscaped entrance",
     category: "Exterior",
     aspect: "landscape",
   },
@@ -353,8 +353,8 @@ export const GALLERY_IMAGES: GalleryItem[] = [
   {
     id: "view-3",
     src: "/images/views/beach-shacks-night.jpg",
-    alt: "Beachfront gazebos in front of Hotel Dreamland Puri at night",
-    caption: "Evening beachside ambiance directly across from the property",
+    alt: "Golden Beach umbrellas and rolling Bay of Bengal waves opposite Hotel Dreamland Puri",
+    caption: "Clean beachfront promenade & umbrellas directly across from the property",
     category: "Sea View",
     aspect: "landscape",
   },
@@ -503,18 +503,18 @@ export const GALLERY_IMAGES: GalleryItem[] = [
   {
     id: "din-4",
     src: "/images/dining/south-indian-meals.jpg",
-    alt: "South Indian masala dosa and Indian curry meals at Bay View Restaurant",
-    caption: "Crispy masala dosa, sambar, coconut chutney & homestyle curries",
+    alt: "Coastal thali and freshly prepared multicuisine dishes at Bay View Restaurant",
+    caption: "Signature thalis, coastal curries & freshly cooked meals at Bay View Restaurant",
     category: "Dining",
     aspect: "portrait",
   },
   {
     id: "din-5",
     src: "/images/dining/beachside-refreshments.jpg",
-    alt: "Golden Beach sunset and fresh refreshments near Hotel Dreamland Puri",
-    caption: "Golden Beach evenings & coastal refreshments",
+    alt: "Golden Beach sunrise & serene beachfront lounge opposite Hotel Dreamland Puri",
+    caption: "Sunrise Golden Beach horizon just steps from Bay View Restaurant",
     category: "Dining",
-    aspect: "landscape",
+    aspect: "portrait",
   },
 ];
 
@@ -541,10 +541,10 @@ export const DINING_HIGHLIGHTS = [
     image: "/images/dining/morning-breakfast.jpg",
   },
   {
-    title: "Multicuisine & South Indian",
+    title: "Coastal Curries & Multicuisine",
     subtitle: "Bengali · Indian · Chinese · South Indian",
     description:
-      "Crispy masala dosas with sambar and coconut chutney alongside North Indian curries and Chinese dishes for every palate in your group.",
+      "Freshly prepared coastal fish curries, homestyle thalis, North Indian favorites, and South Indian specialties for every family member.",
     image: "/images/dining/south-indian-meals.jpg",
   },
 ];
