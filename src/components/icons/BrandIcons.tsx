@@ -2,7 +2,7 @@ import React from "react";
 
 export type IconProps = React.SVGProps<SVGSVGElement>;
 
-/** Signature Hotel Dreamland Puri coastal sun-arch & wave emblem */
+/** Signature Shyam Beach Inn coastal temple-dome & wave emblem */
 export function BrandCrest({ className = "h-5 w-5", ...props }: IconProps) {
   return (
     <svg

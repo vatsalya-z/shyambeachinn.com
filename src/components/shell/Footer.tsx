@@ -31,7 +31,7 @@ export function Footer() {
               </div>
             </div>
             <p className="text-sm text-white/80 leading-relaxed">
-              Colonial-inspired seafront stay directly across New Marine Drive Rd from Golden Beach, Puri — 3 km from Shree Jagannath Temple.
+              Newly constructed 4.9★ boutique stay at C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Sipasurubili, Puri — steps from Golden Beach.
             </p>
             <a
               href={HOTEL.gmbUrl}
@@ -70,7 +70,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/gallery" className="hover:text-white transition">
-                  Photo Gallery (32 Photos)
+                  Photo Gallery (18 Photos)
                 </Link>
               </li>
               <li>
@@ -129,7 +129,7 @@ export function Footer() {
                 WhatsApp Reception
               </a>
               <p className="text-xs text-white/65 pt-1">
-                Landlines: {HOTEL.landlines.join(" / ")}
+                Plus Code: {HOTEL.address.plusCode}
               </p>
             </div>
           </div>
@@ -140,7 +140,7 @@ export function Footer() {
             © 2026 {HOTEL.name} ({HOTEL.domain.replace("https://", "")}). All rights reserved.
           </p>
           <p>
-            Ballia Panda, New Marine Drive Rd, Puri, Odisha 752001 ·{" "}
+            {HOTEL.address.full} ·{" "}
             <a
               href={HOTEL.gmbUrl}
               target="_blank"

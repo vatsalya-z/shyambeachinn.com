@@ -47,7 +47,7 @@ export function BookingBottomSheet({
   if (!isOpen) return null;
 
   const whatsappDirectUrl = getWhatsAppUrl(
-    `Hello Hotel Dreamland Puri, I'd like to book:\n• Room: ${roomType}\n• Guests: ${guests}\n• Check-in: ${checkIn || "Flexible"}\n• Check-out: ${checkOut || "Flexible"}\n• Name: ${name || "Guest"}\n• Phone: ${phone || "Not shared"}${notes ? `\n• Note: ${notes}` : ""}`
+    `Hello Shyam Beach Inn Puri, I'd like to book:\n• Room: ${roomType}\n• Guests: ${guests}\n• Check-in: ${checkIn || "Flexible"}\n• Check-out: ${checkOut || "Flexible"}\n• Name: ${name || "Guest"}\n• Phone: ${phone || "Not shared"}${notes ? `\n• Note: ${notes}` : ""}`
   );
 
   async function handleSubmit(e: React.FormEvent) {

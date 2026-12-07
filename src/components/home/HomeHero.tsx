@@ -195,11 +195,11 @@ export function HomeHero() {
                 transition={{ duration: 0.55, delay: 0.18 }}
                 className="text-base lg:text-lg text-white/90 leading-relaxed max-w-xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)]"
               >
-                Colonial coastal elegance meets newly renovated 4th &amp; 5th floor sea-view rooms — steps from the Bay of Bengal, 3 km from Shree Jagannath Temple, and home to{" "}
+                Rated{" "}
                 <strong className="text-white font-semibold">
-                  {HOTEL.restaurantName}
-                </strong>
-                .
+                  4.9★ on Google (66 reviews)
+                </strong>{" "}
+                — newly constructed spotless AC rooms, glass balconies, side sea-view dining &amp; front car/bike parking at C1, New Marine Drive Rd near Sagar Vihar, Puri.
               </motion.p>
 
               <motion.div
@@ -247,14 +247,14 @@ export function HomeHero() {
               <div className="pointer-events-auto w-full max-w-sm rounded-3xl bg-[#071829]/78 backdrop-blur-xl border border-white/18 p-4 text-white shadow-[0_24px_60px_rgba(0,0,0,0.45)] space-y-3.5">
                 <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10">
                   <Image
-                    src="/images/hero/pro-seaview-room-desktop.jpg"
-                    alt="Deluxe Sea View Room at Hotel Dreamland Puri"
+                    src="/images/hero/shyam-deluxe-king-desktop.jpg"
+                    alt="Deluxe King Room at Shyam Beach Inn Puri"
                     fill
                     sizes="360px"
                     className="object-cover"
                   />
                   <span className="absolute top-2.5 left-2.5 rounded-full bg-[#071829]/85 backdrop-blur-xs px-2.5 py-1 text-[10px] font-semibold text-[#E7B75F] border border-[#C9973E]/30">
-                    4th &amp; 5th Floor Sea View
+                    4.9★ Rated · Newly Built
                   </span>
                 </div>
 
@@ -264,7 +264,7 @@ export function HomeHero() {
                       Direct Tariff Starting
                     </p>
                     <p className="font-display text-2xl font-bold text-white">
-                      ₹3,495 <span className="text-xs font-sans font-normal text-white/70">/ night</span>
+                      ₹2,037 <span className="text-xs font-sans font-normal text-white/70">/ night</span>
                     </p>
                   </div>
                   <Link
@@ -278,16 +278,16 @@ export function HomeHero() {
 
                 <div className="grid grid-cols-3 gap-2 pt-1 border-t border-white/12 text-center">
                   <div className="rounded-xl bg-white/6 py-2 px-1">
-                    <p className="text-xs font-bold text-[#E7B75F]">0 m</p>
+                    <p className="text-xs font-bold text-[#E7B75F]">1–2 Min</p>
                     <p className="text-[10px] text-white/70">Golden Beach</p>
                   </div>
                   <div className="rounded-xl bg-white/6 py-2 px-1">
-                    <p className="text-xs font-bold text-white">9:00 AM</p>
-                    <p className="text-[10px] text-white/70">Check-in</p>
+                    <p className="text-xs font-bold text-white">4.9 ★</p>
+                    <p className="text-[10px] text-white/70">66 Reviews</p>
                   </div>
                   <div className="rounded-xl bg-white/6 py-2 px-1">
-                    <p className="text-xs font-bold text-[#5EEAD4]">Bengali</p>
-                    <p className="text-[10px] text-white/70">Bay View Dining</p>
+                    <p className="text-xs font-bold text-[#5EEAD4]">Free</p>
+                    <p className="text-[10px] text-white/70">Breakfast Plans</p>
                   </div>
                 </div>
               </div>
@@ -341,7 +341,7 @@ export function HomeHero() {
               className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-[#071829]/78 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] font-semibold text-white"
             >
               <FaStar className="h-3 w-3 text-[#FBBC05]" />
-              <span>3.9 ★ (1,285)</span>
+              <span>{HOTEL.rating.value} ★ ({HOTEL.rating.count})</span>
             </a>
 
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#071829]/72 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[10px] font-medium text-[#E7B75F]">
@@ -396,8 +396,7 @@ export function HomeHero() {
           </h1>
 
           <p className="mt-2 text-center text-[13px] text-[#526273] leading-relaxed">
-            Colonial coastal stay with 4th &amp; 5th floor sea-view rooms, authentic Bengali meals at{" "}
-            <strong className="text-[#0B2239]">{HOTEL.restaurantName}</strong>, 3 km from Shree Jagannath Temple.
+            Newly built 4.9★ coastal stay at C1, New Marine Drive Rd near Sagar Vihar — spotless AC rooms from ₹2,037, sea-view dining &amp; front parking.
           </p>
 
           {/* Android 4-Tile Tonal Quick Action Dock */}

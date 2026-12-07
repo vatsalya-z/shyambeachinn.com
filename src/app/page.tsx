@@ -39,9 +39,9 @@ import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "Hotel Dreamland Puri | Seafront Hotel Across from Golden Beach, Puri",
+  title: "Shyam Beach Inn | 4.9★ Boutique Hotel Near Golden Beach, Puri",
   description:
-    "Stay across New Marine Drive Rd from Golden Beach at Hotel Dreamland Puri. Renovated sea-view rooms, Bay View Multicuisine Restaurant (Bengali cuisine), 3 km from Shree Jagannath Temple. Call 083192 27897.",
+    "Stay at newly constructed Shyam Beach Inn, C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Puri. Rated 4.9★ (66 reviews). Spotless AC rooms from ₹2,037/night, sea-view dining & front parking. Call +91 82748 81279.",
   alternates: { canonical: "/" },
 };
 
@@ -101,7 +101,7 @@ export default function HomePage() {
       {/* 3. INTERACTIVE SIGNATURE ROOMS SHOWCASE */}
       <SignatureRoomsShowcase />
 
-      {/* 4. DARK EDITORIAL CULINARY BAND — BAY VIEW MULTICUISINE RESTAURANT */}
+      {/* 4. DARK EDITORIAL DINING & RELAXATION BAND — SEA-VIEW DINING LOUNGE */}
       <section className="relative overflow-hidden bg-[#071829] text-white py-14 md:py-20 my-6">
         <div
           aria-hidden="true"
@@ -116,7 +116,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <Reveal direction="left" className="lg:col-span-5 space-y-5 text-center lg:text-left">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C9973E]">
-                In-House Culinary Signature
+                Dining &amp; Coastal Relaxation
               </p>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight">
                 <EditorialHeadline
@@ -124,16 +124,16 @@ export default function HomePage() {
                 />
               </h2>
               <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-                Praised across Google reviews for authentic, hygienic Bengali homestyle thalis — steaming basmati rice, jhuri aloo bhaja, aloo posto, fresh coastal fish curry, crispy South Indian dosas, morning puris, and open-air patio dining.
+                Praised across our 4.9★ Google reviews for hygienic, tasty meals, breakfast buffet options, and a bright dining lounge with side views of Golden Beach — plus complimentary in-room tea/coffee kettle stations and glass balconies.
               </p>
 
               <div className="flex flex-wrap justify-center lg:justify-start gap-2 pt-1">
                 {[
-                  "Authentic Bengali Thali",
-                  "Coastal Fish Curry",
-                  "Morning Breakfast",
-                  "South Indian & Chinese",
-                  "24/7 Room Service",
+                  "Side Sea-View Dining",
+                  "Free Breakfast Plans",
+                  "In-Room Kettle & Tea",
+                  "Glass Balconies",
+                  "Attentive Room Service",
                 ].map((tag) => (
                   <span
                     key={tag}
@@ -210,15 +210,15 @@ export default function HomePage() {
             >
               <ParallaxFrame speed={5} className="h-full w-full">
                 <Image
-                  src="/images/amenities/reception-desk.jpg"
-                  alt="Hotel Dreamland Puri 24/7 Reception & Travel Desk"
+                  src="/images/exterior/night-facade-signboard.jpg"
+                  alt="Shyam Beach Inn illuminated evening entrance and front office in Baliapanda, Puri"
                   fill
                   sizes="(max-width: 1024px) 95vw, 48vw"
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
               </ParallaxFrame>
               <div className="absolute bottom-3 left-3 rounded-full bg-[#071829]/85 backdrop-blur-xs px-3.5 py-1 text-xs font-semibold text-white">
-                24/7 Reception &amp; Puri Travel Desk
+                Shyam Beach Inn · Baliapanda, Puri
               </div>
             </ClipRevealImage>
             <ClipRevealImage
@@ -227,8 +227,8 @@ export default function HomePage() {
               className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E7E1D6] group"
             >
               <Image
-                src="/images/amenities/lobby-beach-view.jpg"
-                alt="Ground floor lobby lounge overlooking Golden Beach"
+                src="/images/amenities/reception-lobby.jpg"
+                alt="Modern reception lobby and LED ring chandelier at Shyam Beach Inn Puri"
                 fill
                 sizes="(max-width: 1024px) 46vw, 24vw"
                 className="object-cover transition duration-700 group-hover:scale-105"
@@ -240,8 +240,8 @@ export default function HomePage() {
               className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E7E1D6] group"
             >
               <Image
-                src="/images/exterior/restaurant-patio.jpg"
-                alt="Bay View Multicuisine Restaurant frontage at Hotel Dreamland Puri"
+                src="/images/amenities/bathroom-towels.jpg"
+                alt="Modern rain-shower tiled bathroom and fresh bath towels at Shyam Beach Inn Puri"
                 fill
                 sizes="(max-width: 1024px) 46vw, 24vw"
                 className="object-cover transition duration-700 group-hover:scale-105"
@@ -288,8 +288,8 @@ export default function HomePage() {
 
             <div className="rounded-2xl bg-white border border-[#E7E1D6] p-4 text-xs text-[#526273] flex flex-col text-center md:flex-row md:text-left items-center justify-between gap-2.5 md:gap-3">
               <span>
-                <strong className="text-[#0B2239]">Transparent Policy:</strong>{" "}
-                Paid Wi-Fi &amp; paid breakfast; free open parking in front of the hotel.
+                <strong className="text-[#0B2239]">Guest Highlights:</strong>{" "}
+                Free breakfast rate plans, dedicated car &amp; bike front parking, and 4.9★ front-office hospitality.
               </span>
               <Link
                 href="/about"
@@ -342,13 +342,12 @@ export default function HomePage() {
                 </div>
                 <div className="text-right">
                   <div className="flex items-center justify-end gap-0.5">
-                    {[1, 2, 3, 4].map((i) => (
+                    {[1, 2, 3, 4, 5].map((i) => (
                       <FaStar
                         key={i}
                         className="h-4 w-4 text-[#FBBC05]"
                       />
                     ))}
-                    <FaStar className="h-4 w-4 text-[#FBBC05]/45" />
                   </div>
                   <p className="mt-1 text-xs text-white/75">
                     {HOTEL.rating.count.toLocaleString("en-IN")} total ratings
@@ -379,7 +378,7 @@ export default function HomePage() {
               </div>
 
               <p className="text-[11px] text-white/70 leading-relaxed pt-1">
-                Guests highlight 4th &amp; 5th floor sea views, polite reception hospitality, and authentic Bengali meals.
+                Guests consistently praise newly constructed clean rooms, polite front-office hospitality, sea-view dining, and front car &amp; bike parking.
               </p>
             </CenterFocusBand>
 

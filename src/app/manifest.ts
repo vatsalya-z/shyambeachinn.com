@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Hotel Dreamland Puri",
-    short_name: "Dreamland Puri",
+    name: "Shyam Beach Inn Puri",
+    short_name: "Shyam Beach Inn",
     description:
-      "Seafront hotel across from Golden Beach on New Marine Drive Rd, Puri. Book sea-view rooms, authentic Bengali dining at Bay View Restaurant, and direct inquiries.",
+      "4.9★ newly constructed beachside hotel at C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Puri. Clean AC rooms, sea-view dining & front parking.",
     start_url: "/",
     display: "standalone",
     orientation: "portrait",

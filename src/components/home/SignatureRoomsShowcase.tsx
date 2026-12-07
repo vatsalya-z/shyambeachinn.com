@@ -27,11 +27,11 @@ export function SignatureRoomsShowcase() {
       <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 text-center lg:text-left">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6D72]">
-            Curated Stays · Renovated &amp; Heritage Wings
+            Newly Constructed · Spotless AC Interiors
           </p>
           <h2 className="mt-1 font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-[#0B2239]">
             <EditorialHeadline
-              segments={[{ text: "Signature Rooms & Sea-View Suites" }]}
+              segments={[{ text: "Signature Rooms & Family Suites" }]}
             />
           </h2>
           <p className="mt-2 text-sm text-[#526273] max-w-2xl mx-auto lg:mx-0">
@@ -140,7 +140,7 @@ export function SignatureRoomsShowcase() {
               </button>
               <a
                 href={getWhatsAppUrl(
-                  `Hello Hotel Dreamland Puri, please share availability for "${activeRoom.name}".`
+                  `Hello Shyam Beach Inn Puri, please share availability for "${activeRoom.name}".`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

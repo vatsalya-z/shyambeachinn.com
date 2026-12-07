@@ -33,19 +33,19 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(HOTEL.domain),
   title: {
-    default: "Hotel Dreamland Puri | Seafront Hotel on Golden Beach, New Marine Drive Rd",
-    template: "%s | Hotel Dreamland Puri",
+    default: "Shyam Beach Inn | Boutique Hotel Near Golden Beach, New Marine Drive Rd, Puri",
+    template: "%s | Shyam Beach Inn Puri",
   },
   description:
-    "Stay directly across Golden Beach at Hotel Dreamland Puri (New Marine Drive Rd, Baliapanda). Sea-view balcony rooms, Bay View Multicuisine Restaurant with authentic Bengali food, 3 km from Shree Jagannath Temple. Call 083192 27897.",
+    "Rated 4.9★ on Google (66 reviews). Stay at newly constructed Shyam Beach Inn, C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Puri. Spotless AC rooms, glass balconies, side sea-view dining & free breakfast options. Call +91 82748 81279.",
   keywords: [
-    "Hotel Dreamland Puri",
+    "Shyam Beach Inn",
+    "Shyam Beach Inn Puri",
     "shyambeachinn.com",
     "hotels in Puri near Golden Beach",
-    "sea view hotel in Puri",
     "New Marine Drive Road Puri hotel",
-    "Baliapanda Puri hotels",
-    "Bengali food hotel in Puri",
+    "Baliapanda Housing Board Colony hotel",
+    "Sipasurubili Puri hotel near Sagar Vihar",
     "hotels near Shree Jagannath Temple Puri",
   ],
   alternates: {
@@ -63,24 +63,24 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: HOTEL.domain,
     siteName: HOTEL.name,
-    title: "Hotel Dreamland Puri | Seafront Rooms & Bay View Restaurant",
+    title: "Shyam Beach Inn Puri | 4.9★ Newly Built Beachside Hotel",
     description:
-      "Across from Golden Beach on New Marine Drive Rd, Puri. 3.9★ from 1,285 Google reviews. Book sea-view balcony rooms & authentic Bengali dining directly.",
+      "C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Puri. 4.9★ from 66 Google reviews. Clean designer AC rooms from ₹2,037/night, front parking & sea-view dining.",
     images: [
       {
-        url: "/images/exterior/hero-dusk-facade.jpg",
-        width: 1024,
-        height: 768,
-        alt: "Hotel Dreamland Puri illuminated facade at dusk",
+        url: "/images/exterior/night-facade-signboard.jpg",
+        width: 1600,
+        height: 900,
+        alt: "Shyam Beach Inn illuminated evening facade and signboard in Baliapanda, Puri",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hotel Dreamland Puri | Seafront Hotel on Golden Beach",
+    title: "Shyam Beach Inn | 4.9★ Coastal Hotel on New Marine Drive Rd, Puri",
     description:
-      "Sea-view rooms, authentic Bengali thalis at Bay View Restaurant, 3 km from Jagannath Temple. Direct booking: 083192 27897.",
-    images: ["/images/exterior/hero-dusk-facade.jpg"],
+      "Newly built spotless AC rooms near Golden Beach & Sagar Vihar, Puri. Free breakfast options & front car/bike parking. Call +91 82748 81279.",
+    images: ["/images/exterior/night-facade-signboard.jpg"],
   },
   robots: {
     index: true,

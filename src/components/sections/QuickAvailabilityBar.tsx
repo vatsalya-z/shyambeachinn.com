@@ -32,7 +32,7 @@ export function QuickAvailabilityBar() {
             className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#526273] mb-1 px-1"
           >
             <IoCalendar className="h-3 w-3 text-[#2563EB]" />
-            Check-in (9 AM)
+            Check-in (10 AM)
           </label>
           <input
             id={`${baseId}-checkin`}
@@ -49,7 +49,7 @@ export function QuickAvailabilityBar() {
             className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#526273] mb-1 px-1"
           >
             <IoCalendar className="h-3 w-3 text-[#2563EB]" />
-            Check-out (7 AM)
+            Check-out (8 AM)
           </label>
           <input
             id={`${baseId}-checkout`}

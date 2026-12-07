@@ -19,8 +19,8 @@ interface CtaBannerProps {
 
 export function CtaBanner({
   eyebrow = "Direct Reservation Desk",
-  heading = "Book Your Seafront Stay at Hotel Dreamland Puri",
-  subtext = "Speak directly with our reception for 4th & 5th floor sea-view rooms, family suites, and early train arrival support — zero middleman markups.",
+  heading = "Book Your Stay Directly at Shyam Beach Inn Puri",
+  subtext = "Speak directly with our polite front-office team for Deluxe King, Executive Balcony, and 3/4-Bed Family rooms near Golden Beach — starting from ₹2,037/night.",
   defaultRoom,
 }: CtaBannerProps) {
   const { openBookingSheet } = useBooking();
@@ -67,7 +67,7 @@ export function CtaBanner({
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#128C7E] border border-white/25 px-5 text-sm font-semibold text-white hover:bg-[#0f7a6d] hover:-translate-y-0.5 active:scale-[0.98] transition"
               >
                 <FaWhatsapp className="h-4 w-4 text-white" />
-                WhatsApp +91 83192 27897
+                WhatsApp {HOTEL.phoneDisplay}
               </a>
 
               <div className="grid grid-cols-2 sm:flex gap-2">

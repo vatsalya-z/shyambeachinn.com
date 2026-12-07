@@ -50,7 +50,7 @@ export function RoomsClient() {
 
       <motion.div
         layout
-        className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 md:gap-6 overflow-x-clip"
+        className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr items-stretch gap-2.5 sm:gap-4 md:gap-6 overflow-x-clip"
       >
         <AnimatePresence mode="popLayout">
           {filtered.map((room, idx) => (
@@ -70,11 +70,7 @@ export function RoomsClient() {
                 delay: idx * 0.05,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={
-                filtered.length % 2 === 1 && idx === filtered.length - 1
-                  ? "col-span-2 md:col-span-1"
-                  : ""
-              }
+              className="h-full flex"
             >
               <RoomCard room={room} />
             </motion.div>

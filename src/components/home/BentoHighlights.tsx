@@ -23,7 +23,7 @@ export function BentoHighlights() {
       <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 text-center md:text-left">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6D72]">
-            The Dreamland Distinction
+            The Shyam Beach Inn Distinction
           </p>
           <h2 className="mt-1 font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-[#0B2239] leading-tight">
             <EditorialHeadline
@@ -49,8 +49,8 @@ export function BentoHighlights() {
             <ClipRevealImage wipe="left" className="absolute inset-0">
               <ParallaxFrame speed={6} className="h-full w-full">
                 <Image
-                  src="/images/views/balcony-sea-view.jpg"
-                  alt="Balcony view of Golden Beach and Bay of Bengal from Hotel Dreamland Puri"
+                  src="/images/views/upper-window-sea-view.jpg"
+                  alt="Panoramic view of Golden Beach and Bay of Bengal from Shyam Beach Inn Puri"
                   fill
                   sizes="(max-width: 1024px) 95vw, 42vw"
                   className="object-cover transition duration-700 group-hover:scale-105"
@@ -61,18 +61,18 @@ export function BentoHighlights() {
             <div className="absolute top-4 left-4">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 backdrop-blur-xs px-3 py-1 text-[11px] font-bold text-[#0B2239]">
                 <FaUmbrellaBeach className="h-3.5 w-3.5 text-[#0284C7]" />
-                0 m Across Golden Beach
+                1–2 Min Walk to Golden Beach
               </span>
             </div>
             <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white space-y-1.5 transition-transform duration-500 group-hover:-translate-y-1">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C9973E]">
-                Baliapanda Seafront · Near Puri Lighthouse
+                C1, New Marine Drive Rd · Near Sagar Vihar
               </p>
               <h3 className="font-display text-2xl sm:text-3xl font-bold leading-snug">
-                Peaceful, Less-Crowded Beachfront Right Outside
+                Peaceful Baliapanda Stay Steps From the Ocean
               </h3>
               <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-                Cross New Marine Drive Road straight onto clean sands while staying 5–7 minutes from bustling Swargadwar.
+                Quiet coastal neighborhood just off New Marine Drive Road — minutes from Swargadwar and Shree Jagannatha Temple.
               </p>
             </div>
           </InteractiveCard>
@@ -127,9 +127,9 @@ export function BentoHighlights() {
                     Direct Rooms
                   </p>
                   <p className="font-display text-3xl sm:text-4xl font-bold text-[#E7B75F]">
-                    <AnimatedCounter target={2999} prefix="₹" />
+                    <AnimatedCounter target={2037} prefix="₹" />
                   </p>
-                  <p className="text-[11px] text-white/75">9 AM Check-in</p>
+                  <p className="text-[11px] text-white/75">Free Breakfast Plans</p>
                 </div>
               </div>
             </div>
@@ -143,8 +143,8 @@ export function BentoHighlights() {
           >
             <InteractiveCard className="group relative h-[195px] sm:h-[220px] md:h-full md:min-h-[215px] overflow-hidden rounded-2xl md:rounded-3xl border border-[#E7E1D6] hover:border-[#C9973E]/60 hover:shadow-xl bg-[#0B2239]">
               <Image
-                src="/images/dining/bengali-thali.jpg"
-                alt="Authentic Bengali Thali at Bay View Multicuisine Restaurant"
+                src="/images/views/dining-sea-view.jpg"
+                alt="Side sea-view dining lounge at Shyam Beach Inn Puri"
                 fill
                 sizes="(max-width: 768px) 46vw, 28vw"
                 className="object-cover transition duration-700 group-hover:scale-105"
@@ -153,21 +153,21 @@ export function BentoHighlights() {
               <div className="absolute inset-x-0 bottom-0 p-3 md:p-5 text-white transition-transform duration-500 group-hover:-translate-y-1">
                 <span className="inline-flex items-center gap-1 text-[9px] md:text-[10px] font-semibold uppercase tracking-wider text-[#C9973E]">
                   <IoRestaurant className="h-3 w-3 text-[#FDBA74] shrink-0" />
-                  <span className="truncate">Bay View Restaurant</span>
+                  <span className="truncate">Sea-View Dining Lounge</span>
                 </span>
                 <h3 className="mt-0.5 font-display text-base sm:text-xl md:text-2xl font-bold leading-tight">
-                  Authentic Bengali Cuisine
+                  Breakfast &amp; Fresh Meals
                 </h3>
                 <p className="mt-1 text-[11px] md:text-xs text-white/80 line-clamp-2 md:line-clamp-none">
-                  Steamed rice, fish curry, aloo posto &amp; breakfast spread
+                  Side beach views, breakfast buffet &amp; hygienic homestyle food
                 </p>
               </div>
             </InteractiveCard>
 
             <InteractiveCard className="group relative h-[195px] sm:h-[220px] md:h-full md:min-h-[215px] overflow-hidden rounded-2xl md:rounded-3xl border border-[#E7E1D6] hover:border-[#C9973E]/60 hover:shadow-xl bg-[#0B2239]">
               <Image
-                src="/images/amenities/banquet-hall.jpg"
-                alt="Sea-View Banquet and Conference Hall at Hotel Dreamland Puri"
+                src="/images/exterior/balcony-night-lounge.jpg"
+                alt="Glass-railing balcony seating and evening lounge at Shyam Beach Inn Puri"
                 fill
                 sizes="(max-width: 768px) 46vw, 28vw"
                 className="object-cover transition duration-700 group-hover:scale-105"
@@ -175,13 +175,13 @@ export function BentoHighlights() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#071829]/92 via-[#071829]/25 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-3 md:p-5 text-white transition-transform duration-500 group-hover:-translate-y-1">
                 <span className="inline-block text-[9px] md:text-[10px] font-semibold uppercase tracking-wider text-[#5EEAD4]">
-                  Events &amp; Gatherings
+                  Newly Constructed
                 </span>
                 <h3 className="mt-0.5 font-display text-base sm:text-xl md:text-2xl font-bold leading-tight">
-                  AC Sea-View Banquet Hall
+                  Glass Balconies &amp; Lounges
                 </h3>
                 <p className="mt-1 text-[11px] md:text-xs text-white/80 line-clamp-2 md:line-clamp-none">
-                  Panoramic Bay of Bengal windows for family functions
+                  Outdoor balcony seating, LED cove ceilings &amp; front parking
                 </p>
               </div>
             </InteractiveCard>

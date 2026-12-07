@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     const body = (await request.json()) as InquiryPayload;
     const name = (body.name || "").trim();
     const phone = (body.phone || "").trim();
-    const roomType = (body.roomType || "Deluxe Sea View Room with Balcony").trim();
+    const roomType = (body.roomType || "Deluxe King Room (Blue-Gold Marble)").trim();
     const checkIn = (body.checkIn || "Flexible").trim();
     const checkOut = (body.checkOut || "Flexible").trim();
     const guests = (body.guests || "2 Adults").trim();
@@ -38,12 +38,12 @@ export async function POST(request: Request) {
     }
 
     const suffix = Math.floor(1000 + Math.random() * 9000);
-    const referenceId = `HDP-${Date.now().toString().slice(-4)}${suffix}`;
+    const referenceId = `SBI-${Date.now().toString().slice(-4)}${suffix}`;
 
     const summary = `Booking Inquiry ${referenceId}: ${name} (${phone}) — ${roomType} for ${guests}, Check-in: ${checkIn}, Check-out: ${checkOut}`;
 
     const whatsappUrl = getWhatsAppUrl(
-      `Hello Hotel Dreamland Puri (Ref: ${referenceId}),\nName: ${name}\nPhone: ${phone}\nRoom: ${roomType}\nGuests: ${guests}\nCheck-in: ${checkIn}\nCheck-out: ${checkOut}${message ? `\nNote: ${message}` : ""}`
+      `Hello Shyam Beach Inn Puri (Ref: ${referenceId}),\nName: ${name}\nPhone: ${phone}\nRoom: ${roomType}\nGuests: ${guests}\nCheck-in: ${checkIn}\nCheck-out: ${checkOut}${message ? `\nNote: ${message}` : ""}`
     );
 
     return NextResponse.json({

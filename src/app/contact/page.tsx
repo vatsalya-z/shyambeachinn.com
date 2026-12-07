@@ -28,9 +28,9 @@ import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "Contact, Phone & Directions | Hotel Dreamland Puri",
+  title: "Contact, Phone & Directions | Shyam Beach Inn Puri",
   description:
-    "Contact Hotel Dreamland Puri on +91 83192 27897 (Call & WhatsApp). Address: Ballia Panda, New Marine Drive Rd, Puri, Odisha 752001 (Plus Code: QRQ3+F9). Direct booking inquiry form & Google Maps.",
+    "Contact Shyam Beach Inn Puri on +91 82748 81279 (Call & WhatsApp). Address: C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda Housing Board Colony, Sipasurubili, Odisha 752001 (Plus Code: QRQ2+6F).",
   alternates: { canonical: "/contact" },
 };
 
@@ -56,7 +56,7 @@ export default function ContactPage() {
             <span className="text-[#C9973E]">{HOTEL.name}</span>
           </>
         }
-        description="Reach our front desk directly for instant room rates, early check-in requests, family bookings, or Bhubaneswar airport shuttle transfers."
+        description="Reach our polite front-office desk directly for instant room rates starting ₹2,037/night, free breakfast options, family rooms, or directions near Sagar Vihar."
         actions={
           <>
             <BookTriggerButton label="Quick Inquiry Sheet" />
@@ -115,7 +115,7 @@ export default function ContactPage() {
                   WhatsApp Chat
                 </p>
                 <p className="text-xs sm:text-sm md:text-base font-bold text-white truncate">
-                  +91 83192 27897
+                  {HOTEL.phoneDisplay}
                 </p>
               </div>
             </a>
@@ -166,7 +166,7 @@ export default function ContactPage() {
           <Reveal direction="right" className="lg:col-span-5 space-y-6">
             <div className="rounded-3xl bg-white border border-[#E7E1D6] p-6 shadow-xs space-y-4">
               <h2 className="font-display text-2xl font-bold text-[#0B2239]">
-                Hotel Address & Landlines
+                Hotel Address &amp; Direct Desk
               </h2>
               <div className="space-y-3 text-sm text-[#526273]">
                 <p>
@@ -184,8 +184,8 @@ export default function ContactPage() {
                   </a>
                 </p>
                 <p>
-                  <strong className="text-[#0B2239] block">Reception Landlines:</strong>
-                  {HOTEL.landlines.join(" / ")}
+                  <strong className="text-[#0B2239] block">Front Parking:</strong>
+                  Dedicated car &amp; bike parking right outside the gate
                 </p>
               </div>
 
@@ -216,7 +216,7 @@ export default function ContactPage() {
               className="overflow-hidden rounded-3xl border border-[#E7E1D6] bg-white shadow-xs"
             >
               <iframe
-                title="Hotel Dreamland Puri Google Maps Location"
+                title="Shyam Beach Inn Google Maps Location"
                 src={HOTEL.mapsEmbedUrl}
                 width="100%"
                 height="320"
@@ -235,7 +235,7 @@ export default function ContactPage() {
           <Reveal>
             <h2 className="font-display text-3xl font-bold text-[#0B2239] mb-6 text-center md:text-left">
               <EditorialHeadline
-                segments={[{ text: "How to Reach Hotel Dreamland Puri" }]}
+                segments={[{ text: "How to Reach Shyam Beach Inn" }]}
               />
             </h2>
           </Reveal>

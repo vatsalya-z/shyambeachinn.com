@@ -37,28 +37,28 @@ const DRAWER_ITEMS = [
   {
     href: "/rooms",
     label: "Rooms & Suites",
-    subtitle: "4th/5th Floor Sea View & Family AC",
+    subtitle: "Deluxe King, Balcony & 4-Bed AC",
     icon: IoBed,
     color: "text-[#2563EB]",
   },
   {
     href: "/gallery",
     label: "Photo Gallery",
-    subtitle: "32 Verified GMB Property Photos",
+    subtitle: "18 Verified GMB Property Photos",
     icon: IoImages,
     color: "text-[#EA580C]",
   },
   {
     href: "/about",
     label: "About & Amenities",
-    subtitle: "Heritage, Dining & Fact Sheet",
+    subtitle: "4.9★ Hospitality, Dining & Facts",
     icon: IoInformationCircle,
     color: "text-[#0284C7]",
   },
   {
     href: "/contact",
     label: "Contact & Directions",
-    subtitle: "Reception, Landlines & Map",
+    subtitle: "Front Desk, WhatsApp & Map",
     icon: IoCall,
     color: "text-[#16A34A]",
   },
@@ -142,7 +142,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                   className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/15 px-3 py-1 text-[11px] font-semibold text-white"
                 >
                   <FaStar className="h-3 w-3 text-[#FBBC05]" />
-                  <span>3.9 ★ ({HOTEL.rating.count.toLocaleString("en-IN")})</span>
+                  <span>{HOTEL.rating.value} ★ ({HOTEL.rating.count})</span>
                 </a>
                 <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-medium text-white/85">
                   <IoTime className="h-3 w-3 text-[#FBBF24]" />

@@ -20,9 +20,9 @@ import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "Rooms & Sea-View Suites | Hotel Dreamland Puri",
+  title: "Rooms & Family Suites | Shyam Beach Inn Puri",
   description:
-    "Explore Deluxe Sea View Balcony Rooms (4th & 5th floor), Renovated Deluxe Double Rooms, Coastal Suites, Family 4-Bed AC Rooms, and Classic Standard stays at Hotel Dreamland Puri.",
+    "Explore newly constructed Deluxe King Rooms (from ₹2,037/night), Executive Balcony Deluxe Rooms, Side Sea-View AC Rooms, Triple Family Rooms, and 4-Bed Family Suites at Shyam Beach Inn Puri.",
   alternates: { canonical: "/rooms" },
 };
 
@@ -41,18 +41,18 @@ export default function RoomsPage() {
       {/* ART-DIRECTED RESPONSIVE GLASS-SHATTER HERO */}
       <PremiumHero
         slides={ROOMS_HERO_SLIDES}
-        eyebrow="Accommodations · 9:00 AM Check-in"
+        eyebrow="Newly Built AC Rooms · 4.9★ Rated"
         title={
           <>
-            Rooms & <span className="text-[#C9973E]">Sea-View Suites</span> in Puri
+            Rooms &amp; <span className="text-[#C9973E]">Family Suites</span> at Shyam Beach Inn
           </>
         }
-        description="From newly renovated 4th & 5th floor sea-facing rooms overlooking Golden Beach to spacious family 4-bed accommodations — call or WhatsApp directly for the best seasonal room rates."
+        description="Spotless designer marble-accent rooms with split AC, flat-screen TVs, electric kettles, glass balconies, and 3/4-bed family options — call or WhatsApp directly for today's best rate."
         actions={
           <>
             <BookTriggerButton label="Request Best Direct Rate" />
             <a
-              href={getWhatsAppUrl("Hello Hotel Dreamland Puri, please share current room tariffs and sea-view room availability.")}
+              href={getWhatsAppUrl("Hello Shyam Beach Inn Puri, please share current room tariffs and availability.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#128C7E] px-5 text-sm font-semibold text-white hover:bg-[#0f7a6d] transition"
@@ -71,8 +71,8 @@ export default function RoomsPage() {
         }
         stats={[
           { label: "Room Types", value: "5 Categories" },
-          { label: "Starting From", value: "₹2,999 / Night" },
-          { label: "Check-out", value: "7:00 AM" },
+          { label: "Starting From", value: "₹2,037 / Night" },
+          { label: "Breakfast", value: "Free Plans" },
         ]}
       />
 
@@ -128,8 +128,8 @@ export default function RoomsPage() {
       />
 
       <CtaBanner
-        heading="Want a 4th or 5th Floor Sea-View Balcony Room?"
-        subtext="Our elevated sea-view rooms book out quickly on weekends and holidays. Message reception on WhatsApp or submit an inquiry to lock your preferred floor."
+        heading="Need a Balcony Room or 4-Bed Family Suite in Puri?"
+        subtext="Our newly built Deluxe, Balcony, and Family AC rooms fill quickly on weekends and holidays. Message Shyam Beach Inn on WhatsApp or call directly to confirm availability."
       />
     </>
   );

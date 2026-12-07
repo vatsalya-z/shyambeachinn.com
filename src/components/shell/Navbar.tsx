@@ -20,11 +20,11 @@ const NAV_LINKS = [
 ];
 
 const MOBILE_TITLES: Record<string, { title: string; subtitle: string }> = {
-  "/": { title: "Dreamland Puri", subtitle: "Golden Beach, Puri" },
-  "/about": { title: "About & Amenities", subtitle: "Heritage Seafront Stay" },
-  "/rooms": { title: "Rooms & Suites", subtitle: "Sea-View & Family Stays" },
-  "/gallery": { title: "Photo Gallery", subtitle: "32 Verified GMB Photos" },
-  "/contact": { title: "Contact & Map", subtitle: "24/7 Desk · 083192 27897" },
+  "/": { title: "Shyam Beach Inn", subtitle: "Baliapanda · Golden Beach" },
+  "/about": { title: "About & Amenities", subtitle: "4.9★ Newly Built Stay" },
+  "/rooms": { title: "Rooms & Suites", subtitle: "Deluxe, Balcony & Family" },
+  "/gallery": { title: "Photo Gallery", subtitle: "18 Verified GMB Photos" },
+  "/contact": { title: "Contact & Map", subtitle: "Front Desk · +91 82748 81279" },
 };
 
 export function Navbar() {
@@ -54,7 +54,7 @@ export function Navbar() {
               <Link
                 href="/"
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B2239] text-[#C9973E] shadow-xs"
-                aria-label="Hotel Dreamland Puri Home"
+                aria-label="Shyam Beach Inn Home"
               >
                 <BrandCrest className="h-5 w-5" />
               </Link>
@@ -97,10 +97,10 @@ export function Navbar() {
             </div>
             <div>
               <span className="block font-display text-2xl font-bold leading-none text-[#0B2239]">
-                Hotel Dreamland Puri
+                Shyam Beach Inn
               </span>
               <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#526273] mt-0.5">
-                Golden Beach · New Marine Drive
+                New Marine Drive · Baliapanda, Puri
               </span>
             </div>
           </Link>

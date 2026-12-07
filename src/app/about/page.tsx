@@ -25,9 +25,9 @@ import { BookTriggerButton } from "@/components/sections/BookTriggerButton";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "About Hotel Dreamland Puri | Heritage Seafront Hotel & Amenities",
+  title: "About Shyam Beach Inn | 4.9★ Boutique Beachside Hotel in Puri",
   description:
-    "Discover the story, hospitality, sea-view banquet hall, Bay View Multicuisine Restaurant, transparent amenities, and Golden Beach location of Hotel Dreamland Puri.",
+    "Discover newly constructed Shyam Beach Inn at C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Sipasurubili, Puri — 4.9★ Google rating, spotless AC rooms, sea-view dining & front parking.",
   alternates: { canonical: "/about" },
 };
 
@@ -45,11 +45,11 @@ export default function AboutPage() {
       {/* ART-DIRECTED RESPONSIVE GLASS-SHATTER HERO */}
       <PremiumHero
         slides={ABOUT_HERO_SLIDES}
-        eyebrow="Our Story · Golden Beach, Puri"
+        eyebrow="Our Story · Baliapanda, Puri"
         title={
           <>
-            Colonial Coastal Charm Across From the{" "}
-            <span className="text-[#C9973E]">Bay of Bengal</span>
+            Modern Coastal Hospitality Steps From{" "}
+            <span className="text-[#C9973E]">Golden Beach</span>
           </>
         }
         description={HOTEL.editorialDescription}
@@ -72,9 +72,9 @@ export default function AboutPage() {
           </>
         }
         stats={[
-          { label: "Google Reviews", value: "3.9 ★ (1,285)" },
-          { label: "Golden Beach", value: "0 m Across" },
-          { label: "Temple Distance", value: "3 km (10 min)" },
+          { label: "Google Rating", value: "4.9 ★ (66)" },
+          { label: "Golden Beach", value: "1–2 Min Walk" },
+          { label: "Temple Distance", value: "3.2 km" },
         ]}
       />
 
@@ -93,10 +93,10 @@ export default function AboutPage() {
               />
             </h2>
             <p className="text-sm sm:text-base text-[#526273] leading-relaxed">
-              Situated in Ballia Panda along New Marine Drive Road beside Hotel Sonar Bangla and near the Puri Lighthouse, Hotel Dreamland Puri offers guests a calmer, clutter-free beach experience right outside our gates while keeping Swargadwar (5–7 min) and Shree Jagannath Temple (3 km) easily accessible.
+              Located at C1, New Marine Drive Road near Sagar Vihar in Baliapanda Housing Board Colony, Sipasurubili, Shyam Beach Inn is a newly constructed hotel offering a quiet, relaxing atmosphere just a 1–2 minute stroll from Golden Beach while keeping Swargadwar (6–8 min) and Shree Jagannatha Temple (3.2 km) effortlessly reachable.
             </p>
             <p className="text-sm sm:text-base text-[#526273] leading-relaxed">
-              Inside, our reception desk greets pilgrims under the blessings of Lord Jagannath, Balabhadra, and Subhadra — helping families with travel arrangements, early morning train arrivals, and local sightseeing.
+              Our guests consistently award us 4.9★ on Google for spotless newly built interiors, designer marble-accent rooms, helpful front-office staff, tasty meals with side sea-view dining, and dedicated car &amp; bike parking right outside.
             </p>
             <div className="hidden lg:flex flex-wrap gap-3 pt-2">
               <a
@@ -115,7 +115,7 @@ export default function AboutPage() {
                 className="inline-flex h-11 items-center gap-2 rounded-2xl border border-[#E7E1D6] bg-white px-5 text-sm font-semibold text-[#0B2239] hover:border-[#0F6D72] hover:-translate-y-0.5 transition"
               >
                 <FaStar className="h-4 w-4 text-[#FBBC05]" />
-                Read 1,285 Google Reviews
+                Read 66 Google Reviews (4.9★)
               </a>
             </div>
           </Reveal>
@@ -126,8 +126,8 @@ export default function AboutPage() {
               className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E7E1D6] group"
             >
               <Image
-                src="/images/amenities/reception-desk.jpg"
-                alt="Hotel Dreamland Puri Reception and Travel Desk"
+                src="/images/amenities/reception-lobby.jpg"
+                alt="Shyam Beach Inn modern marble reception desk and LED ring chandelier"
                 fill
                 sizes="(max-width: 1024px) 46vw, 24vw"
                 className="object-cover transition duration-700 group-hover:scale-105"
@@ -139,8 +139,8 @@ export default function AboutPage() {
               className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E7E1D6] group"
             >
               <Image
-                src="/images/exterior/ornate-entrance.jpg"
-                alt="Hotel Dreamland Puri entrance"
+                src="/images/amenities/tea-coffee-tray.jpg"
+                alt="Complimentary in-room kettle, tea and packaged drinking water at Shyam Beach Inn"
                 fill
                 sizes="(max-width: 1024px) 46vw, 24vw"
                 className="object-cover transition duration-700 group-hover:scale-105"
@@ -153,8 +153,8 @@ export default function AboutPage() {
             >
               <ParallaxFrame speed={5} className="h-full w-full">
                 <Image
-                  src="/images/exterior/restaurant-patio.jpg"
-                  alt="Bay View Multicuisine Restaurant entrance and facade terrace at Hotel Dreamland Puri"
+                  src="/images/exterior/night-facade-signboard.jpg"
+                  alt="Shyam Beach Inn illuminated evening facade and entrance on New Marine Drive Rd, Puri"
                   fill
                   sizes="(max-width: 1024px) 94vw, 48vw"
                   className="object-cover transition duration-700 group-hover:scale-105"
@@ -182,7 +182,7 @@ export default function AboutPage() {
             className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[#E7E1D6] bg-white px-5 text-sm font-semibold text-[#0B2239] transition"
           >
             <FaStar className="h-4 w-4 text-[#FBBC05]" />
-            Read 1,285 Google Reviews
+            Read 66 Google Reviews (4.9★)
           </a>
         </div>
       </section>
@@ -252,7 +252,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <CenterFocusBand>
           <h2 className="font-display text-3xl font-bold text-[#0B2239] mb-6 text-center md:text-left">
-            Distances From Hotel Dreamland Puri
+            Distances From Shyam Beach Inn
           </h2>
           <div className="overflow-x-auto rounded-2xl border border-[#E7E1D6] bg-white">
             <table className="w-full text-left text-sm">

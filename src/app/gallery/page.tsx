@@ -11,9 +11,9 @@ import { GalleryClient } from "@/components/gallery/GalleryClient";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 
 export const metadata: Metadata = {
-  title: "Photo Gallery | Hotel Dreamland Puri",
+  title: "Photo Gallery | Shyam Beach Inn Puri",
   description:
-    "Browse 32 verified Google Business Profile photos of Hotel Dreamland Puri — sea-view rooms, colonial facade, Golden Beach views, Bay View Restaurant, and banquet hall.",
+    "Browse 18 verified Google Business Profile photos of Shyam Beach Inn Puri — illuminated facade, newly built Deluxe & Family AC rooms, glass balconies, modern reception, and side sea views.",
   alternates: { canonical: "/gallery" },
 };
 
@@ -38,7 +38,7 @@ export default function GalleryPage() {
             <span className="text-[#C9973E]">{HOTEL.name}</span>
           </>
         }
-        description="Explore real property photos of our renovated rooms, Bay of Bengal balcony views, Bay View Multicuisine Restaurant dishes, reception, and sea-facing banquet hall."
+        description="Explore authentic Google Business Profile photos of our newly built Deluxe King & 4-Bed Family rooms, glass balconies, modern LED reception lobby, rain-shower bathrooms, and Golden Beach views."
         actions={
           <>
             <BookTriggerButton label="Book This Stay" />
@@ -61,17 +61,17 @@ export default function GalleryPage() {
           </>
         }
         stats={[
-          { label: "Verified Photos", value: "32 Photos" },
-          { label: "Room Shots", value: "11 Rooms" },
-          { label: "Dining & Beach", value: "8 Views" },
+          { label: "Verified Photos", value: "18 Photos" },
+          { label: "Room Shots", value: "9 Rooms" },
+          { label: "Views & Lobby", value: "9 Photos" },
         ]}
       />
 
       <GalleryClient images={GALLERY_IMAGES} />
 
       <CtaBanner
-        heading="Like What You See? Reserve Directly With Reception"
-        subtext="Check live availability for sea-view balcony rooms, family rooms, or event bookings at Hotel Dreamland Puri."
+        heading="Like What You See? Reserve Directly With Shyam Beach Inn"
+        subtext="Check live availability for Deluxe King rooms, glass-balcony stays, or 3/4-bed family suites at Shyam Beach Inn Puri."
       />
     </>
   );

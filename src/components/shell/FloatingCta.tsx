@@ -44,7 +44,7 @@ export function FloatingCta() {
         <div className="fixed bottom-[82px] left-3 right-3 z-30 md:hidden flex items-center justify-between gap-2 rounded-2xl bg-[#0B2239] px-3.5 py-2.5 text-white shadow-xl border border-white/10">
           <div className="min-w-0">
             <p className="text-xs font-semibold truncate">
-              Install Dreamland Puri App
+              Install Shyam Beach Inn App
             </p>
             <p className="text-[11px] text-white/75 truncate">
               Quick rooms, beach map & direct booking

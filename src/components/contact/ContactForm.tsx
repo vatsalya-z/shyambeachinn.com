@@ -52,14 +52,14 @@ export function ContactForm() {
         });
       }
     } catch {
-      setError("Network error. Please call 083192 27897 or message on WhatsApp.");
+      setError(`Network error. Please call ${HOTEL.phoneDisplay} or message on WhatsApp.`);
     } finally {
       setSubmitting(false);
     }
   }
 
   const instantWhatsapp = getWhatsAppUrl(
-    `Hello Hotel Dreamland Puri,\nName: ${name || "Guest"}\nPhone: ${phone || "Not shared"}\nRoom: ${roomType}\nCheck-in: ${checkIn || "Flexible"}\nCheck-out: ${checkOut || "Flexible"}\nGuests: ${guests}${message ? `\nMessage: ${message}` : ""}`
+    `Hello Shyam Beach Inn Puri,\nName: ${name || "Guest"}\nPhone: ${phone || "Not shared"}\nRoom: ${roomType}\nCheck-in: ${checkIn || "Flexible"}\nCheck-out: ${checkOut || "Flexible"}\nGuests: ${guests}${message ? `\nMessage: ${message}` : ""}`
   );
 
   return (
@@ -69,10 +69,10 @@ export function ContactForm() {
           Direct Booking & Inquiry Form
         </p>
         <h2 className="mt-1 font-display text-3xl font-bold text-[#0B2239]">
-          Send a Room or Event Inquiry
+          Send a Room or Family Stay Inquiry
         </h2>
         <p className="mt-2 text-sm text-[#526273]">
-          Ask about 4th/5th floor sea-view availability, family multi-room group rates, early 9:00 AM check-in, or Bhubaneswar Airport shuttle pickup.
+          Ask about Deluxe King rooms, glass-balcony rooms, 3/4-bed family suites, free breakfast plans, or front car &amp; bike parking.
         </p>
       </div>
 
@@ -157,8 +157,8 @@ export function ContactForm() {
                     {r.name}
                   </option>
                 ))}
-                <option value="Sea-View Banquet / Conference Hall">
-                  Sea-View Banquet / Conference Hall
+                <option value="Multi-Room Family / Temple Group">
+                  Multi-Room Family / Temple Group
                 </option>
               </select>
             </div>
@@ -212,7 +212,7 @@ export function ContactForm() {
             </label>
             <textarea
               rows={3}
-              placeholder="e.g., Need 4th/5th floor sea-view room, airport pickup, or early morning arrival..."
+              placeholder="e.g., Need side sea-view room, glass balcony, free breakfast plan, or early train arrival..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               className="w-full rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] p-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"

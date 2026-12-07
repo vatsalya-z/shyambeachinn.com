@@ -30,18 +30,18 @@ export function RoomCard({ room, compact = false }: RoomCardProps) {
   }
 
   const whatsappRoomUrl = getWhatsAppUrl(
-    `Hello Hotel Dreamland Puri, I'd like to inquire about booking the "${room.name}" (starting ₹${room.startingTariff}/night). Please share availability and tariff.`
+    `Hello Shyam Beach Inn Puri, I'd like to inquire about booking the "${room.name}" (starting ₹${room.startingTariff}/night). Please share availability and tariff.`
   );
 
   return (
     <article
       id={room.slug}
-      className="group flex flex-col overflow-hidden rounded-3xl bg-white border border-[#E7E1D6] shadow-xs hover:shadow-xl hover:-translate-y-1 hover:border-[#C9973E]/55 transition-all duration-300"
+      className="group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-white border border-[#E7E1D6] shadow-xs hover:shadow-xl hover:-translate-y-1 hover:border-[#C9973E]/55 transition-all duration-300"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0B2239]/5">
+      <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#0B2239]/5">
         <Image
           src={activeSrc}
-          alt={`${room.name} at Hotel Dreamland Puri`}
+          alt={`${room.name} at Shyam Beach Inn Puri`}
           fill
           sizes="(max-width: 768px) 92vw, (max-width: 1200px) 48vw, 33vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -97,7 +97,7 @@ export function RoomCard({ room, compact = false }: RoomCardProps) {
             <p className="text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.1em] md:tracking-[0.12em] text-[#0F6D72] truncate">
               {room.viewType}
             </p>
-            <h3 className="mt-0.5 md:mt-1 font-display text-base sm:text-xl md:text-2xl font-bold text-[#0B2239] leading-snug line-clamp-2 md:line-clamp-none">
+            <h3 className="mt-0.5 md:mt-1 font-display text-base sm:text-xl md:text-2xl font-bold text-[#0B2239] leading-snug line-clamp-2 min-h-[2.625rem] sm:min-h-[3.25rem] md:min-h-[3.85rem]">
               {room.name}
             </h3>
           </div>
@@ -110,25 +110,25 @@ export function RoomCard({ room, compact = false }: RoomCardProps) {
           </div>
         </div>
 
-        <div className="mt-2 md:mt-2.5 flex flex-wrap items-center gap-1.5 md:gap-2 text-[10px] md:text-xs text-[#526273]">
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF8F4] border border-[#E7E1D6] px-2 md:px-2.5 py-0.5 md:py-1 font-medium">
-            <FaUsers className="h-3 w-3 md:h-3.5 md:w-3.5 text-[#0F6D72]" />
+        <div className="mt-2 md:mt-2.5 flex flex-wrap items-center gap-1.5 md:gap-2 text-[10px] md:text-xs text-[#526273] md:min-h-[2.125rem]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF8F4] border border-[#E7E1D6] px-2 md:px-2.5 py-0.5 md:py-1 font-medium whitespace-nowrap">
+            <FaUsers className="h-3 w-3 md:h-3.5 md:w-3.5 text-[#0F6D72] shrink-0" />
             {room.occupancy}
           </span>
-          <span className="hidden sm:inline-block rounded-full bg-[#FAF8F4] border border-[#E7E1D6] px-2.5 py-1 font-medium">
+          <span className="hidden sm:inline-block rounded-full bg-[#FAF8F4] border border-[#E7E1D6] px-2.5 py-1 font-medium whitespace-nowrap">
             {room.bedConfig}
           </span>
         </div>
 
-        <p className="mt-2 md:mt-3 text-[11px] md:text-sm text-[#526273] leading-relaxed line-clamp-2 md:line-clamp-none">
+        <p className="mt-2 md:mt-3 text-[11px] md:text-sm text-[#526273] leading-relaxed line-clamp-2 md:line-clamp-3 min-h-[2.1rem] md:min-h-[4.25rem]">
           {room.description}
         </p>
 
         {!compact ? (
-          <ul className="hidden md:grid mt-4 grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#12202E]">
+          <ul className="hidden md:grid mt-4 grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-1.5 text-xs text-[#12202E] md:min-h-[6.5rem] content-start">
             {room.highlights.map((item) => (
-              <li key={item} className="flex items-center gap-1.5">
-                <FaCheck className="h-3 w-3 text-[#16A34A] shrink-0" />
+              <li key={item} className="flex items-start gap-1.5">
+                <FaCheck className="h-3 w-3 mt-0.5 text-[#16A34A] shrink-0" />
                 <span>{item}</span>
               </li>
             ))}
