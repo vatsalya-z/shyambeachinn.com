@@ -1,0 +1,1 @@
+# shyambeachinn.com
