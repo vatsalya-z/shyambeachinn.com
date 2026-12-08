@@ -51,6 +51,6 @@ export const CONTACT_HERO_SLIDES: GlassShatterSlide[] = [
     mobileSrc: "/images/contact/shyam_beach_inn_contact_hero.jpg",
     alt: "Golden sunrise over Puri Beach waves near Shyam Beach Inn, Odisha",
     caption: "Direct Reservations & Front Desk",
-    subcaption: "Call or WhatsApp +91 82748 81279",
+    subcaption: "Call or WhatsApp +91 96800 62522",
   },
 ];

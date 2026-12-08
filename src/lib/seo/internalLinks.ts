@@ -47,7 +47,7 @@ export const SILO_PAGES: Record<string, InternalLinkItem> = {
     href: "/contact",
     title: "Contact & Google Maps",
     description:
-      "Call or WhatsApp +91 82748 81279, send a direct booking enquiry, or open Google Maps directions.",
+      "Call or WhatsApp +91 96800 62522, send a direct booking enquiry, or open Google Maps directions.",
     anchorLabel: "Get Directions & Contact",
     badge: "24/7 Front Desk",
   },

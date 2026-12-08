@@ -62,7 +62,7 @@ export const KEYWORD_MAP: Record<string, PageKeywordEntry> = {
     seoTitle:
       "Shyam Beach Inn Puri | Boutique Hotel Near Golden Beach & New Marine Drive",
     metaDescription:
-      "Stay at Shyam Beach Inn Puri (4.9★ Google rated) at C1, New Marine Drive Rd near Golden Beach & Sagar Vihar. Spotless AC rooms from ₹2,037/night, sea-view dining & front parking. Call +91 82748 81279.",
+      "Stay at Shyam Beach Inn Puri (4.9★ Google rated) at C1, New Marine Drive Rd near Golden Beach & Sagar Vihar. Spotless AC rooms from ₹2,037/night, sea-view dining & front parking. Call +91 96800 62522.",
   },
   "/rooms": {
     path: "/rooms",
@@ -99,7 +99,7 @@ export const KEYWORD_MAP: Record<string, PageKeywordEntry> = {
     internalLinkingTargets: ["/", "/gallery", "/about", "/contact"],
     seoTitle: "AC Rooms, Balcony Stays & 4-Bed Family Suites in Puri",
     metaDescription:
-      "Compare newly built Deluxe King Rooms (from ₹2,037/night), Executive Balcony Rooms, Side Sea-View AC Rooms & 3/4-Bed Family Suites at Shyam Beach Inn Puri. Book direct on +91 82748 81279.",
+      "Compare newly built Deluxe King Rooms (from ₹2,037/night), Executive Balcony Rooms, Side Sea-View AC Rooms & 3/4-Bed Family Suites at Shyam Beach Inn Puri. Book direct on +91 96800 62522.",
   },
   "/about": {
     path: "/about",
@@ -190,14 +190,14 @@ export const KEYWORD_MAP: Record<string, PageKeywordEntry> = {
     targetAudience:
       "Guests ready to book directly, request directions on Google Maps, or contact the 24/7 front desk",
     semanticEntities: [
-      "+91 82748 81279",
+      "+91 96800 62522",
       "QRQ2+6F Sipasurubili, Odisha",
       "C1, New Marine Drive Rd",
       "Google Maps Directions",
     ],
     internalLinkingTargets: ["/", "/rooms", "/about", "/gallery"],
-    seoTitle: "Contact, Phone (+91 82748 81279) & Google Maps Directions",
+    seoTitle: "Contact, Phone (+91 96800 62522) & Google Maps Directions",
     metaDescription:
-      "Reach Shyam Beach Inn Puri 24/7 on +91 82748 81279 (Call & WhatsApp). Address: C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Puri 752001 (Plus Code: QRQ2+6F). View map & directions.",
+      "Reach Shyam Beach Inn Puri 24/7 on +91 96800 62522 (Call & WhatsApp). Address: C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Puri 752001 (Plus Code: QRQ2+6F). View map & directions.",
   },
 };

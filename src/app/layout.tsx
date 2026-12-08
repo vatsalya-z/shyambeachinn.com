@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     template: "%s | Shyam Beach Inn Puri",
   },
   description:
-    "Rated 4.9★ on Google (66 reviews). Stay at newly constructed Shyam Beach Inn, C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Puri. Spotless AC rooms, glass balconies, side sea-view dining & free breakfast options. Call +91 82748 81279.",
+    "Rated 4.9★ on Google (66 reviews). Stay at newly constructed Shyam Beach Inn, C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Puri. Spotless AC rooms, glass balconies, side sea-view dining & free breakfast options. Call +91 96800 62522.",
   keywords: [
     "Shyam Beach Inn",
     "Shyam Beach Inn Puri",
@@ -102,7 +102,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Shyam Beach Inn | 4.9★ Coastal Hotel on New Marine Drive Rd, Puri",
     description:
-      "Newly built spotless AC rooms near Golden Beach & Sagar Vihar, Puri. Free breakfast options & front car/bike parking. Call +91 82748 81279.",
+      "Newly built spotless AC rooms near Golden Beach & Sagar Vihar, Puri. Free breakfast options & front car/bike parking. Call +91 96800 62522.",
     images: ["/images/exterior/night-facade-signboard.jpg"],
   },
   robots: {

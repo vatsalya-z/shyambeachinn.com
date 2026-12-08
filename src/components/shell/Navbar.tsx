@@ -24,7 +24,7 @@ const MOBILE_TITLES: Record<string, { title: string; subtitle: string }> = {
   "/about": { title: "About & Amenities", subtitle: "4.9★ Newly Built Stay" },
   "/rooms": { title: "Rooms & Suites", subtitle: "Deluxe, Balcony & Family" },
   "/gallery": { title: "Photo Gallery", subtitle: "18 Verified GMB Photos" },
-  "/contact": { title: "Contact & Map", subtitle: "Front Desk · +91 82748 81279" },
+  "/contact": { title: "Contact & Map", subtitle: "Front Desk · +91 96800 62522" },
 };
 
 export function Navbar() {

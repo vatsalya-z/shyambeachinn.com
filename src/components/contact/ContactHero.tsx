@@ -109,7 +109,7 @@ export function ContactHero() {
             }}
             className="font-sans font-normal text-[14px] sm:text-[15px] lg:text-[17px] leading-[1.68] text-[#F0EAE0] max-w-[380px] drop-shadow-[0_2px_12px_rgba(6,22,43,0.4)]"
           >
-            Call or WhatsApp our front desk on +91 82748 81279 for direct room rates, directions &amp; instant reservations.
+            Call or WhatsApp our front desk on +91 96800 62522 for direct room rates, directions &amp; instant reservations.
           </motion.p>
         </div>
       </div>

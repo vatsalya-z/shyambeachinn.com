@@ -77,11 +77,11 @@ export const HOTEL = {
     lat: 19.7880892,
     lng: 85.8012439,
   },
-  phoneDisplay: "+91 82748 81279",
-  phoneE164: "+918274881279",
-  phoneHref: "tel:+918274881279",
-  whatsappNumber: "918274881279",
-  landlines: ["+91 82748 81279"],
+  phoneDisplay: "+91 96800 62522",
+  phoneE164: "+919680062522",
+  phoneHref: "tel:+919680062522",
+  whatsappNumber: "919680062522",
+  landlines: ["+91 96800 62522"],
   checkInTime: "10:00 AM",
   checkOutTime: "8:00 AM",
   rating: {
@@ -526,7 +526,7 @@ export const AMENITIES = {
     },
     {
       label: "Direct Inquiry",
-      value: "Call or WhatsApp +91 82748 81279 for best direct room tariffs",
+      value: "Call or WhatsApp +91 96800 62522 for best direct room tariffs",
     },
   ],
 };
@@ -675,12 +675,12 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: "How can guests contact the hotel?",
     answer:
-      "Guests can call our 24/7 front-office desk directly at +91 82748 81279, chat with us instantly on WhatsApp at +91 82748 81279, or send an online enquiry through our Contact page.",
+      "Guests can call our 24/7 front-office desk directly at +91 96800 62522, chat with us instantly on WhatsApp at +91 96800 62522, or send an online enquiry through our Contact page.",
   },
   {
     question: "How can guests make a booking at Shyam Beach Inn?",
     answer:
-      "You can book directly by clicking 'Book Your Stay' or 'Enquire Now' on our website to submit your check-in dates and room preference, or by calling / messaging our reception desk on WhatsApp at +91 82748 81279 for live availability and best direct seasonal tariffs. Standard check-in is 10:00 AM and check-out is 8:00 AM.",
+      "You can book directly by clicking 'Book Your Stay' or 'Enquire Now' on our website to submit your check-in dates and room preference, or by calling / messaging our reception desk on WhatsApp at +91 96800 62522 for live availability and best direct seasonal tariffs. Standard check-in is 10:00 AM and check-out is 8:00 AM.",
   },
   {
     question: "How far is Shyam Beach Inn from Shree Jagannath Temple and Puri Railway Station?",
@@ -736,12 +736,12 @@ export const ABOUT_FAQS: FaqItem[] = [
   {
     question: "How can I contact the hotel?",
     answer:
-      "You can call our 24/7 reception desk directly at +91 82748 81279, message us on WhatsApp at +91 82748 81279, or submit an online enquiry through our Contact page.",
+      "You can call our 24/7 reception desk directly at +91 96800 62522, message us on WhatsApp at +91 96800 62522, or submit an online enquiry through our Contact page.",
   },
   {
     question: "How can I enquire about room availability?",
     answer:
-      "Click 'Enquire Now' or 'Book Direct' anywhere on shyambeachinn.com to share your preferred dates, guest count, and room category, or call / WhatsApp +91 82748 81279 for immediate availability and seasonal direct tariffs.",
+      "Click 'Enquire Now' or 'Book Direct' anywhere on shyambeachinn.com to share your preferred dates, guest count, and room category, or call / WhatsApp +91 96800 62522 for immediate availability and seasonal direct tariffs.",
   },
   {
     question: "How can I find the hotel on Google Maps?",
@@ -769,7 +769,7 @@ export const GALLERY_FAQS: FaqItem[] = [
   {
     question: "How can I book a specific room shown in the gallery?",
     answer:
-      "Click 'Book Stay' inside any photo preview or call/WhatsApp our reception desk at +91 82748 81279 to request availability for your preferred room category.",
+      "Click 'Book Stay' inside any photo preview or call/WhatsApp our reception desk at +91 96800 62522 to request availability for your preferred room category.",
   },
 ];
 
