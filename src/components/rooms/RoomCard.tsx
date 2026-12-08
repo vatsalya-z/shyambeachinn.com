@@ -6,6 +6,7 @@ import { FaCalendarCheck, FaCheck, FaUsers, FaWhatsapp } from "react-icons/fa";
 import { IoCall, IoChevronBack, IoChevronForward } from "react-icons/io5";
 import { HOTEL, getWhatsAppUrl, type RoomCategory } from "@/data/hotel";
 import { useBooking } from "@/components/booking/BookingProvider";
+import { trackContactClick, trackViewRoom } from "@/lib/analytics";
 
 interface RoomCardProps {
   room: RoomCategory;

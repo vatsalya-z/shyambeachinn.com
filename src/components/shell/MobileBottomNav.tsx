@@ -5,6 +5,7 @@ import { FaCalendarCheck, FaWhatsapp } from "react-icons/fa";
 import { IoCall } from "react-icons/io5";
 import { HOTEL, getWhatsAppUrl } from "@/data/hotel";
 import { useBooking } from "@/components/booking/BookingProvider";
+import { trackContactClick } from "@/lib/analytics";
 
 export function MobileBottomNav() {
   const { openBookingSheet } = useBooking();
@@ -38,6 +39,7 @@ export function MobileBottomNav() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
+          onClick={() => trackContactClick("whatsapp", "mobile_bottom_nav")}
           className="flex flex-col items-center justify-end active:scale-95 transition-transform"
         >
           <span className="-mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white ring-4 ring-[#FAF8F4] shadow-[0_8px_24px_rgba(37,211,102,0.45)]">
@@ -52,6 +54,7 @@ export function MobileBottomNav() {
         <a
           href={HOTEL.phoneHref}
           aria-label={`Call ${HOTEL.phoneDisplay}`}
+          onClick={() => trackContactClick("phone", "mobile_bottom_nav")}
           className="flex flex-col items-center justify-center gap-1 py-1 active:scale-95 transition-transform"
         >
           <span className="flex h-9 w-12 items-center justify-center rounded-2xl bg-[#0284C7]/10">

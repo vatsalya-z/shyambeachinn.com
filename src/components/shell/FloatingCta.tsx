@@ -4,6 +4,7 @@ import React from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { IoCall } from "react-icons/io5";
 import { HOTEL, getWhatsAppUrl } from "@/data/hotel";
+import { trackContactClick } from "@/lib/analytics";
 
 export function FloatingCta() {
   const whatsappHref = getWhatsAppUrl(
