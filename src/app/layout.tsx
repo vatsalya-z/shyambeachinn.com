@@ -1,12 +1,9 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { HOTEL } from "@/data/hotel";
-import { getGlobalEntityGraph } from "@/lib/schema";
-import { JsonLd } from "@/components/JsonLd";
-import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { BookingProvider } from "@/components/booking/BookingProvider";
 import { Navbar } from "@/components/shell/Navbar";
@@ -64,10 +61,18 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
-    other: process.env.NEXT_PUBLIC_BING_VERIFICATION
-      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION }
-      : undefined,
+    google:
+      process.env.NEXT_PUBLIC_GSC_VERIFICATION ||
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      undefined,
+    other:
+      process.env.NEXT_PUBLIC_BING_VERIFICATION ||
+      process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+        ? {
+            "msvalidate.01": (process.env.NEXT_PUBLIC_BING_VERIFICATION ||
+              process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION)!,
+          }
+        : undefined,
   },
   icons: {
     icon: [
@@ -109,12 +114,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
-    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
-      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
-      : undefined,
   },
 };
 

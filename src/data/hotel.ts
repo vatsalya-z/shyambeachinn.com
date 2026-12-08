@@ -689,29 +689,6 @@ export const HOME_FAQS: FaqItem[] = [
   },
 ];
 
-export const ABOUT_FAQS: FaqItem[] = [
-  {
-    question: "How close is Shyam Beach Inn to Golden Beach and Sagar Vihar?",
-    answer:
-      "Shyam Beach Inn sits at C1, New Marine Drive Road near Sagar Vihar in Baliapanda Housing Board Colony, Sipasurubili, Puri — just 100 metres (a 1–2 minute walk) from Golden Beach.",
-  },
-  {
-    question: "What are the check-in, check-out, and breakfast options?",
-    answer:
-      "Standard check-in is 10:00 AM and check-out is 8:00 AM (early check-in or late check-out subject to room availability). Guests can choose room-only tariffs or free-breakfast rate plans served fresh at our Sea-View Dining Lounge.",
-  },
-  {
-    question: "Does the property offer front car and two-wheeler parking?",
-    answer:
-      "Yes — dedicated parking space for both cars and bikes is available right in front of Shyam Beach Inn for hassle-free temple and beach trips.",
-  },
-  {
-    question: "Is Shyam Beach Inn suitable for families visiting Shree Jagannath Temple?",
-    answer:
-      "Yes. Rated 4.9★ across 66 verified Google reviews, the hotel is especially popular with families and pilgrims for spotless newly built AC rooms, Triple (3-Bed) and 4-Bed Family Suites, timely meals, and a 10–12 minute auto ride (~3.2 km) to Shree Jagannatha Temple.",
-  },
-];
-
 export const ROOM_FAQS: FaqItem[] = [
   {
     question: "Are the rooms at Shyam Beach Inn newly constructed?",

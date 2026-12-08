@@ -14,7 +14,7 @@ const HOTEL_ID = `${HOTEL.domain}/#hotel`;
 
 export function getHotelEntity(includeContext = true) {
   return {
-    "@context": "https://schema.org",
+    ...(includeContext ? { "@context": "https://schema.org" } : {}),
     "@type": ["Hotel", "LodgingBusiness", "LocalBusiness"],
     "@id": `${HOTEL.domain}/#hotel`,
     name: HOTEL.name,
@@ -187,32 +187,6 @@ export function getGlobalEntityGraph() {
   };
 }
 
-export function getWebPageSchema({
-  path,
-  name,
-  description,
-  type = "WebPage",
-}: {
-  path: "/" | "/rooms" | "/about" | "/gallery" | "/contact";
-  name: string;
-  description: string;
-  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
-}) {
-  const url = path === "/" ? HOTEL.domain : `${HOTEL.domain}${path}`;
-  return {
-    "@context": "https://schema.org",
-    "@type": type,
-    "@id": `${url}/#webpage`,
-    url,
-    name,
-    description,
-    inLanguage: "en-IN",
-    dateModified: SITE_LAST_MODIFIED,
-    isPartOf: { "@id": WEBSITE_ID },
-    about: { "@id": HOTEL_ID },
-  };
-}
-
 export function getBreadcrumbSchema(
   items: Array<{ name: string; path: string }>
 ) {
@@ -334,6 +308,7 @@ export function getWebPageSchema(options: {
     name: options.title,
     description: options.description,
     inLanguage: "en-IN",
+    dateModified: SITE_LAST_MODIFIED,
     isPartOf: {
       "@id": `${HOTEL.domain}/#website`,
     },

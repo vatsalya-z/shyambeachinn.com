@@ -8,7 +8,6 @@ import {
   getHotelSchema,
   getWebPageSchema,
 } from "@/lib/schema";
-import { buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { RelatedPages } from "@/components/seo/RelatedPages";

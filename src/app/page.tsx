@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GALLERY_IMAGES, HOME_FAQS, HOTEL, ROOMS } from "@/data/hotel";
 import { KEYWORD_MAP } from "@/data/seo/keywordMap";
 import {
+  getBreadcrumbSchema,
   getFaqSchema,
   getGallerySchema,
   getHotelSchema,
