@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ROOMS, ROOM_FAQS } from "@/data/hotel";
+import { HOTEL, ROOMS, ROOM_FAQS } from "@/data/hotel";
+import { KEYWORD_MAP } from "@/data/seo/keywordMap";
 import {
   getBreadcrumbSchema,
   getFaqSchema,
@@ -8,31 +9,46 @@ import {
 } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { RelatedPages } from "@/components/seo/RelatedPages";
 import { RoomsHero } from "@/components/rooms/RoomsHero";
-import {
-  CenterFocusBand,
-  EditorialHeadline,
-} from "@/components/motion/MotionPrimitives";
+import { CenterFocusBand } from "@/components/motion/MotionPrimitives";
 import { RoomsClient } from "@/components/rooms/RoomsClient";
+import { RoomsMapSection } from "@/components/rooms/RoomsMapSection";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { CoastalCtaSection } from "@/components/home/CoastalCtaSection";
+import { SectionHeader } from "@/components/sections/SectionHeader";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Rooms & Family Suites Near Golden Beach",
-  description:
-    "Explore newly constructed Deluxe King Rooms (from ₹2,037/night), Executive Balcony Deluxe Rooms, Side Sea-View AC Rooms, Triple Family Rooms, and 4-Bed Family Suites at Shyam Beach Inn Puri.",
-  path: "/rooms",
-  keywords: [
-    "family suites in Puri",
-    "Deluxe King room near Golden Beach Puri",
-    "4 bed family room Puri",
-    "Triple AC room near Jagannath Temple",
-    "sea view balcony room Puri",
-    "Shyam Beach Inn room tariff",
-  ],
-  ogImage: "/images/rooms/shyam_beach_inn_rooms_hero.jpg",
-  ogImageAlt: "Deluxe sea-view room and balcony overlooking Puri Beach at Shyam Beach Inn",
-});
+const roomsSeo = KEYWORD_MAP["/rooms"];
+
+export const metadata: Metadata = {
+  title: roomsSeo.seoTitle,
+  description: roomsSeo.metaDescription,
+  keywords: [roomsSeo.primaryKeyword, ...roomsSeo.secondaryKeywords],
+  alternates: { canonical: "/rooms" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: `${HOTEL.domain}/rooms`,
+    siteName: HOTEL.name,
+    title: `${roomsSeo.seoTitle} | ${HOTEL.name} Puri`,
+    description: roomsSeo.metaDescription,
+    images: [
+      {
+        url: "/images/rooms/family-twin-double.jpg",
+        width: 1600,
+        height: 900,
+        alt: "Newly built AC Rooms and 4-Bed Family Suites at Shyam Beach Inn Puri",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${roomsSeo.seoTitle} | ${HOTEL.name} Puri`,
+    description: roomsSeo.metaDescription,
+    images: ["/images/rooms/family-twin-double.jpg"],
+  },
+};
 
 export default function RoomsPage() {
   return (
@@ -40,10 +56,9 @@ export default function RoomsPage() {
       <JsonLd
         data={getWebPageSchema({
           path: "/rooms",
+          title: `${roomsSeo.seoTitle} | ${HOTEL.name} Puri`,
+          description: roomsSeo.metaDescription,
           type: "CollectionPage",
-          name: "Rooms & Family Suites | Shyam Beach Inn Puri",
-          description:
-            "Compare newly built Deluxe King, Executive Balcony, Side Sea-View, Triple Family, and 4-Bed Family Suites at Shyam Beach Inn Puri.",
         })}
       />
       <JsonLd data={getRoomsItemListSchema(ROOMS)} />
@@ -51,68 +66,82 @@ export default function RoomsPage() {
       <JsonLd
         data={getBreadcrumbSchema([
           { name: "Home", path: "/" },
-          { name: "Rooms", path: "/rooms" },
+          { name: "Rooms & Suites", path: "/rooms" },
         ])}
       />
 
       {/* COMPACT EDITORIAL ROOMS HERO */}
       <RoomsHero />
 
-      {/* FILTERABLE ROOMS GRID */}
+      <Breadcrumbs items={[{ label: "Rooms & Suites" }]} />
+
+      {/* COMPACT FILTERABLE ROOMS GRID */}
       <RoomsClient />
 
       {/* COMPARISON TABLE FOR AEO & GUEST CLARITY */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-        <CenterFocusBand className="rounded-3xl bg-white border border-[#E7E1D6] p-6 sm:p-8 shadow-2xs">
-          <div className="text-center md:text-left">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F6D72]">
-              Quick Comparison
-            </p>
-            <h2 className="mt-1 font-display text-3xl font-bold text-[#0B2239] mb-5">
-              <EditorialHeadline segments={[{ text: "Compare Room Categories" }]} />
-            </h2>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-[#FAF8F4] text-xs uppercase tracking-wider text-[#526273]">
-                <tr>
-                  <th className="px-4 py-3">Room Category</th>
-                  <th className="px-4 py-3">Floor / Wing</th>
-                  <th className="px-4 py-3">View</th>
-                  <th className="px-4 py-3">Capacity</th>
-                  <th className="px-4 py-3">Starting Rate</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E7E1D6]">
-                {ROOMS.map((r) => (
-                  <tr key={r.slug}>
-                    <td className="px-4 py-3.5 font-semibold text-[#0B2239]">
-                      {r.name}
-                    </td>
-                    <td className="px-4 py-3.5 text-[#526273]">{r.floorInfo}</td>
-                    <td className="px-4 py-3.5 text-[#526273]">{r.viewType}</td>
-                    <td className="px-4 py-3.5 text-[#526273]">{r.occupancy}</td>
-                    <td className="px-4 py-3.5 font-bold text-[#0F6D72]">
-                      ₹{r.startingTariff.toLocaleString("en-IN")}+
-                    </td>
+      <section className="bg-white border-y border-[#E7E1D6] py-12 md:py-16">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <SectionHeader
+            eyebrow="Quick Room Comparison"
+            heading="Compare Room Categories"
+            subtitle="Review floor wings, beach views, guest capacity, and starting nightly tariffs across all five room categories."
+          />
+          <CenterFocusBand className="rounded-2xl sm:rounded-3xl bg-[#FAF8F4] border border-[#E7E1D6] p-4 sm:p-6 md:p-8 shadow-2xs">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-white text-[11px] sm:text-xs uppercase tracking-wider text-[#526273] border-b border-[#E7E1D6]">
+                  <tr>
+                    <th className="px-4 py-3.5">Room Category</th>
+                    <th className="px-4 py-3.5">Floor / Wing</th>
+                    <th className="px-4 py-3.5">View</th>
+                    <th className="px-4 py-3.5">Capacity</th>
+                    <th className="px-4 py-3.5">Starting Rate</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </CenterFocusBand>
+                </thead>
+                <tbody className="divide-y divide-[#E7E1D6]">
+                  {ROOMS.map((r) => (
+                    <tr key={r.slug} className="hover:bg-white/70 transition-colors">
+                      <td className="px-4 py-3.5 font-semibold text-[#0B2239]">
+                        {r.name}
+                      </td>
+                      <td className="px-4 py-3.5 text-[#526273]">{r.floorInfo}</td>
+                      <td className="px-4 py-3.5 text-[#526273]">{r.viewType}</td>
+                      <td className="px-4 py-3.5 text-[#526273]">{r.occupancy}</td>
+                      <td className="px-4 py-3.5 font-bold text-[#0F6D72]">
+                        ₹{r.startingTariff.toLocaleString("en-IN")}+
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </CenterFocusBand>
+        </div>
       </section>
 
+      {/* ROOMS FAQ ACCORDION */}
       <FaqAccordion
         items={ROOM_FAQS}
         eyebrow="Room Policies & Tips"
         heading="Questions About Rooms & Booking"
+        subtitle="Everything you need to know about our AC rooms, glass balconies, 3/4-bed family suites, breakfast plans, and check-in timings."
+        ctaHref="/contact"
+        ctaLabel="Need Assistance? Contact Us"
       />
 
-      <CtaBanner
+      {/* FULL-WIDTH COASTAL CTA SECTION (HOME PAGE REFERENCE) */}
+      <CoastalCtaSection
+        eyebrow="Direct Room Reservations · Puri, Odisha"
         heading="Need a Balcony Room or 4-Bed Family Suite in Puri?"
-        subtext="Our newly built Deluxe, Balcony, and Family AC rooms fill quickly on weekends and holidays. Message Shyam Beach Inn on WhatsApp or call directly to confirm availability."
+        description="Book directly with Shyam Beach Inn for spotless AC rooms, complimentary breakfast options, and dedicated front parking steps from Golden Beach."
+        backgroundImage="/images/cta/rooms-cta-family-suite.jpg"
+        backgroundAlt="Spacious 4-Bed Family AC Suite at Shyam Beach Inn Puri with crisp white linens, coastal teal runners, and warm evening lighting"
       />
+
+      {/* GOOGLE MAP SECTION ONLY (NO CONTACT FORM) */}
+      <RoomsMapSection />
+
+      <RelatedPages currentPath="/rooms" />
     </>
   );
 }

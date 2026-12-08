@@ -20,7 +20,7 @@ export default function robots(): MetadataRoute.Robots {
           "Google-Extended",
         ],
         allow: ["/", "/llms.txt", "/llms-full.txt"],
-        disallow: ["/api/", "/_next/data/"],
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${HOTEL.domain}/sitemap.xml`,

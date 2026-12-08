@@ -1,155 +1,179 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { FaStar, FaWhatsapp } from "react-icons/fa";
+import { FaStar } from "react-icons/fa";
 import {
   IoCall,
   IoLocationSharp,
   IoOpenOutline,
   IoTime,
 } from "react-icons/io5";
-import { BrandCrest } from "@/components/icons/BrandIcons";
-import { HOTEL, getWhatsAppUrl } from "@/data/hotel";
+import { HOTEL, ROOMS } from "@/data/hotel";
+
+const QUICK_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About Shyam Beach Inn" },
+  { href: "/rooms", label: "Our Rooms & Suites" },
+  { href: "/gallery", label: "Hotel Photo Gallery" },
+  { href: "/contact", label: "Contact Us & Directions" },
+];
 
 export function Footer() {
   return (
-    <footer className="bg-[#0B2239] text-white border-t border-white/10 pb-28 md:pb-10 lg:pb-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Brand & Rating */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#C9973E]">
-                <BrandCrest className="h-5 w-5" />
+    <footer className="bg-[#0B2239] text-white border-t border-white/12 pb-24 md:pb-10 lg:pb-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-8">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-7 sm:gap-10">
+          {/* Column 1: Official Logo, Brand Description & Verified GMB Link (4 cols) */}
+          <div className="col-span-2 lg:col-span-4 space-y-4">
+            <Link href="/" className="inline-flex items-center gap-3.5 group">
+              <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-white/10 border border-white/15 p-1.5">
+                <Image
+                  src="/images/brand/shyam-logo.png"
+                  alt="Shyam Beach Inn Puri official logo"
+                  width={48}
+                  height={48}
+                  className="h-10 w-10 object-contain brightness-0 invert"
+                />
               </div>
               <div>
-                <p className="font-display text-2xl font-bold leading-none">
+                <p className="font-display text-2xl font-bold leading-none text-white group-hover:text-[#C9973E] transition">
                   {HOTEL.name}
                 </p>
-                <p className="text-[11px] uppercase tracking-[0.14em] text-white/70 mt-1">
-                  shyambeachinn.com
+                <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[#C9973E]">
+                  Puri, Odisha · Near Golden Beach
                 </p>
               </div>
-            </div>
+            </Link>
+
             <p className="text-sm text-white/80 leading-relaxed">
-              Newly constructed 4.9★ boutique stay at C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Sipasurubili, Puri — steps from Golden Beach.
+              A newly constructed coastal hotel in Puri, Odisha located on New
+              Marine Drive Road near Sagar Vihar — offering spotless AC rooms,
+              family suites, side sea-view dining, and dedicated front parking
+              just 100 metres from Golden Beach.
             </p>
-            <a
-              href={HOTEL.gmbUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-white/20 transition"
-            >
-              <FaStar className="h-3.5 w-3.5 text-[#FBBC05]" />
-              <span>
-                {HOTEL.rating.value}/5 ({HOTEL.rating.count.toLocaleString("en-IN")} Google Reviews)
-              </span>
-              <IoOpenOutline className="h-3.5 w-3.5 opacity-75" />
-            </a>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <a
+                href={HOTEL.gmbUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/18 transition"
+              >
+                <FaStar className="h-3.5 w-3.5 text-[#FBBC05]" aria-hidden="true" />
+                <span>
+                  {HOTEL.rating.value}★ ({HOTEL.rating.count} Google Reviews)
+                </span>
+                <IoOpenOutline className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
-          {/* Navigation */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-[#C9973E] mb-4">
-              Explore Hotel
+          {/* Column 2: Quick Navigation Links (2 cols) */}
+          <div className="lg:col-span-2">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C9973E] mb-4">
+              Quick Links
             </h3>
             <ul className="space-y-2.5 text-sm text-white/80">
+              {QUICK_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="hover:text-[#C9973E] transition"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Room Categories & Hotel Pages (3 cols) */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C9973E] mb-4">
+              Rooms &amp; Guest Info
+            </h3>
+            <ul className="space-y-2.5 text-sm text-white/80">
+              {ROOMS.map((room) => (
+                <li key={room.slug}>
+                  <Link
+                    href={`/rooms#${room.slug}`}
+                    className="hover:text-[#C9973E] transition"
+                  >
+                    {room.shortName} Room
+                  </Link>
+                </li>
+              ))}
               <li>
-                <Link href="/" className="hover:text-white transition">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-white transition">
-                  About &amp; Amenities
-                </Link>
-              </li>
-              <li>
-                <Link href="/rooms" className="hover:text-white transition">
-                  Rooms &amp; Sea-View Suites
-                </Link>
-              </li>
-              <li>
-                <Link href="/gallery" className="hover:text-white transition">
-                  Photo Gallery (18 Photos)
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-white transition">
-                  Contact &amp; Directions
+                <Link
+                  href="/#contact-location"
+                  className="hover:text-[#C9973E] transition"
+                >
+                  Location &amp; Google Map
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Official NAP & Timings */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-[#C9973E] mb-4">
-              Address &amp; Timings
+          {/* Column 4: Verified Address & Contact Info (3 cols) */}
+          <div className="col-span-2 lg:col-span-3 space-y-4">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C9973E]">
+              Contact &amp; Location
             </h3>
+
             <div className="space-y-3 text-sm text-white/80">
               <div className="flex items-start gap-2.5">
-                <IoLocationSharp className="h-4 w-4 text-[#FF6B5B] shrink-0 mt-0.5" />
-                <div>
-                  <p>{HOTEL.address.full}</p>
-                  <p className="text-xs text-white/60 mt-1">
-                    Plus Code: {HOTEL.address.plusCode}
-                  </p>
-                </div>
+                <IoLocationSharp
+                  className="h-4 w-4 text-[#C9973E] shrink-0 mt-1"
+                  aria-hidden="true"
+                />
+                <address className="not-italic leading-relaxed">
+                  Shyam Beach Inn, C1, New Marine Drive Road, Near Sagar Vihar,
+                  Baliapanda Housing Board Colony, Puri, Odisha – 752001
+                </address>
               </div>
-              <div className="flex items-start gap-2.5">
-                <IoTime className="h-4 w-4 text-[#FBBF24] shrink-0 mt-0.5" />
-                <div>
-                  <p>Check-in: {HOTEL.checkInTime}</p>
-                  <p>Check-out: {HOTEL.checkOutTime}</p>
-                </div>
-              </div>
-            </div>
-          </div>
 
-          {/* Direct Booking & Contact CTAs */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-[#C9973E] mb-4">
-              Direct Reservations
-            </h3>
-            <div className="space-y-2.5">
-              <a
-                href={HOTEL.phoneHref}
-                className="flex items-center gap-2.5 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition"
-              >
-                <IoCall className="h-4 w-4 text-[#38BDF8]" />
-                Call {HOTEL.phoneDisplay}
-              </a>
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 rounded-xl bg-[#128C7E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0f7a6d] transition"
-              >
-                <FaWhatsapp className="h-4 w-4 text-white" />
-                WhatsApp Reception
-              </a>
-              <p className="text-xs text-white/65 pt-1">
-                Plus Code: {HOTEL.address.plusCode}
-              </p>
+              <div className="flex items-center gap-2.5">
+                <IoCall
+                  className="h-4 w-4 text-[#C9973E] shrink-0"
+                  aria-hidden="true"
+                />
+                <a
+                  href={HOTEL.phoneHref}
+                  className="hover:text-[#C9973E] transition"
+                >
+                  {HOTEL.phoneDisplay}
+                </a>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <IoTime
+                  className="h-4 w-4 text-[#C9973E] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>
+                  Check-in: {HOTEL.checkInTime} · Check-out: {HOTEL.checkOutTime}
+                </span>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+        {/* Bottom Copyright & Verified Business Links */}
+        <div className="mt-10 pt-6 border-t border-white/12 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/65">
           <p>
-            © 2026 {HOTEL.name} ({HOTEL.domain.replace("https://", "")}). All rights reserved.
+            © 2026 {HOTEL.name}, Puri, Odisha. All rights reserved.
           </p>
-          <p>
-            {HOTEL.address.full} ·{" "}
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <span>Plus Code: {HOTEL.address.plusCode}</span>
             <a
               href={HOTEL.gmbUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-white"
+              className="underline hover:text-white transition"
             >
               Google Business Profile
             </a>
-          </p>
+          </div>
         </div>
       </div>
     </footer>

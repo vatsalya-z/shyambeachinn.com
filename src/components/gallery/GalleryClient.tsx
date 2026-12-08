@@ -12,15 +12,7 @@ import {
 } from "react-icons/io5";
 import type { GalleryItem } from "@/data/hotel";
 import { useBooking } from "@/components/booking/BookingProvider";
-
-const CATEGORIES: Array<"All" | GalleryItem["category"]> = [
-  "All",
-  "Exterior",
-  "Sea View",
-  "Rooms",
-  "Dining",
-  "Lobby & Hall",
-];
+import { SectionHeader } from "@/components/sections/SectionHeader";
 
 interface GalleryClientProps {
   images: GalleryItem[];
@@ -28,15 +20,10 @@ interface GalleryClientProps {
 
 export function GalleryClient({ images }: GalleryClientProps) {
   const { openBookingSheet } = useBooking();
-  const [category, setCategory] =
-    useState<(typeof CATEGORIES)[number]>("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
 
-  const visibleImages =
-    category === "All"
-      ? images
-      : images.filter((img) => img.category === category);
+  const visibleImages = images;
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
@@ -71,47 +58,23 @@ export function GalleryClient({ images }: GalleryClientProps) {
     lightboxIndex !== null ? visibleImages[lightboxIndex] : null;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-      {/* Native 3x2 Filter Grid on Mobile + Desktop Horizontal Chips */}
-      <div className="grid grid-cols-3 gap-1.5 md:flex md:items-center md:gap-2 pb-3 mb-6">
-        {CATEGORIES.map((cat) => {
-          const count =
-            cat === "All"
-              ? images.length
-              : images.filter((i) => i.category === cat).length;
-          const active = category === cat;
-          return (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => {
-                setCategory(cat);
-                setLightboxIndex(null);
-              }}
-              className={`relative shrink-0 rounded-full px-2 md:px-4 py-2 text-[11px] md:text-sm font-semibold text-center truncate transition-colors active:scale-95 cursor-pointer ${
-                active
-                  ? "text-white"
-                  : "bg-white border border-[#E7E1D6] text-[#526273] hover:border-[#0F6D72]"
-              }`}
-            >
-              {active ? (
-                <motion.span
-                  layoutId="gallery-filter-pill"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  className="absolute inset-0 rounded-full bg-[#0B2239] shadow-xs -z-10"
-                />
-              ) : null}
-              {cat} ({count})
-            </button>
-          );
-        })}
-      </div>
+    <section
+      aria-labelledby="gallery-tour-heading"
+      className="py-10 sm:py-14 md:py-20"
+    >
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+        <SectionHeader
+          id="gallery-tour-heading"
+          eyebrow="Verified Google Business Profile Photos"
+          heading="Explore Our Property Gallery"
+          subtitle="Tap any photograph to open a full-screen preview of our exterior, AC rooms, balconies, dining lounge, and Golden Beach views."
+        />
 
-      {/* Responsive 2-Col Mobile Photo Grid + 3/4-Col Desktop Grid */}
-      <motion.div
-        layout
-        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5 md:gap-4 overflow-x-clip"
-      >
+        {/* Centered Responsive 2-Col Mobile -> 3-Col Tablet -> 4-Col Desktop Grid */}
+        <motion.div
+          layout
+          className="flex flex-wrap justify-center gap-2.5 sm:gap-4 lg:gap-5 overflow-x-clip"
+        >
         <AnimatePresence mode="popLayout">
           {visibleImages.map((img, idx) => (
             <motion.button
@@ -134,20 +97,20 @@ export function GalleryClient({ images }: GalleryClientProps) {
               }}
               type="button"
               onClick={() => setLightboxIndex(idx)}
-              className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#0B2239]/5 border border-[#E7E1D6] hover:border-[#C9973E]/60 text-left focus:outline-none focus:ring-2 focus:ring-[#0F6D72] cursor-pointer shadow-2xs hover:shadow-lg transition-[box-shadow,border-color] duration-300"
+              className="group relative aspect-square w-[calc(50%-0.3125rem)] sm:w-[calc(33.333%-0.67rem)] lg:w-[calc(25%-0.9375rem)] overflow-hidden rounded-2xl sm:rounded-3xl bg-[#0B2239]/5 border border-[#E7E1D6] hover:border-[#C9973E]/60 text-center focus:outline-none focus:ring-2 focus:ring-[#0F6D72] cursor-pointer shadow-2xs hover:shadow-lg transition-[box-shadow,border-color] duration-300"
             >
               <Image
                 src={img.src}
                 alt={img.alt}
                 fill
-                sizes="(max-width: 768px) 48vw, (max-width: 1200px) 32vw, 24vw"
+                loading="lazy"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 className="object-cover transition duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity" />
-              <div className="absolute top-2.5 right-2.5 hidden sm:flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-2.5 right-2.5 hidden sm:flex h-8 w-8 items-center justify-center rounded-full bg-[#0B2239]/85 text-white opacity-0 group-hover:opacity-100 transition-opacity">
                 <IoExpand className="h-4 w-4" />
               </div>
-              <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-3 text-white sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+              <div className="absolute inset-x-0 bottom-0 bg-[#071829]/88 p-2.5 sm:p-3 text-white sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                 <span className="inline-block rounded-full bg-[#C9973E] px-2 py-0.5 text-[10px] font-bold text-[#0B2239] mb-1">
                   {img.category}
                 </span>
@@ -159,6 +122,7 @@ export function GalleryClient({ images }: GalleryClientProps) {
           ))}
         </AnimatePresence>
       </motion.div>
+      </div>
 
       {/* Fullscreen Native Lightbox with Touch Swipe */}
       <AnimatePresence>

@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { HOTEL } from "@/data/hotel";
@@ -47,11 +48,12 @@ export const metadata: Metadata = {
   keywords: [
     "Shyam Beach Inn",
     "Shyam Beach Inn Puri",
-    "shyambeachinn.com",
+    "Hotel in Puri Odisha",
+    "Hotel near Puri Beach",
+    "Hotel near New Marine Drive Puri",
+    "Accommodation in Puri",
     "hotels in Puri near Golden Beach",
-    "New Marine Drive Road Puri hotel",
     "Baliapanda Housing Board Colony hotel",
-    "Sipasurubili Puri hotel near Sagar Vihar",
     "hotels near Shree Jagannath Temple Puri",
   ],
   alternates: {
@@ -108,6 +110,12 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
 };
 
 export default function RootLayout({
@@ -115,6 +123,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
   return (
     <html
       lang="en"
@@ -125,10 +135,17 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-[#FAF8F4] text-[#12202E]"
       >
-        <JsonLd data={getGlobalEntityGraph()} />
-        <Suspense fallback={null}>
-          <GoogleAnalytics />
-        </Suspense>
+        {gaId ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}');`}
+            </Script>
+          </>
+        ) : null}
         <MotionProvider>
           <BookingProvider>
             <Navbar />

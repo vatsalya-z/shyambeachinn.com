@@ -1,40 +1,60 @@
 import type { Metadata } from "next";
 import { IoLocationSharp, IoOpenOutline } from "react-icons/io5";
 import { CONTACT_FAQS, HOTEL, LANDMARKS } from "@/data/hotel";
+import { KEYWORD_MAP } from "@/data/seo/keywordMap";
 import {
   getBreadcrumbSchema,
   getFaqSchema,
+  getHotelSchema,
   getWebPageSchema,
 } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { RelatedPages } from "@/components/seo/RelatedPages";
 import { ContactHero } from "@/components/contact/ContactHero";
 import {
   ClipRevealImage,
-  EditorialHeadline,
   HorizontalCardDeck,
   InteractiveCard,
   Reveal,
 } from "@/components/motion/MotionPrimitives";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { CoastalCtaSection } from "@/components/home/CoastalCtaSection";
+import { RoomsMapSection } from "@/components/rooms/RoomsMapSection";
+import { SectionHeader } from "@/components/sections/SectionHeader";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Contact, Phone & Google Map Directions",
-  description:
-    "Contact Shyam Beach Inn Puri on +91 82748 81279 (Call & WhatsApp). Address: C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda Housing Board Colony, Sipasurubili, Odisha 752001 (Plus Code: QRQ2+6F).",
-  path: "/contact",
-  keywords: [
-    "Shyam Beach Inn Puri contact number",
-    "+91 82748 81279 Shyam Beach Inn",
-    "direct hotel booking Puri WhatsApp",
-    "C1 New Marine Drive Rd Baliapanda Puri",
-    "QRQ2+6F Sipasurubili Odisha",
-  ],
-  ogImage: "/images/contact/shyam_beach_inn_contact_hero.jpg",
-  ogImageAlt: "Golden sunrise over Puri Beach waves near Shyam Beach Inn",
-});
+const contactSeo = KEYWORD_MAP["/contact"];
+
+export const metadata: Metadata = {
+  title: contactSeo.seoTitle,
+  description: contactSeo.metaDescription,
+  keywords: [contactSeo.primaryKeyword, ...contactSeo.secondaryKeywords],
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: `${HOTEL.domain}/contact`,
+    siteName: HOTEL.name,
+    title: `${contactSeo.seoTitle} | ${HOTEL.name} Puri`,
+    description: contactSeo.metaDescription,
+    images: [
+      {
+        url: "/images/exterior/night-facade-signboard.jpg",
+        width: 1600,
+        height: 900,
+        alt: "Shyam Beach Inn location at C1, New Marine Drive Road, Baliapanda, Puri",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${contactSeo.seoTitle} | ${HOTEL.name} Puri`,
+    description: contactSeo.metaDescription,
+    images: ["/images/exterior/night-facade-signboard.jpg"],
+  },
+};
 
 export default function ContactPage() {
   return (
@@ -42,12 +62,12 @@ export default function ContactPage() {
       <JsonLd
         data={getWebPageSchema({
           path: "/contact",
+          title: `${contactSeo.seoTitle} | ${HOTEL.name} Puri`,
+          description: contactSeo.metaDescription,
           type: "ContactPage",
-          name: "Contact, Phone & Directions | Shyam Beach Inn Puri",
-          description:
-            "Direct phone +91 82748 81279, WhatsApp desk, Google Maps directions, and inquiry form for Shyam Beach Inn Puri.",
         })}
       />
+      <JsonLd data={getHotelSchema()} />
       <JsonLd data={getFaqSchema(CONTACT_FAQS)} />
       <JsonLd
         data={getBreadcrumbSchema([
@@ -59,19 +79,27 @@ export default function ContactPage() {
       {/* COMPACT EDITORIAL CONTACT HERO */}
       <ContactHero />
 
+      <Breadcrumbs items={[{ label: "Contact & Directions" }]} />
+
       {/* FORM + MAP + NAP */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <section className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 py-10 sm:py-14 md:py-16">
+        <SectionHeader
+          eyebrow="Direct Hotel Reservations & Enquiry"
+          heading="Send Us a Message or Visit"
+          subtitle="Fill out the quick booking enquiry form below, or reach our 24/7 front desk directly by phone, WhatsApp, or Google Maps."
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           <Reveal direction="left" className="lg:col-span-7">
             <ContactForm />
           </Reveal>
 
-          <Reveal direction="right" className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl bg-white border border-[#E7E1D6] p-6 shadow-xs space-y-4">
-              <h2 className="font-display text-2xl font-bold text-[#0B2239]">
+          <Reveal direction="right" className="lg:col-span-5 space-y-5">
+            <div className="rounded-2xl sm:rounded-3xl bg-white border border-[#E7E1D6] p-5 sm:p-6 shadow-xs space-y-4">
+              <h3 className="font-display text-2xl font-bold text-[#0B2239]">
                 Hotel Address &amp; Direct Desk
-              </h2>
-              <div className="space-y-3 text-sm text-[#526273]">
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 text-xs sm:text-sm text-[#526273]">
                 <p>
                   <strong className="text-[#0B2239] block">Address:</strong>
                   {HOTEL.address.full}
@@ -82,7 +110,7 @@ export default function ContactPage() {
                 </p>
                 <p>
                   <strong className="text-[#0B2239] block">Primary Phone / WhatsApp:</strong>
-                  <a href={HOTEL.phoneHref} className="text-[#0F6D72] font-semibold">
+                  <a href={HOTEL.phoneHref} className="text-[#0F6D72] font-semibold hover:underline">
                     {HOTEL.phoneDisplay}
                   </a>
                 </p>
@@ -97,16 +125,16 @@ export default function ContactPage() {
                   href={HOTEL.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#0B2239] px-4 text-xs font-semibold text-white"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#0B2239] px-4 text-xs font-semibold text-white hover:bg-[#0F6D72] transition"
                 >
-                  <IoLocationSharp className="h-3.5 w-3.5 text-[#FF6B5B]" />
+                  <IoLocationSharp className="h-3.5 w-3.5 text-[#C9973E]" />
                   Open in Google Maps
                 </a>
                 <a
                   href={HOTEL.gmbUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-4 text-xs font-semibold text-[#0B2239]"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-4 text-xs font-semibold text-[#0B2239] hover:border-[#0F6D72] transition"
                 >
                   View GMB Listing
                   <IoOpenOutline className="h-3.5 w-3.5" />
@@ -116,7 +144,7 @@ export default function ContactPage() {
 
             <ClipRevealImage
               wipe="bottom"
-              className="overflow-hidden rounded-3xl border border-[#E7E1D6] bg-white shadow-xs"
+              className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E7E1D6] bg-white shadow-xs"
             >
               <iframe
                 title="Shyam Beach Inn Google Maps Location"
@@ -125,7 +153,7 @@ export default function ContactPage() {
                 height="320"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="w-full border-0"
+                className="w-full max-w-full border-0"
               />
             </ClipRevealImage>
           </Reveal>
@@ -133,15 +161,13 @@ export default function ContactPage() {
       </section>
 
       {/* HOW TO REACH */}
-      <section className="bg-white border-y border-[#E7E1D6] py-12 overflow-x-clip">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <h2 className="font-display text-3xl font-bold text-[#0B2239] mb-6 text-center md:text-left">
-              <EditorialHeadline
-                segments={[{ text: "How to Reach Shyam Beach Inn" }]}
-              />
-            </h2>
-          </Reveal>
+      <section className="bg-white border-y border-[#E7E1D6] py-10 sm:py-14 md:py-16 overflow-x-clip">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <SectionHeader
+            eyebrow="Transit & Landmarks · Puri"
+            heading="How to Reach Shyam Beach Inn"
+            subtitle="Easy auto-rickshaw and cab access from Puri Railway Station, Shree Jagannatha Temple, Swargadwar, and Bhubaneswar Airport."
+          />
           <HorizontalCardDeck
             direction="right"
             stagger={0.08}
@@ -174,9 +200,22 @@ export default function ContactPage() {
         items={CONTACT_FAQS}
         eyebrow="Arrival & Contact Help"
         heading="Travel & Reception FAQs"
+        subtitle="Quick answers on our New Marine Drive address, arrival from Puri Railway Station or Bhubaneswar Airport, and front parking."
+        ctaHref="/rooms"
+        ctaLabel="Explore Available Rooms"
       />
 
-      <CtaBanner />
+      <CoastalCtaSection
+        eyebrow="24/7 Front Desk · Shyam Beach Inn Puri"
+        heading="Ready to Plan Your Stay Near Golden Beach?"
+        description="Book directly with Shyam Beach Inn for spotless AC rooms, complimentary breakfast options, and dedicated front parking in Baliapanda, Puri."
+        backgroundImage="/images/cta/contact-cta-boutique-suite.jpg"
+        backgroundAlt="Welcoming boutique AC suite at Shyam Beach Inn Puri with warm table lamps and coastal teal and gold hospitality accents"
+      />
+
+      <RoomsMapSection />
+
+      <RelatedPages currentPath="/contact" />
     </>
   );
 }

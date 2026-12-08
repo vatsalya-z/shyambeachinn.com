@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
-import { GALLERY_IMAGES, HOTEL, ROOMS } from "@/data/hotel";
-import { SITE_LAST_MODIFIED } from "@/lib/seo";
+import { HOTEL } from "@/data/hotel";
+
+const LAST_UPDATED = "2026-12-08";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const roomPrimaryImages = ROOMS.map((r) => `${HOTEL.domain}${r.images[0]}`);

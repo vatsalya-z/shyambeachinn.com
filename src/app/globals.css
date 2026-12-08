@@ -183,6 +183,24 @@ body {
   animation: shimmerSweep 0.85s ease-out;
 }
 
+/* Accessible decorative breadcrumb separator (Modern Web Guidance) */
+.breadcrumb-list > li + li::before {
+  content: "/" / "";
+  margin-inline: 0.5rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Native modal dialog top-layer scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(7, 24, 41, 0.92);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-ken-burns,
   .animate-aura,
