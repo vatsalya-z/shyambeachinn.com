@@ -6,6 +6,7 @@ import { FaCalendarCheck, FaCheck, FaUsers, FaWhatsapp } from "react-icons/fa";
 import { IoCall, IoChevronBack, IoChevronForward } from "react-icons/io5";
 import { HOTEL, getWhatsAppUrl, type RoomCategory } from "@/data/hotel";
 import { useBooking } from "@/components/booking/BookingProvider";
+import { trackContactClick, trackViewRoom } from "@/lib/analytics";
 
 interface RoomCardProps {
   room: RoomCategory;
@@ -138,7 +139,10 @@ export function RoomCard({ room, compact = false }: RoomCardProps) {
         <div className="mt-auto pt-3 md:pt-5 space-y-1.5 md:space-y-2">
           <button
             type="button"
-            onClick={() => openBookingSheet({ roomName: room.name })}
+            onClick={() => {
+              trackViewRoom(room.name, room.startingTariff);
+              openBookingSheet({ roomName: room.name });
+            }}
             className="w-full h-9 md:h-11 inline-flex items-center justify-center gap-1.5 md:gap-2 rounded-xl md:rounded-2xl bg-[#0B2239] px-2.5 md:px-4 text-[11px] md:text-sm font-semibold text-white hover:bg-[#0F6D72] active:scale-[0.98] transition cursor-pointer"
           >
             <FaCalendarCheck className="h-3.5 w-3.5 md:h-4 md:w-4 text-[#C9973E] shrink-0" />
@@ -151,6 +155,7 @@ export function RoomCard({ room, compact = false }: RoomCardProps) {
               href={whatsappRoomUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackContactClick("whatsapp", `room_card:${room.slug}`)}
               className="inline-flex h-8 md:h-10 items-center justify-center gap-1 md:gap-1.5 rounded-lg md:rounded-xl bg-[#128C7E]/12 text-[#128C7E] text-[10px] md:text-xs font-semibold hover:bg-[#128C7E]/20 active:scale-[0.98] transition"
             >
               <FaWhatsapp className="h-3.5 w-3.5 md:h-4 md:w-4 text-[#25D366] shrink-0" />
@@ -159,6 +164,7 @@ export function RoomCard({ room, compact = false }: RoomCardProps) {
             </a>
             <a
               href={HOTEL.phoneHref}
+              onClick={() => trackContactClick("phone", `room_card:${room.slug}`)}
               className="inline-flex h-8 md:h-10 items-center justify-center gap-1 md:gap-1.5 rounded-lg md:rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] text-[#0B2239] text-[10px] md:text-xs font-semibold hover:border-[#0284C7] active:scale-[0.98] transition"
             >
               <IoCall className="h-3 w-3 md:h-3.5 md:w-3.5 text-[#0284C7] shrink-0" />

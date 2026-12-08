@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { FaWhatsapp } from "react-icons/fa";
 import { IoCall } from "react-icons/io5";
 import { HOTEL, getWhatsAppUrl } from "@/data/hotel";
+import { trackContactClick } from "@/lib/analytics";
 
 export function FloatingCta() {
   const [visible, setVisible] = useState(false);
@@ -43,6 +44,7 @@ export function FloatingCta() {
       <a
         href={HOTEL.phoneHref}
         aria-label={`Call ${HOTEL.phoneDisplay}`}
+        onClick={() => trackContactClick("phone", "floating_cta_desktop")}
         className="group flex items-center gap-2.5"
       >
         <span className="inline-flex items-center rounded-full bg-[#0B2239]/92 backdrop-blur-md border border-white/15 px-3 py-1.5 text-xs font-semibold text-white shadow-lg opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none">
@@ -59,6 +61,7 @@ export function FloatingCta() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
+        onClick={() => trackContactClick("whatsapp", "floating_cta_desktop")}
         className="group relative flex items-center gap-2.5"
       >
         <span className="inline-flex items-center rounded-full bg-[#071829]/92 backdrop-blur-md border border-white/15 px-3 py-1.5 text-xs font-semibold text-white shadow-lg opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none">

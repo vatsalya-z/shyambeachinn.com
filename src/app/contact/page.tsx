@@ -4,8 +4,9 @@ import { CONTACT_FAQS, HOTEL, LANDMARKS } from "@/data/hotel";
 import {
   getBreadcrumbSchema,
   getFaqSchema,
-  getHotelSchema,
+  getWebPageSchema,
 } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { ContactHero } from "@/components/contact/ContactHero";
 import {
@@ -19,17 +20,34 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 
-export const metadata: Metadata = {
-  title: "Contact, Phone & Directions | Shyam Beach Inn Puri",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact, Phone & Google Map Directions",
   description:
     "Contact Shyam Beach Inn Puri on +91 82748 81279 (Call & WhatsApp). Address: C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda Housing Board Colony, Sipasurubili, Odisha 752001 (Plus Code: QRQ2+6F).",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+  keywords: [
+    "Shyam Beach Inn Puri contact number",
+    "+91 82748 81279 Shyam Beach Inn",
+    "direct hotel booking Puri WhatsApp",
+    "C1 New Marine Drive Rd Baliapanda Puri",
+    "QRQ2+6F Sipasurubili Odisha",
+  ],
+  ogImage: "/images/contact/shyam_beach_inn_contact_hero.jpg",
+  ogImageAlt: "Golden sunrise over Puri Beach waves near Shyam Beach Inn",
+});
 
 export default function ContactPage() {
   return (
     <>
-      <JsonLd data={getHotelSchema()} />
+      <JsonLd
+        data={getWebPageSchema({
+          path: "/contact",
+          type: "ContactPage",
+          name: "Contact, Phone & Directions | Shyam Beach Inn Puri",
+          description:
+            "Direct phone +91 82748 81279, WhatsApp desk, Google Maps directions, and inquiry form for Shyam Beach Inn Puri.",
+        })}
+      />
       <JsonLd data={getFaqSchema(CONTACT_FAQS)} />
       <JsonLd
         data={getBreadcrumbSchema([

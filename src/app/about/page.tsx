@@ -3,12 +3,18 @@ import Image from "next/image";
 import { FaCheck, FaStar, FaWhatsapp } from "react-icons/fa";
 import { IoLocationSharp, IoRestaurant } from "react-icons/io5";
 import {
+  ABOUT_FAQS,
   AMENITIES,
   HOTEL,
   LANDMARKS,
   getWhatsAppUrl,
 } from "@/data/hotel";
-import { getBreadcrumbSchema, getHotelSchema } from "@/lib/schema";
+import {
+  getBreadcrumbSchema,
+  getFaqSchema,
+  getWebPageSchema,
+} from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { AboutHero } from "@/components/about/AboutHero";
 import {
@@ -19,19 +25,39 @@ import {
   ParallaxFrame,
   Reveal,
 } from "@/components/motion/MotionPrimitives";
+import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 
-export const metadata: Metadata = {
-  title: "About Shyam Beach Inn | 4.9★ Boutique Beachside Hotel in Puri",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About & Amenities — 4.9★ Boutique Hotel",
   description:
     "Discover newly constructed Shyam Beach Inn at C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Sipasurubili, Puri — 4.9★ Google rating, spotless AC rooms, sea-view dining & front parking.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+  keywords: [
+    "About Shyam Beach Inn Puri",
+    "Baliapanda coastal hotel Puri",
+    "Puri hotel with front parking",
+    "sea view dining lounge Puri",
+    "hotel near Sagar Vihar New Marine Drive",
+    "4.9 rated Puri hotel",
+  ],
+  ogImage: "/images/about/shyam_beach_inn_about_hero.jpg",
+  ogImageAlt: "Warm marble reception lobby and lounge at Shyam Beach Inn Puri",
+});
 
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={getHotelSchema()} />
+      <JsonLd
+        data={getWebPageSchema({
+          path: "/about",
+          type: "AboutPage",
+          name: "About Shyam Beach Inn | 4.9★ Boutique Beachside Hotel in Puri",
+          description:
+            "Learn about Shyam Beach Inn in Baliapanda, Sipasurubili, Puri — amenities, check-in policies, parking, and landmark distances.",
+        })}
+      />
+      <JsonLd data={getFaqSchema(ABOUT_FAQS)} />
       <JsonLd
         data={getBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -242,6 +268,12 @@ export default function AboutPage() {
           </div>
         </CenterFocusBand>
       </section>
+
+      <FaqAccordion
+        items={ABOUT_FAQS}
+        eyebrow="Property & Policy Answers"
+        heading="Common Questions About Shyam Beach Inn"
+      />
 
       <CtaBanner />
     </>

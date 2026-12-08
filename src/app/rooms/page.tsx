@@ -4,7 +4,9 @@ import {
   getBreadcrumbSchema,
   getFaqSchema,
   getRoomsItemListSchema,
+  getWebPageSchema,
 } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { RoomsHero } from "@/components/rooms/RoomsHero";
 import {
@@ -15,16 +17,35 @@ import { RoomsClient } from "@/components/rooms/RoomsClient";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 
-export const metadata: Metadata = {
-  title: "Rooms & Family Suites | Shyam Beach Inn Puri",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Rooms & Family Suites Near Golden Beach",
   description:
     "Explore newly constructed Deluxe King Rooms (from ₹2,037/night), Executive Balcony Deluxe Rooms, Side Sea-View AC Rooms, Triple Family Rooms, and 4-Bed Family Suites at Shyam Beach Inn Puri.",
-  alternates: { canonical: "/rooms" },
-};
+  path: "/rooms",
+  keywords: [
+    "family suites in Puri",
+    "Deluxe King room near Golden Beach Puri",
+    "4 bed family room Puri",
+    "Triple AC room near Jagannath Temple",
+    "sea view balcony room Puri",
+    "Shyam Beach Inn room tariff",
+  ],
+  ogImage: "/images/rooms/shyam_beach_inn_rooms_hero.jpg",
+  ogImageAlt: "Deluxe sea-view room and balcony overlooking Puri Beach at Shyam Beach Inn",
+});
 
 export default function RoomsPage() {
   return (
     <>
+      <JsonLd
+        data={getWebPageSchema({
+          path: "/rooms",
+          type: "CollectionPage",
+          name: "Rooms & Family Suites | Shyam Beach Inn Puri",
+          description:
+            "Compare newly built Deluxe King, Executive Balcony, Side Sea-View, Triple Family, and 4-Bed Family Suites at Shyam Beach Inn Puri.",
+        })}
+      />
       <JsonLd data={getRoomsItemListSchema(ROOMS)} />
       <JsonLd data={getFaqSchema(ROOM_FAQS)} />
       <JsonLd

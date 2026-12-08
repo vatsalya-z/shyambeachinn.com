@@ -6,12 +6,17 @@ import {
   type GalleryItem,
   type RoomCategory,
 } from "@/data/hotel";
+import { SITE_LAST_MODIFIED } from "@/lib/seo";
 
-export function getHotelSchema() {
+const ORG_ID = `${HOTEL.domain}/#organization`;
+const WEBSITE_ID = `${HOTEL.domain}/#website`;
+const HOTEL_ID = `${HOTEL.domain}/#hotel`;
+
+export function getHotelEntity(includeContext = true) {
   return {
-    "@context": "https://schema.org",
+    ...(includeContext ? { "@context": "https://schema.org" } : {}),
     "@type": ["Hotel", "LodgingBusiness"],
-    "@id": `${HOTEL.domain}/#hotel`,
+    "@id": HOTEL_ID,
     name: HOTEL.name,
     url: HOTEL.domain,
     description: HOTEL.editorialDescription,
@@ -19,14 +24,25 @@ export function getHotelSchema() {
     priceRange: "₹2,037 - ₹3,995",
     checkinTime: "10:00:00",
     checkoutTime: "08:00:00",
+    currenciesAccepted: "INR",
+    paymentAccepted: "Cash, UPI, Credit Card, Debit Card",
     hasMap: HOTEL.gmbUrl,
     sameAs: [HOTEL.gmbUrl, HOTEL.mapsPlaceUrl],
+    parentOrganization: { "@id": ORG_ID },
+    areaServed: ["Puri", "Baliapanda", "Sipasurubili", "Odisha", "India"],
+    knowsAbout: [
+      "Golden Beach Puri",
+      "New Marine Drive Road Puri Hotels",
+      "Shree Jagannath Temple Family Stay",
+      "Sea-View AC Rooms in Puri",
+    ],
     image: [
+      `${HOTEL.domain}/images/hero/home-hero-beachside.jpg`,
       `${HOTEL.domain}/images/exterior/night-facade-signboard.jpg`,
       `${HOTEL.domain}/images/rooms/family-twin-double.jpg`,
       `${HOTEL.domain}/images/rooms/deluxe-king-lounge.jpg`,
       `${HOTEL.domain}/images/views/upper-window-sea-view.jpg`,
-      `${HOTEL.domain}/images/amenities/reception-lobby.jpg`,
+      `${HOTEL.domain}/images/about/shyam_beach_inn_about_hero.jpg`,
     ],
     address: {
       "@type": "PostalAddress",
@@ -63,14 +79,46 @@ export function getHotelSchema() {
       reviewBody: r.quote,
     })),
     amenityFeature: [
-      { "@type": "LocationFeatureSpecification", name: "Beach access (1–2 min walk)", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Air conditioning", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Sea-View Dining Lounge & Breakfast", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Room service", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Front car & bike parking", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Glass-railing balconies", value: true },
-      { "@type": "LocationFeatureSpecification", name: "In-room tea/coffee kettle", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Family & group rooms", value: true },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Beach access (1–2 min walk to Golden Beach)",
+        value: true,
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Split Air conditioning",
+        value: true,
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Sea-View Dining Lounge & Breakfast",
+        value: true,
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Room service",
+        value: true,
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Front car & bike parking",
+        value: true,
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Glass-railing balconies",
+        value: true,
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "In-room tea/coffee kettle",
+        value: true,
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Family & group rooms",
+        value: true,
+      },
     ],
     containsPlace: {
       "@type": "Restaurant",
@@ -78,6 +126,90 @@ export function getHotelSchema() {
       servesCuisine: ["Indian", "Breakfast Buffet", "Coastal"],
       priceRange: "₹₹",
     },
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${HOTEL.domain}/contact`,
+        actionPlatform: [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform",
+        ],
+      },
+      result: {
+        "@type": "LodgingReservation",
+        name: "Direct Room Inquiry at Shyam Beach Inn",
+      },
+    },
+  };
+}
+
+export function getHotelSchema() {
+  return getHotelEntity(true);
+}
+
+export function getGlobalEntityGraph() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        name: HOTEL.name,
+        url: HOTEL.domain,
+        telephone: HOTEL.phoneE164,
+        sameAs: [HOTEL.gmbUrl, HOTEL.mapsPlaceUrl],
+        logo: {
+          "@type": "ImageObject",
+          url: `${HOTEL.domain}/images/brand/shyam-logo.png`,
+          width: 1600,
+          height: 1600,
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: HOTEL.phoneE164,
+          contactType: "reservations",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi", "Odia", "Bengali"],
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: HOTEL.domain,
+        name: `${HOTEL.name} Puri`,
+        description: HOTEL.tagline,
+        inLanguage: "en-IN",
+        publisher: { "@id": ORG_ID },
+      },
+      getHotelEntity(false),
+    ],
+  };
+}
+
+export function getWebPageSchema({
+  path,
+  name,
+  description,
+  type = "WebPage",
+}: {
+  path: "/" | "/rooms" | "/about" | "/gallery" | "/contact";
+  name: string;
+  description: string;
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+}) {
+  const url = path === "/" ? HOTEL.domain : `${HOTEL.domain}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}/#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: "en-IN",
+    dateModified: SITE_LAST_MODIFIED,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": HOTEL_ID },
   };
 }
 
@@ -91,7 +223,7 @@ export function getBreadcrumbSchema(
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: `${HOTEL.domain}${item.path}`,
+      item: item.path === "/" ? HOTEL.domain : `${HOTEL.domain}${item.path}`,
     })),
   };
 }
@@ -116,6 +248,8 @@ export function getRoomsItemListSchema(rooms: RoomCategory[] = ROOMS) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Rooms & Family Suites at Shyam Beach Inn Puri",
+    url: `${HOTEL.domain}/rooms`,
+    numberOfItems: rooms.length,
     itemListElement: rooms.map((room, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -124,10 +258,21 @@ export function getRoomsItemListSchema(rooms: RoomCategory[] = ROOMS) {
         name: room.name,
         description: room.description,
         image: `${HOTEL.domain}${room.images[0]}`,
+        url: `${HOTEL.domain}/rooms#${room.slug}`,
+        containedInPlace: { "@id": HOTEL_ID },
         bed: {
           "@type": "BedDetails",
           typeOfBed: room.bedConfig,
         },
+        occupancy: {
+          "@type": "QuantitativeValue",
+          name: room.occupancy,
+        },
+        amenityFeature: room.highlights.map((h) => ({
+          "@type": "LocationFeatureSpecification",
+          name: h,
+          value: true,
+        })),
         offers: {
           "@type": "Offer",
           priceCurrency: "INR",
@@ -148,7 +293,9 @@ export function getGallerySchema(images: GalleryItem[]) {
     description:
       "Official Google Business Profile photos of Shyam Beach Inn Puri — illuminated facade, newly built Deluxe & Family AC rooms, glass balconies, modern reception lobby, and Golden Beach views.",
     url: `${HOTEL.domain}/gallery`,
-    associatedMedia: images.slice(0, 12).map((img) => ({
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": HOTEL_ID },
+    associatedMedia: images.map((img) => ({
       "@type": "ImageObject",
       contentUrl: `${HOTEL.domain}${img.src}`,
       name: img.alt,

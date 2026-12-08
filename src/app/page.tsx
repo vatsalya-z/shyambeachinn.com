@@ -19,7 +19,8 @@ import {
   LANDMARKS,
   REVIEWS,
 } from "@/data/hotel";
-import { getFaqSchema, getHotelSchema } from "@/lib/schema";
+import { getBreadcrumbSchema, getFaqSchema, getWebPageSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { HomeHero } from "@/components/home/HomeHero";
 import { BentoHighlights } from "@/components/home/BentoHighlights";
@@ -38,12 +39,22 @@ import { BookTriggerButton } from "@/components/sections/BookTriggerButton";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Shyam Beach Inn | 4.9★ Boutique Hotel Near Golden Beach, Puri",
   description:
     "Stay at newly constructed Shyam Beach Inn, C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Puri. Rated 4.9★ (66 reviews). Spotless AC rooms from ₹2,037/night, sea-view dining & front parking. Call +91 82748 81279.",
-  alternates: { canonical: "/" },
-};
+  path: "/",
+  keywords: [
+    "Shyam Beach Inn Puri",
+    "hotel near Golden Beach Puri",
+    "New Marine Drive Road Puri hotel",
+    "Baliapanda hotel Puri",
+    "4.9 star boutique hotel Puri",
+    "hotel near Sagar Vihar Puri",
+  ],
+  ogImage: "/images/hero/home-hero-beachside.jpg",
+  ogImageAlt: "Shyam Beach Inn illuminated facade overlooking Golden Beach, Puri",
+});
 
 function AmenityIcon({ name }: { name: string }) {
   switch (name) {
@@ -89,8 +100,16 @@ function AmenityIcon({ name }: { name: string }) {
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={getHotelSchema()} />
+      <JsonLd
+        data={getWebPageSchema({
+          path: "/",
+          name: "Shyam Beach Inn | 4.9★ Boutique Hotel Near Golden Beach, Puri",
+          description:
+            "Stay at newly constructed Shyam Beach Inn, C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda, Puri. Spotless AC rooms from ₹2,037/night, sea-view dining & front parking.",
+        })}
+      />
       <JsonLd data={getFaqSchema(HOME_FAQS)} />
+      <JsonLd data={getBreadcrumbSchema([{ name: "Home", path: "/" }])} />
 
       {/* 1. FLAGSHIP INTERACTIVE WEBGL POND-RIPPLE HERO */}
       <HomeHero />
