@@ -28,7 +28,7 @@ export function CtaBanner({
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
       <CenterFocusBand>
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071829] via-[#0B2239] to-[#0F6D72] p-6 sm:p-10 lg:p-12 text-white shadow-xl border border-white/10">
+        <div className="relative overflow-hidden rounded-3xl bg-[#0B2239] p-6 sm:p-10 lg:p-12 text-white shadow-xl border border-white/10">
           <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#C9973E]/20 blur-3xl pointer-events-none animate-aura" />
           <div className="absolute -left-16 -bottom-16 h-56 w-56 rounded-full bg-[#0F6D72]/25 blur-3xl pointer-events-none animate-aura" />
           <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
@@ -53,7 +53,7 @@ export function CtaBanner({
                 <button
                   type="button"
                   onClick={() => openBookingSheet({ roomName: defaultRoom })}
-                  className="btn-shimmer w-full inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#C9973E] px-6 text-sm font-bold text-[#0B2239] shadow-md hover:bg-[#d7a64f] hover:-translate-y-0.5 active:scale-[0.98] transition cursor-pointer"
+                  className="w-full inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#C9973E] px-6 text-sm font-bold text-[#0B2239] shadow-md hover:bg-[#d7a64f] hover:-translate-y-0.5 active:scale-[0.98] transition cursor-pointer"
                 >
                   <FaCalendarCheck className="h-4 w-4" />
                   Book Inquiry Now

@@ -10,7 +10,7 @@ import {
 export function getHotelSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": ["Hotel", "LodgingBusiness"],
+    "@type": ["Hotel", "LodgingBusiness", "LocalBusiness"],
     "@id": `${HOTEL.domain}/#hotel`,
     name: HOTEL.name,
     url: HOTEL.domain,
@@ -49,7 +49,7 @@ export function getHotelSchema() {
       ratingCount: HOTEL.rating.count,
       reviewCount: HOTEL.rating.count,
     },
-    review: REVIEWS.slice(0, 4).map((r) => ({
+    review: REVIEWS.map((r) => ({
       "@type": "Review",
       author: {
         "@type": "Person",
@@ -154,5 +154,48 @@ export function getGallerySchema(images: GalleryItem[]) {
       name: img.alt,
       caption: img.caption,
     })),
+  };
+}
+
+export function getWebsiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${HOTEL.domain}/#website`,
+    name: HOTEL.name,
+    url: HOTEL.domain,
+    inLanguage: "en-IN",
+    description: HOTEL.editorialDescription,
+    publisher: {
+      "@id": `${HOTEL.domain}/#hotel`,
+    },
+  };
+}
+
+export function getWebPageSchema(options: {
+  path: string;
+  title: string;
+  description: string;
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+}) {
+  const url = options.path === "/" ? HOTEL.domain : `${HOTEL.domain}${options.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": options.type ?? "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: options.title,
+    description: options.description,
+    inLanguage: "en-IN",
+    isPartOf: {
+      "@id": `${HOTEL.domain}/#website`,
+    },
+    about: {
+      "@id": `${HOTEL.domain}/#hotel`,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "h2", "[data-speakable='true']"],
+    },
   };
 }

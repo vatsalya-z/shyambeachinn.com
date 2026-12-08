@@ -45,6 +45,8 @@ export interface LandmarkItem {
   distance: string;
   travelTime: string;
   description: string;
+  image: string;
+  imageAlt: string;
 }
 
 export const HOTEL = {
@@ -132,9 +134,8 @@ export const ROOMS: RoomCategory[] = [
     ],
     images: [
       "/images/rooms/deluxe-king-lounge.jpg",
-      "/images/rooms/deluxe-blue-marble.jpg",
+      "/images/rooms/deluxe-king-sofa-side.jpg",
       "/images/amenities/tea-coffee-tray.jpg",
-      "/images/amenities/bathroom-towels.jpg",
     ],
   },
   {
@@ -163,7 +164,6 @@ export const ROOMS: RoomCategory[] = [
       "/images/rooms/deluxe-blue-gold-suite.jpg",
       "/images/exterior/balcony-night-lounge.jpg",
       "/images/amenities/vanity-mirror.jpg",
-      "/images/amenities/bathroom-towels.jpg",
     ],
   },
   {
@@ -192,7 +192,6 @@ export const ROOMS: RoomCategory[] = [
       "/images/rooms/deluxe-tv-ac.jpg",
       "/images/views/upper-window-sea-view.jpg",
       "/images/rooms/deluxe-sofa-corner.jpg",
-      "/images/amenities/bathroom-towels.jpg",
     ],
   },
   {
@@ -220,8 +219,7 @@ export const ROOMS: RoomCategory[] = [
     images: [
       "/images/rooms/triple-gold-marble.jpg",
       "/images/rooms/triple-blue-marble.jpg",
-      "/images/rooms/room-lounge-console.jpg",
-      "/images/amenities/bathroom-towels.jpg",
+      "/images/rooms/deluxe-king-roller-blind.jpg",
     ],
   },
   {
@@ -249,7 +247,6 @@ export const ROOMS: RoomCategory[] = [
     images: [
       "/images/rooms/family-twin-double.jpg",
       "/images/rooms/room-lounge-console.jpg",
-      "/images/amenities/tea-coffee-tray.jpg",
       "/images/amenities/bathroom-towels.jpg",
     ],
   },
@@ -597,75 +594,98 @@ export const LANDMARKS: LandmarkItem[] = [
     distance: "100 m",
     travelTime: "1–2 min walk",
     description:
-      "Quiet, uncrowded coastal stretch right off New Marine Drive Road near Sagar Vihar.",
-  },
-  {
-    name: "Swargadwar Sea Beach & Market",
-    distance: "2.2 km",
-    travelTime: "6–8 min auto",
-    description:
-      "Buzzing beach strip famous for evening markets, local seafood, handicrafts, and clothing.",
-  },
-  {
-    name: "Shree Jagannatha Temple Puri",
-    distance: "3.2 km",
-    travelTime: "10–12 min auto",
-    description:
-      "Revered 12th-century Char Dham pilgrimage complex with the main shrine & 30 surrounding temples.",
-  },
-  {
-    name: "Puri Railway Station",
-    distance: "5.2 km",
-    travelTime: "15 min drive",
-    description:
-      "Easy direct auto-rickshaw and cab access straight along New Marine Drive Road.",
+      "Quiet, clean coastal stretch right off New Marine Drive Road near Sagar Vihar, ideal for morning walks by the Bay of Bengal.",
+    image: "/images/attractions/golden-beach-puri.jpg",
+    imageAlt:
+      "Golden Beach shoreline and Bay of Bengal waves near Shyam Beach Inn Puri",
   },
   {
     name: "Puri Lighthouse",
     distance: "450 m",
     travelTime: "5 min walk",
     description:
-      "Scenic coastal landmark in Baliapanda offering panoramic sunset views over the Bay of Bengal.",
+      "Iconic Baliapanda coastal landmark along New Marine Drive offering breezy evening walks and sunset views over Puri Beach.",
+    image: "/images/attractions/puri-lighthouse.jpg",
+    imageAlt:
+      "Puri Lighthouse in Baliapanda along the Bay of Bengal coast in Puri, Odisha",
+  },
+  {
+    name: "Swargadwar Sea Beach & Market",
+    distance: "2.2 km",
+    travelTime: "6–8 min auto",
+    description:
+      "Vibrant beachfront promenade known for evening markets, local Odisha handicrafts, traditional sweets, and coastal atmosphere.",
+    image: "/images/attractions/swargadwar-beach-puri.jpg",
+    imageAlt:
+      "Swargadwar Sea Beach coastal promenade in Puri, Odisha at sunset",
+  },
+  {
+    name: "Shree Jagannatha Temple Puri",
+    distance: "3.2 km",
+    travelTime: "10–12 min auto",
+    description:
+      "Sacred 12th-century Char Dham pilgrimage shrine in the heart of Puri, easily accessible by auto-rickshaw from our front gate.",
+    image: "/images/attractions/shree-jagannath-temple-puri.jpg",
+    imageAlt:
+      "Historic Shree Jagannatha Temple spire in Puri, Odisha",
+  },
+  {
+    name: "Puri Railway Station",
+    distance: "5.2 km",
+    travelTime: "15 min drive",
+    description:
+      "Convenient auto-rickshaw and cab connectivity directly to Baliapanda Housing Board Colony along New Marine Drive Road.",
+    image: "/images/attractions/puri-railway-station.jpg",
+    imageAlt:
+      "Puri Railway Station heritage terminal exterior in Puri, Odisha",
   },
   {
     name: "Biju Patnaik Intl. Airport (BBI)",
     distance: "62 km",
     travelTime: "1 hr 30 min drive",
     description:
-      "Smooth highway drive from Bhubaneswar directly to Baliapanda, New Marine Drive Rd.",
+      "Smooth expressway and coastal drive from Bhubaneswar Airport straight to C1, New Marine Drive Road in Puri.",
+    image: "/images/attractions/puri-coastal-highway.jpg",
+    imageAlt:
+      "Palm-lined coastal highway route connecting Bhubaneswar to New Marine Drive Puri",
   },
 ];
 
 export const HOME_FAQS: FaqItem[] = [
   {
-    question: "Where is Shyam Beach Inn located in Puri?",
+    question: "Where is Shyam Beach Inn located?",
     answer:
-      "Shyam Beach Inn is located at C1, New Marine Drive Rd, near Sagar Vihar, Baliapanda Housing Board Colony, Sipasurubili, Odisha 752001 (Google Maps Plus Code: QRQ2+6F Sipasurubili, Odisha) — just a 1–2 minute walk from Golden Beach.",
+      "Shyam Beach Inn is located at C1, New Marine Drive Road, Near Sagar Vihar, Baliapanda Housing Board Colony, Puri, Odisha – 752001 (Google Maps Plus Code: QRQ2+6F Sipasurubili, Odisha) — just a 1–2 minute walk (~100 metres) from Golden Beach.",
   },
   {
-    question: "What is the Google rating of Shyam Beach Inn?",
+    question: "What room categories are available at Shyam Beach Inn?",
     answer:
-      "Shyam Beach Inn holds a 4.9★ rating out of 5 from 66 verified Google reviews (57 five-star and 9 four-star reviews), with guests consistently praising the newly constructed clean rooms, polite front-office team, food, and affordable pricing.",
+      "We offer five verified AC room categories: Deluxe King Rooms (starting from ₹2,037/night), Executive Balcony Deluxe Rooms with glass-railing balconies, Side Sea-View Deluxe AC Rooms, Triple Family AC Rooms (1 double bed + 1 single bed), and spacious 4-Bed Family Suites (two full double beds).",
   },
   {
-    question: "What room categories and starting rates are available?",
+    question: "Does the hotel provide parking?",
     answer:
-      "We offer Deluxe King Rooms (starting from ₹2,037/night), Executive Balcony Deluxe Rooms, Side Sea-View Deluxe AC Rooms, Triple Family Rooms (1 double + 1 single bed), and 4-Bed Family Suites (two double beds). Free breakfast rate options are also available.",
+      "Yes, Shyam Beach Inn provides dedicated parking space for both cars and two-wheelers right in front of the hotel entrance on New Marine Drive Road.",
   },
   {
-    question: "Does Shyam Beach Inn have parking and sea-view dining?",
+    question: "What facilities are available in the rooms?",
     answer:
-      "Yes! We provide dedicated front parking for both cars and bikes right outside the hotel, along with an on-site dining area that offers side views of Puri beach and freshly prepared breakfast and meals.",
+      "All rooms are newly constructed and equipped with split air conditioning, ceiling fans, flat-screen TVs, circular LED cove lighting, wardrobes, loveseat seating, an electric tea/coffee kettle tray with packaged drinking water, and modern tiled en-suite bathrooms with rain showers and fresh towels. Select rooms also feature private glass balconies and side beach views, and complimentary breakfast rate plans are available.",
+  },
+  {
+    question: "How can guests contact the hotel?",
+    answer:
+      "Guests can call our 24/7 front-office desk directly at +91 82748 81279, chat with us instantly on WhatsApp at +91 82748 81279, or send an online enquiry through our Contact page.",
+  },
+  {
+    question: "How can guests make a booking at Shyam Beach Inn?",
+    answer:
+      "You can book directly by clicking 'Book Your Stay' or 'Enquire Now' on our website to submit your check-in dates and room preference, or by calling / messaging our reception desk on WhatsApp at +91 82748 81279 for live availability and best direct seasonal tariffs. Standard check-in is 10:00 AM and check-out is 8:00 AM.",
   },
   {
     question: "How far is Shyam Beach Inn from Shree Jagannath Temple and Puri Railway Station?",
     answer:
-      "Shree Jagannatha Temple is approximately 3.2 km (10–12 minutes by auto), Swargadwar Beach is 2.2 km (6–8 minutes), Puri Railway Station is about 5.2 km (15 minutes), and Biju Patnaik International Airport in Bhubaneswar is around 1 hr 30 min by road.",
-  },
-  {
-    question: "How can I book a room directly at Shyam Beach Inn?",
-    answer:
-      "Call or WhatsApp our front desk at +91 82748 81279, or submit the quick direct inquiry form right on shyambeachinn.com for instant room availability and best direct seasonal rates.",
+      "Golden Beach is a 1–2 minute walk (100 m), Puri Lighthouse is 450 m away (5 min walk), Swargadwar Beach is 2.2 km (6–8 minutes by auto), Shree Jagannatha Temple is 3.2 km (10–12 minutes by auto), and Puri Railway Station is 5.2 km (about 15 minutes by road).",
   },
 ];
 
@@ -689,6 +709,67 @@ export const ROOM_FAQS: FaqItem[] = [
     question: "Is breakfast included in the room tariff?",
     answer:
       "Both room-only and free-breakfast rate plans are available (starting from ₹2,037/night depending on season and occupancy). Ask our reception desk on WhatsApp for today's best direct breakfast-inclusive rate.",
+  },
+];
+
+export const ABOUT_FAQS: FaqItem[] = [
+  {
+    question: "Where is Shyam Beach Inn located?",
+    answer:
+      "Shyam Beach Inn is located at C1, New Marine Drive Road, Near Sagar Vihar, Baliapanda Housing Board Colony, Puri, Odisha – 752001 (Google Maps Plus Code: QRQ2+6F Sipasurubili, Odisha) — approximately 100 metres (a 1–2 minute walk) from Golden Beach.",
+  },
+  {
+    question: "What accommodation options are available?",
+    answer:
+      "We offer five verified AC room categories: Deluxe King Rooms (starting from ₹2,037/night), Executive Balcony Deluxe Rooms with private glass-railing balconies, Side Sea-View Deluxe AC Rooms, Triple Family AC Rooms (1 double bed + 1 single bed), and spacious 4-Bed Family Suites (two full double beds).",
+  },
+  {
+    question: "What amenities does the hotel provide?",
+    answer:
+      "Shyam Beach Inn provides newly constructed AC rooms with flat-screen TVs, ceiling fans, circular LED cove lighting, wardrobes, loveseat seating, in-room electric tea/coffee kettle trays with packaged drinking water, modern rain-shower en-suite bathrooms, lift access, 24/7 front-desk assistance, dedicated front parking, and an on-site dining lounge with side beach views and complimentary breakfast rate options.",
+  },
+  {
+    question: "Is parking available?",
+    answer:
+      "Yes, dedicated parking space for both cars and two-wheelers is available right in front of the hotel entrance on New Marine Drive Road.",
+  },
+  {
+    question: "How can I contact the hotel?",
+    answer:
+      "You can call our 24/7 reception desk directly at +91 82748 81279, message us on WhatsApp at +91 82748 81279, or submit an online enquiry through our Contact page.",
+  },
+  {
+    question: "How can I enquire about room availability?",
+    answer:
+      "Click 'Enquire Now' or 'Book Direct' anywhere on shyambeachinn.com to share your preferred dates, guest count, and room category, or call / WhatsApp +91 82748 81279 for immediate availability and seasonal direct tariffs.",
+  },
+  {
+    question: "How can I find the hotel on Google Maps?",
+    answer:
+      "Search 'Shyam Beach Inn Puri' or enter Plus Code 'QRQ2+6F Sipasurubili, Odisha' (Coordinates: 19.7880892, 85.8012439) in Google Maps for turn-by-turn directions directly to our gate near Sagar Vihar in Baliapanda.",
+  },
+];
+
+export const GALLERY_FAQS: FaqItem[] = [
+  {
+    question: "Are the photos in the Shyam Beach Inn gallery authentic?",
+    answer:
+      "Yes — all 18 property photographs in our gallery are authentic Google Business Profile photos showcasing our actual illuminated facade, modern reception lobby, Deluxe King and Family AC rooms, rain-shower bathrooms, tea/coffee stations, and side views of Golden Beach.",
+  },
+  {
+    question: "Which room categories are featured in the photo gallery?",
+    answer:
+      "You can view real interiors of our Deluxe King Room (Blue-Gold Marble), Executive Balcony Deluxe Room, Side Sea-View Deluxe AC Room, Triple Family AC Room (3-Bed), and 4-Bed Family Suite (Twin Double Beds).",
+  },
+  {
+    question: "Can I see the sea-view dining area and balconies before booking?",
+    answer:
+      "Yes, filter by 'Sea View' or 'Dining' in the gallery above to inspect our side sea-view dining lounge, upper-floor Golden Beach windows, and glass-railing night balconies.",
+  },
+  {
+    question: "How can I book a specific room shown in the gallery?",
+    answer:
+      "Click 'Book Stay' inside any photo preview or call/WhatsApp our reception desk at +91 82748 81279 to request availability for your preferred room category.",
   },
 ];
 

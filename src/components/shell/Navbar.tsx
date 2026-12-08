@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { FaCalendarCheck } from "react-icons/fa";
-import { IoArrowBack, IoCall, IoMenu } from "react-icons/io5";
+import { IoArrowBack, IoCall } from "react-icons/io5";
 import { BrandCrest } from "@/components/icons/BrandIcons";
 import { HOTEL } from "@/data/hotel";
 import { useBooking } from "@/components/booking/BookingProvider";
@@ -46,10 +46,10 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#E7E1D6]/90 bg-[#FAF8F4]/94 backdrop-blur-md">
-        {/* Android Material 3 & Tablet Top App Bar (< lg) */}
-        <div className="flex lg:hidden h-14 items-center justify-between px-3 sm:px-5 gap-2">
-          <div className="flex items-center gap-2 min-w-0">
+      <header className="sticky top-0 z-40 border-b border-[#E7E1D6]/90 bg-[#FAF8F4]/95 backdrop-blur-md">
+        {/* Mobile & Tablet Top App Bar (< lg) */}
+        <div className="flex lg:hidden h-14 items-center justify-between px-3.5 sm:px-5 gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
             {isHome ? (
               <Link
                 href="/"
@@ -63,13 +63,13 @@ export function Navbar() {
                 type="button"
                 onClick={handleBack}
                 aria-label="Go back"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#0B2239] active:bg-[#0B2239]/10 transition"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-[#E7E1D6] text-[#0B2239] shadow-2xs active:scale-95 transition"
               >
-                <IoArrowBack className="h-5 w-5" />
+                <IoArrowBack className="h-4.5 w-4.5" />
               </button>
             )}
 
-            <div className="min-w-0 pl-0.5">
+            <div className="min-w-0">
               <p className="truncate font-display text-[19px] font-bold leading-tight text-[#0B2239]">
                 {mobileMeta.title}
               </p>
@@ -83,13 +83,25 @@ export function Navbar() {
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label="Open navigation menu"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#0B2239] hover:bg-[#0B2239]/6 active:bg-[#0B2239]/12 transition"
+            aria-expanded={drawerOpen}
+            className="group flex h-10 w-10 shrink-0 flex-col items-end justify-center gap-[4.5px] rounded-xl bg-[#0F6D72] px-2.5 border border-[#0F6D72] shadow-xs hover:bg-[#0B2239] hover:border-[#C9973E]/40 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6D72] transition cursor-pointer"
           >
-            <IoMenu className="h-6 w-6" />
+            <span
+              aria-hidden="true"
+              className="block h-[2px] w-5 rounded-full bg-white transition-all duration-200 group-hover:w-5"
+            />
+            <span
+              aria-hidden="true"
+              className="block h-[2px] w-3.5 rounded-full bg-[#C9973E] transition-all duration-200 group-hover:w-5 group-hover:bg-white"
+            />
+            <span
+              aria-hidden="true"
+              className="block h-[2px] w-4 rounded-full bg-white transition-all duration-200 group-hover:w-5"
+            />
           </button>
         </div>
 
-        {/* Desktop Luxury Header (>= lg) */}
+        {/* Desktop Main Navigation Bar (>= lg) */}
         <div className="hidden lg:flex mx-auto max-w-7xl h-18 items-center justify-between px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-3 group">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B2239] text-[#C9973E] shadow-xs group-hover:bg-[#0F6D72] group-hover:text-white transition">
@@ -134,15 +146,16 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href={HOTEL.phoneHref}
-              className="group/call inline-flex items-center gap-1.5 rounded-full border border-[#E7E1D6] bg-white px-3.5 py-2 text-xs font-semibold text-[#0B2239] hover:border-[#0284C7] hover:shadow-xs active:scale-[0.98] transition"
+              aria-label={`Call ${HOTEL.phoneDisplay}`}
+              className="group/call inline-flex items-center gap-1.5 rounded-full bg-[#0B2239] px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0F6D72] hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6D72] transition"
             >
-              <IoCall className="h-3.5 w-3.5 text-[#0284C7] transition-transform duration-300 group-hover/call:-rotate-12" />
-              {HOTEL.phoneDisplay}
+              <IoCall className="h-3.5 w-3.5 text-[#C9973E] transition-transform duration-300 group-hover/call:-rotate-12" aria-hidden="true" />
+              <span>Call</span>
             </a>
             <button
               type="button"
               onClick={() => openBookingSheet()}
-              className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-[#0F6D72] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#0B2239] hover:-translate-y-0.5 active:scale-[0.98] transition cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0F6D72] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#0B2239] hover:-translate-y-0.5 active:scale-[0.98] transition cursor-pointer"
             >
               <FaCalendarCheck className="h-4 w-4 text-[#C9973E]" />
               Book Direct

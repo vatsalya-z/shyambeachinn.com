@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { HOTEL } from "@/data/hotel";
 
-const LAST_UPDATED = "2026-12-07";
+const LAST_UPDATED = "2026-12-08";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

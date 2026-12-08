@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { FaCalendarCheck, FaStar, FaWhatsapp } from "react-icons/fa";
+import { FaCalendarCheck, FaWhatsapp } from "react-icons/fa";
 import {
   IoArrowForward,
   IoBed,
@@ -13,9 +13,6 @@ import {
   IoHome,
   IoImages,
   IoInformationCircle,
-  IoLocationSharp,
-  IoOpenOutline,
-  IoTime,
 } from "react-icons/io5";
 import { BrandCrest } from "@/components/icons/BrandIcons";
 import { HOTEL, getWhatsAppUrl } from "@/data/hotel";
@@ -39,28 +36,28 @@ const DRAWER_ITEMS = [
     label: "Rooms & Suites",
     subtitle: "Deluxe King, Balcony & 4-Bed AC",
     icon: IoBed,
-    color: "text-[#2563EB]",
+    color: "text-[#0B2239]",
   },
   {
     href: "/gallery",
     label: "Photo Gallery",
     subtitle: "18 Verified GMB Property Photos",
     icon: IoImages,
-    color: "text-[#EA580C]",
+    color: "text-[#C9973E]",
   },
   {
     href: "/about",
     label: "About & Amenities",
     subtitle: "4.9★ Hospitality, Dining & Facts",
     icon: IoInformationCircle,
-    color: "text-[#0284C7]",
+    color: "text-[#0F6D72]",
   },
   {
     href: "/contact",
     label: "Contact & Directions",
-    subtitle: "Front Desk, WhatsApp & Map",
+    subtitle: "Front Desk & WhatsApp Support",
     icon: IoCall,
-    color: "text-[#16A34A]",
+    color: "text-[#0B2239]",
   },
 ];
 
@@ -109,7 +106,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
             className="relative z-10 flex h-full w-[84vw] max-w-[330px] flex-col bg-[#FAF8F4] rounded-l-[28px] shadow-[-16px_0_48px_rgba(7,24,41,0.38)] overflow-hidden"
           >
             {/* Midnight Coastal Brand Header */}
-            <div className="bg-gradient-to-br from-[#071829] via-[#0B2239] to-[#0F6D72] px-5 pt-5 pb-5 text-white">
+            <div className="bg-[#0B2239] px-5 pt-5 pb-5 text-white">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/12 border border-white/15 text-[#C9973E]">
@@ -132,22 +129,6 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                 >
                   <IoClose className="h-5 w-5" />
                 </button>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <a
-                  href={HOTEL.gmbUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/15 px-3 py-1 text-[11px] font-semibold text-white"
-                >
-                  <FaStar className="h-3 w-3 text-[#FBBC05]" />
-                  <span>{HOTEL.rating.value} ★ ({HOTEL.rating.count})</span>
-                </a>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-medium text-white/85">
-                  <IoTime className="h-3 w-3 text-[#FBBF24]" />
-                  {HOTEL.checkInTime} / {HOTEL.checkOutTime}
-                </span>
               </div>
             </div>
 
@@ -202,67 +183,39 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                   );
                 })}
               </nav>
-
-              {/* Location & Direct Desk Card */}
-              <div className="rounded-2xl bg-white border border-[#E7E1D6] p-4 space-y-2.5 text-xs">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0F6D72]">
-                  Location &amp; Reception
-                </p>
-                <div className="flex items-start gap-2 text-[#526273]">
-                  <IoLocationSharp className="h-4 w-4 text-[#EA4335] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-[#12202E] font-medium leading-snug">
-                      {HOTEL.address.full}
-                    </p>
-                    <p className="text-[11px] mt-0.5">
-                      Plus Code: {HOTEL.address.plusCode}
-                    </p>
-                  </div>
-                </div>
-                <p className="text-[11px] text-[#526273]">
-                  Landlines: {HOTEL.landlines.join(" / ")}
-                </p>
-                <a
-                  href={HOTEL.directionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#EA4335] pt-0.5"
-                >
-                  Open Google Maps Directions
-                  <IoOpenOutline className="h-3.5 w-3.5" />
-                </a>
-              </div>
             </div>
 
             {/* Pinned Safe-Area Action Footer */}
-            <div className="border-t border-[#E7E1D6] bg-white px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-2">
+            <div className="border-t border-[#E7E1D6] bg-white px-4 pt-3.5 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-2.5">
               <button
                 type="button"
                 onClick={() => {
                   onClose();
                   openBookingSheet();
                 }}
-                className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0B2239] px-4 text-sm font-semibold text-white shadow-xs active:scale-[0.98] transition"
+                className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0B2239] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#0F6D72] active:scale-[0.98] transition cursor-pointer"
               >
                 <FaCalendarCheck className="h-4 w-4 text-[#C9973E]" />
                 Book Direct Inquiry
               </button>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#128C7E] text-xs font-semibold text-white active:scale-[0.98] transition"
+                  onClick={onClose}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 text-xs font-semibold text-white shadow-xs hover:bg-[#1EB956] active:scale-[0.98] transition"
                 >
-                  <FaWhatsapp className="h-4 w-4 text-[#25D366] bg-white rounded-full p-[1px]" />
+                  <FaWhatsapp className="h-4 w-4 shrink-0" />
                   WhatsApp
                 </a>
                 <a
                   href={HOTEL.phoneHref}
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] text-xs font-semibold text-[#0B2239] active:scale-[0.98] transition"
+                  onClick={onClose}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0F6D72] px-3 text-xs font-semibold text-white shadow-xs hover:bg-[#0B2239] active:scale-[0.98] transition"
                 >
-                  <IoCall className="h-3.5 w-3.5 text-[#0284C7]" />
-                  {HOTEL.phoneDisplay}
+                  <IoCall className="h-3.5 w-3.5 text-[#C9973E] shrink-0" />
+                  Call Now
                 </a>
               </div>
             </div>
