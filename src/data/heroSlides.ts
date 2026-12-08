@@ -7,56 +7,21 @@ import type { GlassShatterSlide } from "@/components/motion/WebGLGlassShatter";
 
 export const HOME_HERO_SLIDES: GlassShatterSlide[] = [
   {
-    desktopSrc: "/images/hero/shyam-facade-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-facade-mobile.jpg",
-    alt: "Shyam Beach Inn illuminated evening exterior facade and signboard in Baliapanda, Puri",
-    caption: "Shyam Beach Inn · Baliapanda, Puri",
+    desktopSrc: "/images/hero/home-hero-beachside.jpg",
+    mobileSrc: "/images/hero/home-hero-beachside.jpg",
+    alt: "Shyam Beach Inn coastal twilight facade beside Golden Beach, Puri",
+    caption: "Shyam Beach Inn · Golden Beach, Puri",
     subcaption: "C1, New Marine Drive Rd · Near Sagar Vihar",
-  },
-  {
-    desktopSrc: "/images/hero/shyam-family-suite-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-family-suite-mobile.jpg",
-    alt: "Spacious 4-Bed Family Suite with two double beds and gold-marble wall at Shyam Beach Inn",
-    caption: "4-Bed Family Suite · Newly Built",
-    subcaption: "Twin Double Beds · Circular Cove Lighting",
-  },
-  {
-    desktopSrc: "/images/hero/shyam-deluxe-king-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-deluxe-king-mobile.jpg",
-    alt: "Deluxe King Room with blue-gold marble wall and loveseat at Shyam Beach Inn",
-    caption: "Deluxe King AC Rooms · From ₹2,037",
-    subcaption: "Designer Marble Interiors · Split AC & TV",
-  },
-  {
-    desktopSrc: "/images/hero/shyam-balcony-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-balcony-mobile.jpg",
-    alt: "Glass-railing night balcony seating and lounge at Shyam Beach Inn Puri",
-    caption: "Glass-Railing Balconies & Lounge",
-    subcaption: "Quiet Coastal Breeze · Steps From Golden Beach",
   },
 ];
 
 export const ABOUT_HERO_SLIDES: GlassShatterSlide[] = [
   {
-    desktopSrc: "/images/hero/shyam-reception-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-reception-mobile.jpg",
-    alt: "Modern reception desk with LED ring chandelier and glass lobby entrance at Shyam Beach Inn",
+    desktopSrc: "/images/about/shyam_beach_inn_about_hero.jpg",
+    mobileSrc: "/images/about/shyam_beach_inn_about_hero.jpg",
+    alt: "Modern warm marble reception lobby and lounge at Shyam Beach Inn Puri",
     caption: "Modern Reception & 4.9★ Hospitality",
     subcaption: "Praised by 66 Verified Google Guests",
-  },
-  {
-    desktopSrc: "/images/hero/shyam-facade-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-facade-mobile.jpg",
-    alt: "Shyam Beach Inn illuminated timber-and-stone entrance on New Marine Drive Rd",
-    caption: "Newly Constructed Boutique Stay",
-    subcaption: "C1, New Marine Drive Rd · Near Sagar Vihar",
-  },
-  {
-    desktopSrc: "/images/hero/shyam-sea-view-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-sea-view-mobile.jpg",
-    alt: "Upper-floor ocean and Golden Beach panorama from Shyam Beach Inn Puri",
-    caption: "Steps From Golden Beach, Puri",
-    subcaption: "Side Sea-View Dining & Upper Rooms",
   },
 ];
 
@@ -124,9 +89,9 @@ export const CONTACT_HERO_SLIDES: GlassShatterSlide[] = [
     subcaption: "Plus Code: QRQ2+6F Sipasurubili, Odisha 752001",
   },
   {
-    desktopSrc: "/images/hero/shyam-dining-view-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-dining-view-mobile.jpg",
-    alt: "Side sea-view dining lounge looking toward Golden Beach at Shyam Beach Inn",
+    desktopSrc: "/images/hero/shyam-sea-view-desktop.jpg",
+    mobileSrc: "/images/hero/shyam-sea-view-mobile.jpg",
+    alt: "Upper-floor Golden Beach and ocean panorama from Shyam Beach Inn Puri",
     caption: "1–2 Min Walk to Golden Beach",
     subcaption: "Dedicated Front Car & Bike Parking",
   },

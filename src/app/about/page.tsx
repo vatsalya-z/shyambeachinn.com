@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { FaCheck, FaStar, FaWhatsapp } from "react-icons/fa";
-import { IoCall, IoLocationSharp, IoRestaurant } from "react-icons/io5";
+import { IoLocationSharp, IoRestaurant } from "react-icons/io5";
 import {
   AMENITIES,
   HOTEL,
   LANDMARKS,
   getWhatsAppUrl,
 } from "@/data/hotel";
-import { ABOUT_HERO_SLIDES } from "@/data/heroSlides";
 import { getBreadcrumbSchema, getHotelSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
-import { PremiumHero } from "@/components/motion/PremiumHero";
+import { AboutHero } from "@/components/about/AboutHero";
 import {
   CenterFocusBand,
   ClipRevealImage,
@@ -21,7 +19,6 @@ import {
   ParallaxFrame,
   Reveal,
 } from "@/components/motion/MotionPrimitives";
-import { BookTriggerButton } from "@/components/sections/BookTriggerButton";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 
 export const metadata: Metadata = {
@@ -42,41 +39,8 @@ export default function AboutPage() {
         ])}
       />
 
-      {/* ART-DIRECTED RESPONSIVE GLASS-SHATTER HERO */}
-      <PremiumHero
-        slides={ABOUT_HERO_SLIDES}
-        eyebrow="Our Story · Baliapanda, Puri"
-        title={
-          <>
-            Modern Coastal Hospitality Steps From{" "}
-            <span className="text-[#C9973E]">Golden Beach</span>
-          </>
-        }
-        description={HOTEL.editorialDescription}
-        actions={
-          <>
-            <BookTriggerButton label="Reserve Your Stay" />
-            <Link
-              href="/rooms"
-              className="inline-flex h-12 items-center justify-center rounded-2xl bg-white/12 border border-white/25 px-5 text-sm font-semibold text-white hover:bg-white/20 transition"
-            >
-              Explore Rooms
-            </Link>
-            <a
-              href={HOTEL.phoneHref}
-              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#0284C7] px-5 text-sm font-semibold text-white hover:bg-[#0369A1] transition"
-            >
-              <IoCall className="h-4 w-4" />
-              {HOTEL.phoneDisplay}
-            </a>
-          </>
-        }
-        stats={[
-          { label: "Google Rating", value: "4.9 ★ (66)" },
-          { label: "Golden Beach", value: "1–2 Min Walk" },
-          { label: "Temple Distance", value: "3.2 km" },
-        ]}
-      />
+      {/* EDITORIAL ABOUT PAGE HERO */}
+      <AboutHero />
 
       {/* HERITAGE & HOSPITALITY */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 overflow-x-clip">

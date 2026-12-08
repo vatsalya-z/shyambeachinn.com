@@ -13,7 +13,7 @@ interface BookTriggerButtonProps {
 export function BookTriggerButton({
   label = "Book Direct",
   roomName,
-  className = "btn-shimmer inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#C9973E] px-6 text-sm font-bold text-[#0B2239] shadow-md hover:bg-[#d8a74e] active:scale-[0.98] transition cursor-pointer",
+  className = "btn-shimmer inline-flex h-10 sm:h-12 items-center justify-center gap-2 rounded-2xl bg-[#C9973E] px-4 sm:px-6 text-xs sm:text-sm font-bold text-[#0B2239] shadow-md hover:bg-[#d8a74e] active:scale-[0.98] transition cursor-pointer",
 }: BookTriggerButtonProps) {
   const { openBookingSheet } = useBooking();
 

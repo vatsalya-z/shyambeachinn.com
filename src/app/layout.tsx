@@ -7,12 +7,14 @@ import { BookingProvider } from "@/components/booking/BookingProvider";
 import { Navbar } from "@/components/shell/Navbar";
 import { MobileBottomNav } from "@/components/shell/MobileBottomNav";
 import { FloatingCta } from "@/components/shell/FloatingCta";
+import { StickyAvailabilityBar } from "@/components/shell/StickyAvailabilityBar";
 import { Footer } from "@/components/shell/Footer";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -114,6 +116,7 @@ export default function RootLayout({
             <Navbar />
             <main className="flex-1 overflow-x-clip">{children}</main>
             <Footer />
+            <StickyAvailabilityBar />
             <FloatingCta />
             <MobileBottomNav />
           </BookingProvider>

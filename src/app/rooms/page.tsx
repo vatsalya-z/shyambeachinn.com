@@ -55,14 +55,14 @@ export default function RoomsPage() {
               href={getWhatsAppUrl("Hello Shyam Beach Inn Puri, please share current room tariffs and availability.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#128C7E] px-5 text-sm font-semibold text-white hover:bg-[#0f7a6d] transition"
+              className="inline-flex h-10 sm:h-12 items-center gap-2 rounded-2xl bg-[#128C7E] px-4 sm:px-5 text-xs sm:text-sm font-semibold text-white hover:bg-[#0f7a6d] transition"
             >
               <FaWhatsapp className="h-4 w-4 text-white" />
               WhatsApp Tariff
             </a>
             <a
               href={HOTEL.phoneHref}
-              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-white/12 border border-white/25 px-5 text-sm font-semibold text-white hover:bg-white/20 transition"
+              className="inline-flex h-10 sm:h-12 items-center gap-2 rounded-2xl bg-white/12 border border-white/25 px-4 sm:px-5 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 transition"
             >
               <IoCall className="h-4 w-4 text-[#38BDF8]" />
               {HOTEL.phoneDisplay}

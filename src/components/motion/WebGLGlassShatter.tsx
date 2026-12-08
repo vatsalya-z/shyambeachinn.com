@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 
 export interface GlassShatterSlide {
   desktopSrc: string;
@@ -18,6 +17,7 @@ interface WebGLGlassShatterProps {
   paused?: boolean;
   interactive?: boolean;
   requestedIndex?: { index: number; nonce: number } | null;
+  syncedIndex?: number;
   onSlideChange?: (index: number) => void;
   priority?: boolean;
   className?: string;
@@ -328,6 +328,7 @@ export function WebGLGlassShatter({
   paused = false,
   interactive = true,
   requestedIndex = null,
+  syncedIndex,
   onSlideChange,
   priority = false,
   className = "",
@@ -339,6 +340,8 @@ export function WebGLGlassShatter({
   const [isDesktopViewport, setIsDesktopViewport] = useState<boolean | null>(
     null
   );
+  const currentIdxRef = useRef(0);
+  const jumpSlideRef = useRef<((idx: number) => void) | null>(null);
 
   const pausedRef = useRef(paused);
   useEffect(() => {
@@ -356,11 +359,32 @@ export function WebGLGlassShatter({
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
-    const sync = () => setIsDesktopViewport(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    const onChange = () => {
+      setWebglReady(false);
+      setIsDesktopViewport(mq.matches);
+    };
+    const raf = window.requestAnimationFrame(() => {
+      setIsDesktopViewport(mq.matches);
+    });
+    mq.addEventListener("change", onChange);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      mq.removeEventListener("change", onChange);
+    };
   }, []);
+
+  // Sync hidden or paired instances (e.g., Desktop <-> Mobile resize without reload)
+  useEffect(() => {
+    if (typeof syncedIndex !== "number" || slides.length === 0) return;
+    const bounded = ((syncedIndex % slides.length) + slides.length) % slides.length;
+    if (currentIdxRef.current === bounded) return;
+    const el = containerRef.current;
+    const isHidden = !el || el.offsetWidth <= 10 || el.offsetHeight <= 10;
+    if (isHidden || pausedRef.current) {
+      currentIdxRef.current = bounded;
+      jumpSlideRef.current?.(bounded);
+    }
+  }, [syncedIndex, slides.length]);
 
   // Respond to external slide selection requests (dots / next button)
   const lastNonceRef = useRef<number | null>(null);
@@ -427,8 +451,8 @@ export function WebGLGlassShatter({
     }> = [];
 
     let disposed = false;
-    let currentIdx = 0;
-    let nextIdx = 0;
+    let currentIdx = Math.min(currentIdxRef.current, slides.length - 1);
+    let nextIdx = currentIdx;
     let shattering = false;
     let shatterStart = 0;
     let impactX = 0;
@@ -436,6 +460,13 @@ export function WebGLGlassShatter({
     let shardVertexCount = 0;
     let inViewport = true;
     let rafId = 0;
+
+    jumpSlideRef.current = (idx: number) => {
+      if (shattering) return;
+      currentIdx = Math.min(idx, slides.length - 1);
+      nextIdx = currentIdx;
+      currentIdxRef.current = currentIdx;
+    };
 
     slides.forEach((slide, idx) => {
       const tex = gl.createTexture();
@@ -464,7 +495,7 @@ export function WebGLGlassShatter({
           img
         );
         entry.loaded = true;
-        if (idx === 0) {
+        if (idx === currentIdx) {
           setWebglReady(true);
         }
       };
@@ -473,6 +504,7 @@ export function WebGLGlassShatter({
     function syncSize() {
       if (!container || !canvas) return;
       const rect = container.getBoundingClientRect();
+      if (rect.width <= 10 || rect.height <= 10) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const targetW = Math.max(2, Math.round(rect.width * dpr));
       const targetH = Math.max(2, Math.round(rect.height * dpr));
@@ -496,6 +528,7 @@ export function WebGLGlassShatter({
 
     function startShatter(ix = 0, iy = 0, explicitTarget?: number) {
       if (!gl || !container || slides.length <= 1 || shattering) return;
+      if (container.offsetWidth <= 10 || container.offsetHeight <= 10) return;
       const rect = container.getBoundingClientRect();
       if (rect.width < 10 || rect.height < 10) return;
       let target =
@@ -522,13 +555,22 @@ export function WebGLGlassShatter({
       nextIdx = target;
       shattering = true;
       shatterStart = performance.now();
+      currentIdxRef.current = nextIdx;
+      setFallbackIndex(nextIdx);
       onSlideChangeRef.current?.(nextIdx);
     }
 
     triggerShatterRef.current = startShatter;
 
     const autoTimer = window.setInterval(() => {
-      if (!inViewport || pausedRef.current || shattering || slides.length <= 1) {
+      if (
+        !inViewport ||
+        pausedRef.current ||
+        shattering ||
+        slides.length <= 1 ||
+        container.offsetWidth <= 10 ||
+        container.offsetHeight <= 10
+      ) {
         return;
       }
       const rx = (Math.random() - 0.5) * 0.9;
@@ -615,7 +657,14 @@ export function WebGLGlassShatter({
 
     const tick = (now: number) => {
       if (disposed) return;
-      if (inViewport && canvas.width > 10 && canvas.height > 10 && textures[currentIdx]?.loaded) {
+      if (
+        inViewport &&
+        container.offsetWidth > 10 &&
+        container.offsetHeight > 10 &&
+        canvas.width > 10 &&
+        canvas.height > 10 &&
+        textures[currentIdx]?.loaded
+      ) {
         gl.viewport(0, 0, canvas.width, canvas.height);
         if (shattering) {
           const progress = Math.min(
@@ -629,6 +678,7 @@ export function WebGLGlassShatter({
           if (progress >= 1) {
             shattering = false;
             currentIdx = nextIdx;
+            currentIdxRef.current = currentIdx;
           }
         } else {
           drawBackground(currentIdx, 1.0);
@@ -641,6 +691,7 @@ export function WebGLGlassShatter({
     return () => {
       disposed = true;
       triggerShatterRef.current = null;
+      jumpSlideRef.current = null;
       window.cancelAnimationFrame(rafId);
       window.clearInterval(autoTimer);
       resizeObs.disconnect();
@@ -662,7 +713,11 @@ export function WebGLGlassShatter({
     triggerShatterRef.current?.(nx, ny);
   }
 
-  const activeFallback = slides[fallbackIndex] || slides[0];
+  const effectiveFallbackIndex =
+    typeof syncedIndex === "number" && slides.length > 0
+      ? ((syncedIndex % slides.length) + slides.length) % slides.length
+      : fallbackIndex;
+  const activeFallback = slides[effectiveFallbackIndex] || slides[0];
 
   return (
     <div
@@ -670,23 +725,17 @@ export function WebGLGlassShatter({
       onPointerDown={handlePointerDown}
       className={`relative w-full h-full overflow-hidden select-none cursor-pointer ${className}`}
     >
-      {/* Instant LCP + Reduced-Motion Fallback Images */}
-      <Image
-        src={activeFallback.desktopSrc}
-        alt={activeFallback.alt}
-        fill
-        priority={priority}
-        sizes="100vw"
-        className="hidden md:block object-cover object-center transition-opacity duration-500"
-      />
-      <Image
-        src={activeFallback.mobileSrc}
-        alt={activeFallback.alt}
-        fill
-        priority={priority}
-        sizes="100vw"
-        className="block md:hidden object-cover object-center transition-opacity duration-500"
-      />
+      {/* Responsive LCP + Reduced-Motion Fallback Image (zero duplicate preload) */}
+      <picture className="absolute inset-0 block h-full w-full">
+        <source media="(min-width: 768px)" srcSet={activeFallback.desktopSrc} />
+        <img
+          src={activeFallback.mobileSrc}
+          alt={activeFallback.alt}
+          fetchPriority={priority ? "high" : "auto"}
+          decoding="async"
+          className="h-full w-full object-cover object-center transition-opacity duration-500"
+        />
+      </picture>
 
       {/* Hardware-Accelerated 3D WebGL Glass Shatter Canvas */}
       <canvas

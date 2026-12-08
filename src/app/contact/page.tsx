@@ -64,14 +64,14 @@ export default function ContactPage() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#128C7E] px-5 text-sm font-semibold text-white hover:bg-[#0f7a6d] transition"
+              className="inline-flex h-10 sm:h-12 items-center gap-2 rounded-2xl bg-[#128C7E] px-4 sm:px-5 text-xs sm:text-sm font-semibold text-white hover:bg-[#0f7a6d] transition"
             >
               <FaWhatsapp className="h-4 w-4 text-white" />
               WhatsApp Desk
             </a>
             <a
               href={HOTEL.phoneHref}
-              className="inline-flex h-12 items-center gap-2 rounded-2xl bg-white/12 border border-white/25 px-5 text-sm font-semibold text-white hover:bg-white/20 transition"
+              className="inline-flex h-10 sm:h-12 items-center gap-2 rounded-2xl bg-white/12 border border-white/25 px-4 sm:px-5 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 transition"
             >
               <IoCall className="h-4 w-4 text-[#38BDF8]" />
               {HOTEL.phoneDisplay}
@@ -86,13 +86,13 @@ export default function ContactPage() {
           >
             <a
               href={HOTEL.phoneHref}
-              className="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3 md:p-4 hover:bg-white/18 hover:-translate-y-0.5 active:scale-[0.98] transition"
+              className="flex min-w-0 w-full overflow-hidden flex-col md:flex-row items-start md:items-center gap-2 md:gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3 md:p-4 hover:bg-white/18 hover:-translate-y-0.5 active:scale-[0.98] transition"
             >
               <div className="flex h-9 w-9 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-xl bg-sky-500/20 text-[#38BDF8]">
                 <IoCall className="h-4 w-4 md:h-5 md:w-5" />
               </div>
-              <div className="min-w-0">
-                <p className="text-[10px] md:text-[11px] uppercase tracking-wider text-white/70">
+              <div className="min-w-0 w-full">
+                <p className="text-[10px] md:text-[11px] uppercase tracking-wider text-white/70 truncate">
                   Call Front Desk
                 </p>
                 <p className="text-xs sm:text-sm md:text-base font-bold text-white truncate">
@@ -105,13 +105,13 @@ export default function ContactPage() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-3.5 rounded-2xl bg-[#128C7E] border border-white/15 p-3 md:p-4 hover:bg-[#0f7a6d] hover:-translate-y-0.5 active:scale-[0.98] transition"
+              className="flex min-w-0 w-full overflow-hidden flex-col md:flex-row items-start md:items-center gap-2 md:gap-3.5 rounded-2xl bg-[#128C7E] border border-white/15 p-3 md:p-4 hover:bg-[#0f7a6d] hover:-translate-y-0.5 active:scale-[0.98] transition"
             >
               <div className="flex h-9 w-9 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white">
                 <FaWhatsapp className="h-5 w-5 md:h-6 md:w-6" />
               </div>
-              <div className="min-w-0">
-                <p className="text-[10px] md:text-[11px] uppercase tracking-wider text-white/80">
+              <div className="min-w-0 w-full">
+                <p className="text-[10px] md:text-[11px] uppercase tracking-wider text-white/80 truncate">
                   WhatsApp Chat
                 </p>
                 <p className="text-xs sm:text-sm md:text-base font-bold text-white truncate">
@@ -124,30 +124,30 @@ export default function ContactPage() {
               href={HOTEL.directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3 md:p-4 hover:bg-white/18 hover:-translate-y-0.5 active:scale-[0.98] transition"
+              className="flex min-w-0 w-full overflow-hidden flex-col md:flex-row items-start md:items-center gap-2 md:gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3 md:p-4 hover:bg-white/18 hover:-translate-y-0.5 active:scale-[0.98] transition"
             >
               <div className="flex h-9 w-9 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-xl bg-red-500/20 text-[#FF6B5B]">
                 <IoLocationSharp className="h-4 w-4 md:h-5 md:w-5" />
               </div>
-              <div className="min-w-0">
-                <p className="text-[10px] md:text-[11px] uppercase tracking-wider text-white/70">
+              <div className="min-w-0 w-full">
+                <p className="text-[10px] md:text-[11px] uppercase tracking-wider text-white/70 truncate">
                   Google Maps
                 </p>
                 <p className="text-xs sm:text-sm md:text-base font-bold text-white truncate">
-                  {HOTEL.address.plusCode}
+                  QRQ2+6F · Puri
                 </p>
               </div>
             </a>
 
-            <div className="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3 md:p-4">
+            <div className="flex min-w-0 w-full overflow-hidden flex-col md:flex-row items-start md:items-center gap-2 md:gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3 md:p-4">
               <div className="flex h-9 w-9 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-[#FBBF24]">
                 <IoTime className="h-4 w-4 md:h-5 md:w-5" />
               </div>
-              <div className="min-w-0">
-                <p className="text-[10px] md:text-[11px] uppercase tracking-wider text-white/70">
+              <div className="min-w-0 w-full">
+                <p className="text-[10px] md:text-[11px] uppercase tracking-wider text-white/70 truncate">
                   Check-in / Check-out
                 </p>
-                <p className="text-xs md:text-sm font-bold text-white">
+                <p className="text-xs md:text-sm font-bold text-white truncate">
                   {HOTEL.checkInTime} / {HOTEL.checkOutTime}
                 </p>
               </div>
