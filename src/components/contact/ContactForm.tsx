@@ -1,8 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { FaCheckCircle, FaWhatsapp } from "react-icons/fa";
-import { IoCall, IoSend } from "react-icons/io5";
+import { FaCheckCircle, FaUsers, FaWhatsapp } from "react-icons/fa";
+import {
+  IoBed,
+  IoCalendar,
+  IoCall,
+  IoPerson,
+  IoSend,
+} from "react-icons/io5";
 import { HOTEL, ROOMS, getWhatsAppUrl } from "@/data/hotel";
 
 export function ContactForm() {
@@ -63,22 +69,22 @@ export function ContactForm() {
   );
 
   return (
-    <div className="rounded-3xl bg-white border border-[#E7E1D6] p-6 sm:p-8 shadow-sm">
+    <div className="rounded-2xl sm:rounded-3xl bg-white border border-[#E7E1D6] border-t-4 border-t-[#0F6D72] p-5 sm:p-8 shadow-sm">
       <div className="text-center md:text-left">
-        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#0F6D72]">
-          Direct Booking & Inquiry Form
-        </p>
-        <h2 className="mt-1 font-display text-3xl font-bold text-[#0B2239]">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F6D72]/10 px-3 py-1 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.15em] text-[#0F6D72]">
+          Direct Booking &amp; Inquiry Form
+        </span>
+        <h2 className="mt-2.5 font-display text-2xl sm:text-3xl font-bold text-[#0B2239]">
           Send a Room or Family Stay Inquiry
         </h2>
-        <p className="mt-2 text-sm text-[#526273]">
+        <p className="mt-1.5 text-xs sm:text-sm text-[#526273] leading-relaxed">
           Ask about Deluxe King rooms, glass-balcony rooms, 3/4-bed family suites, free breakfast plans, or front car &amp; bike parking.
         </p>
       </div>
 
       {result ? (
-        <div className="mt-6 rounded-2xl bg-[#FAF8F4] border border-[#E7E1D6] p-6 text-center space-y-4">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-[#16A34A]">
+        <div className="mt-6 rounded-2xl bg-[#FAF8F4] border border-[#E7E1D6] p-5 sm:p-6 text-center space-y-4">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#0F6D72]/10 text-[#0F6D72]">
             <FaCheckCircle className="h-7 w-7" />
           </div>
           <div>
@@ -88,24 +94,24 @@ export function ContactForm() {
             <h3 className="mt-1 font-display text-2xl font-bold text-[#0B2239]">
               Inquiry Received, {name}
             </h3>
-            <p className="mt-2 text-sm text-[#526273]">
+            <p className="mt-2 text-xs sm:text-sm text-[#526273]">
               Tap below to send your inquiry straight to our reception desk on WhatsApp for immediate confirmation.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
             <a
               href={result.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#128C7E] px-5 text-sm font-semibold text-white"
+              className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] hover:bg-[#1EB956] px-4 text-sm font-semibold text-white shadow-xs active:scale-[0.98] transition"
             >
-              <FaWhatsapp className="h-4 w-4 text-white" />
-              Confirm via WhatsApp
+              <FaWhatsapp className="h-4 w-4 text-white shrink-0" />
+              <span>Confirm via WhatsApp</span>
             </a>
             <button
               type="button"
               onClick={() => setResult(null)}
-              className="inline-flex h-11 items-center justify-center rounded-xl border border-[#E7E1D6] bg-white px-5 text-sm font-semibold text-[#0B2239] cursor-pointer"
+              className="w-full h-12 inline-flex items-center justify-center rounded-2xl border border-[#E7E1D6] bg-white hover:border-[#0F6D72] px-4 text-sm font-semibold text-[#0B2239] active:scale-[0.98] transition cursor-pointer"
             >
               Send Another Inquiry
             </button>
@@ -113,10 +119,11 @@ export function ContactForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
-                Guest Full Name *
+              <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+                <IoPerson className="h-3.5 w-3.5 text-[#0F6D72]" aria-hidden="true" />
+                <span>Guest Full Name *</span>
               </label>
               <input
                 type="text"
@@ -124,12 +131,13 @@ export function ContactForm() {
                 placeholder="Your full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] placeholder:text-[#526273]/60 focus:border-[#0F6D72] focus:bg-white focus:ring-2 focus:ring-[#0F6D72]/15 focus:outline-none transition"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
-                Mobile / WhatsApp Number *
+              <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+                <IoCall className="h-3.5 w-3.5 text-[#0F6D72]" aria-hidden="true" />
+                <span>Mobile / WhatsApp Number *</span>
               </label>
               <input
                 type="tel"
@@ -137,20 +145,21 @@ export function ContactForm() {
                 placeholder="+91 98XXXXXXXX"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] placeholder:text-[#526273]/60 focus:border-[#0F6D72] focus:bg-white focus:ring-2 focus:ring-[#0F6D72]/15 focus:outline-none transition"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
-                Preferred Room Type
+              <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+                <IoBed className="h-3.5 w-3.5 text-[#C9973E]" aria-hidden="true" />
+                <span>Preferred Room Type</span>
               </label>
               <select
                 value={roomType}
                 onChange={(e) => setRoomType(e.target.value)}
-                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:ring-2 focus:ring-[#0F6D72]/15 focus:outline-none transition cursor-pointer"
               >
                 {ROOMS.map((r) => (
                   <option key={r.slug} value={r.name}>
@@ -163,13 +172,14 @@ export function ContactForm() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
-                Number of Guests
+              <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+                <FaUsers className="h-3.5 w-3.5 text-[#0F6D72]" aria-hidden="true" />
+                <span>Number of Guests</span>
               </label>
               <select
                 value={guests}
                 onChange={(e) => setGuests(e.target.value)}
-                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:ring-2 focus:ring-[#0F6D72]/15 focus:outline-none transition cursor-pointer"
               >
                 <option>1 Adult</option>
                 <option>2 Adults</option>
@@ -181,27 +191,29 @@ export function ContactForm() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
-                Check-in Date
+              <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+                <IoCalendar className="h-3.5 w-3.5 text-[#0F6D72]" aria-hidden="true" />
+                <span>Check-in Date</span>
               </label>
               <input
                 type="date"
                 value={checkIn}
                 onChange={(e) => setCheckIn(e.target.value)}
-                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:ring-2 focus:ring-[#0F6D72]/15 focus:outline-none transition"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
-                Check-out Date
+              <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+                <IoCalendar className="h-3.5 w-3.5 text-[#C9973E]" aria-hidden="true" />
+                <span>Check-out Date</span>
               </label>
               <input
                 type="date"
                 value={checkOut}
                 onChange={(e) => setCheckOut(e.target.value)}
-                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+                className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:ring-2 focus:ring-[#0F6D72]/15 focus:outline-none transition"
               />
             </div>
           </div>
@@ -215,7 +227,7 @@ export function ContactForm() {
               placeholder="e.g., Need side sea-view room, glass balcony, free breakfast plan, or early train arrival..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] p-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] p-3.5 text-sm text-[#12202E] placeholder:text-[#526273]/60 focus:border-[#0F6D72] focus:bg-white focus:ring-2 focus:ring-[#0F6D72]/15 focus:outline-none transition"
             />
           </div>
 
@@ -225,33 +237,35 @@ export function ContactForm() {
             </p>
           ) : null}
 
-          <div className="flex flex-col sm:flex-row items-center sm:items-stretch gap-3 pt-1">
+          <div className="space-y-2.5 pt-2">
             <button
               type="submit"
               disabled={submitting}
-              className="w-full sm:flex-1 min-h-12 h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0B2239] px-6 text-sm font-semibold text-white hover:bg-[#0F6D72] disabled:opacity-60 active:scale-[0.98] transition cursor-pointer"
+              className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0B2239] px-6 text-sm font-semibold text-white shadow-xs hover:bg-[#0F6D72] disabled:opacity-60 active:scale-[0.98] transition cursor-pointer"
             >
-              <IoSend className="h-4 w-4 text-[#C9973E]" />
-              {submitting ? "Sending Inquiry..." : "Submit Direct Inquiry"}
+              <IoSend className="h-4 w-4 text-[#C9973E] shrink-0" />
+              <span>{submitting ? "Sending Inquiry..." : "Submit Direct Inquiry"}</span>
             </button>
 
-            <a
-              href={instantWhatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex min-h-12 h-12 items-center justify-center gap-2 rounded-2xl bg-[#128C7E] px-5 text-sm font-semibold text-white hover:bg-[#0f7a6d] active:scale-[0.98] transition"
-            >
-              <FaWhatsapp className="h-4 w-4 text-white" />
-              WhatsApp Desk
-            </a>
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              <a
+                href={instantWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] hover:bg-[#1EB956] px-4 text-xs sm:text-sm font-semibold text-white shadow-xs active:scale-[0.98] transition"
+              >
+                <FaWhatsapp className="h-4 w-4 text-white shrink-0" />
+                <span>WhatsApp Desk</span>
+              </a>
 
-            <a
-              href={HOTEL.phoneHref}
-              className="w-full sm:w-auto inline-flex min-h-12 h-12 items-center justify-center gap-2 rounded-2xl border border-[#E7E1D6] bg-[#FAF8F4] px-5 text-sm font-semibold text-[#0B2239] hover:border-[#0284C7] active:scale-[0.98] transition"
-            >
-              <IoCall className="h-4 w-4 text-[#0284C7]" />
-              Call
-            </a>
+              <a
+                href={HOTEL.phoneHref}
+                className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0F6D72] hover:bg-[#0B2239] px-4 text-xs sm:text-sm font-semibold text-white shadow-xs active:scale-[0.98] transition"
+              >
+                <IoCall className="h-4 w-4 text-[#C9973E] shrink-0" />
+                <span>Call Front Desk</span>
+              </a>
+            </div>
           </div>
         </form>
       )}

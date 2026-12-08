@@ -143,22 +143,22 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="grid grid-cols-2 items-center gap-2.5">
             <a
               href={HOTEL.phoneHref}
               aria-label={`Call ${HOTEL.phoneDisplay}`}
-              className="group/call inline-flex items-center gap-1.5 rounded-full bg-[#0B2239] px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[#0F6D72] hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6D72] transition"
+              className="group/call inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#0B2239] px-4 text-sm font-semibold whitespace-nowrap text-white shadow-xs hover:bg-[#0F6D72] hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6D72] transition"
             >
-              <IoCall className="h-3.5 w-3.5 text-[#C9973E] transition-transform duration-300 group-hover/call:-rotate-12" aria-hidden="true" />
+              <IoCall className="h-4 w-4 text-[#C9973E] transition-transform duration-300 group-hover/call:-rotate-12 shrink-0" aria-hidden="true" />
               <span>Call</span>
             </a>
             <button
               type="button"
               onClick={() => openBookingSheet()}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0F6D72] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#0B2239] hover:-translate-y-0.5 active:scale-[0.98] transition cursor-pointer"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#0F6D72] px-4 text-sm font-semibold whitespace-nowrap text-white shadow-xs hover:bg-[#0B2239] hover:-translate-y-0.5 active:scale-[0.98] transition cursor-pointer"
             >
-              <FaCalendarCheck className="h-4 w-4 text-[#C9973E]" />
-              Book Direct
+              <FaCalendarCheck className="h-4 w-4 text-[#C9973E] shrink-0" />
+              <span>Book Direct</span>
             </button>
           </div>
         </div>

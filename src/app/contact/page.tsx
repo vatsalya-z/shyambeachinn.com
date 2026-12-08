@@ -119,24 +119,24 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap justify-center md:justify-start gap-2.5 pt-2">
+              <div className="grid grid-cols-2 gap-2.5 pt-2">
                 <a
                   href={HOTEL.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#0B2239] px-4 text-xs font-semibold text-white hover:bg-[#0F6D72] transition"
+                  className="w-full inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-[#0B2239] px-3 text-xs font-semibold text-white hover:bg-[#0F6D72] active:scale-[0.98] transition"
                 >
-                  <IoLocationSharp className="h-3.5 w-3.5 text-[#C9973E]" />
-                  Open in Google Maps
+                  <IoLocationSharp className="h-3.5 w-3.5 text-[#C9973E] shrink-0" />
+                  <span className="truncate">Google Maps</span>
                 </a>
                 <a
                   href={HOTEL.gmbUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-4 text-xs font-semibold text-[#0B2239] hover:border-[#0F6D72] transition"
+                  className="w-full inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3 text-xs font-semibold text-[#0B2239] hover:border-[#0F6D72] active:scale-[0.98] transition"
                 >
-                  View GMB Listing
-                  <IoOpenOutline className="h-3.5 w-3.5" />
+                  <span className="truncate">GMB Listing</span>
+                  <IoOpenOutline className="h-3.5 w-3.5 shrink-0" />
                 </a>
               </div>
             </div>
