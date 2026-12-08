@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { CoastalWaveDivider } from "@/components/motion/MotionPrimitives";
 
@@ -15,10 +16,10 @@ export function ContactHero() {
   return (
     <section
       aria-label="Contact Shyam Beach Inn Puri"
-      className="relative overflow-hidden bg-[#06162B] text-white min-h-[430px] sm:min-h-[470px] md:min-h-[540px] lg:min-h-[calc(100svh-73px)] lg:max-h-[760px] flex flex-col justify-between"
+      className="relative overflow-hidden bg-[#06162B] text-white md:min-h-[540px] lg:min-h-[calc(100svh-73px)] lg:max-h-[760px] md:flex md:flex-col md:justify-between"
     >
-      {/* Full-Resolution Uncompressed HD Single Image */}
-      <div className="absolute inset-0">
+      {/* Top Clean HD Hero Image on Mobile (aspect-[16/10]) -> Full-Bleed Background on Desktop/Tablet */}
+      <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-auto md:absolute md:inset-0">
         <Image
           src={CONTACT_HERO_IMAGE}
           alt={CONTACT_HERO_ALT}
@@ -26,34 +27,48 @@ export function ContactHero() {
           priority
           unoptimized
           sizes="100vw"
-          className="object-cover object-[70%_center] md:object-center"
+          className="object-cover object-[64%_center] md:object-center"
         />
 
-        {/* Subtle Left Navy Gradient (keeps golden sunrise & waves bright on the right) */}
+        {/* Mobile: Seamless bottom fade into the #06162B navy panel below */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none md:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#06162B] via-[#06162B]/45 to-transparent"
+        />
+
+        {/* Desktop & Tablet: Subtle Left Navy Gradient */}
         <div
           aria-hidden="true"
           className="pointer-events-none hidden md:block absolute inset-y-0 left-0 w-[54%] lg:w-[48%] bg-gradient-to-r from-[#06162B]/84 via-[#071B34]/46 to-transparent"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none md:hidden absolute inset-0 bg-gradient-to-r from-[#06162B]/82 via-[#071B34]/58 to-[#06162B]/28"
-        />
       </div>
 
-      {/* Compact Left-Aligned Editorial Block */}
-      <div className="relative z-10 flex-1 flex items-center px-6 sm:px-8 md:pl-[7%] xl:pl-[7.5%] md:pr-8 py-14 md:py-16 lg:pb-24">
-        <div className="w-full max-w-[360px] md:max-w-[400px] lg:max-w-[430px] flex flex-col items-start text-left">
-          {/* Eyebrow */}
+      {/* Text Panel: Clean #06162B Panel Below Photo on Mobile -> Left-Aligned Overlay on Desktop */}
+      <div className="relative z-10 bg-[#06162B] md:bg-transparent px-5 sm:px-8 pt-2 pb-8 md:flex-1 md:flex md:items-center md:pl-[7%] xl:pl-[7.5%] md:pr-8 md:py-16 lg:pb-24">
+        <div className="w-full max-w-[430px] flex flex-col items-start text-left">
+          {/* Mobile Breadcrumb */}
+          <nav
+            aria-label="Breadcrumb"
+            className="md:hidden flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] mb-2.5"
+          >
+            <Link href="/" className="text-[#D9AD62] hover:underline">
+              Home
+            </Link>
+            <span className="text-white/40">/</span>
+            <span className="text-[#F8F5EF]">Contact</span>
+          </nav>
+
+          {/* Desktop Eyebrow */}
           <motion.p
             initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D9AD62] mb-3"
+            className="hidden md:block text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D9AD62] mb-3"
           >
             24/7 RECEPTION · PURI BEACH
           </motion.p>
 
-          {/* Compact Editorial 2-Line Heading */}
+          {/* Compact Editorial Heading */}
           <motion.h1
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -62,10 +77,10 @@ export function ContactHero() {
               delay: 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="font-display font-medium text-[#F8F5EF] text-[38px] sm:text-[44px] md:text-[50px] lg:text-[58px] xl:text-[64px] leading-[1.08] tracking-[-0.01em] drop-shadow-[0_4px_20px_rgba(6,22,43,0.45)]"
+            className="font-display font-medium text-[#F8F5EF] text-[36px] sm:text-[42px] md:text-[50px] lg:text-[58px] xl:text-[64px] leading-[1.08] tracking-[-0.01em] drop-shadow-[0_4px_20px_rgba(6,22,43,0.45)]"
           >
-            <span className="block">Contact</span>
-            <span className="block italic font-normal text-[#D9AD62]">
+            <span className="md:block">Contact </span>
+            <span className="md:block italic font-normal text-[#D9AD62]">
               Shyam Beach Inn
             </span>
           </motion.h1>
@@ -80,7 +95,7 @@ export function ContactHero() {
               delay: 0.22,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="h-[2px] bg-[#D6AD62] my-5"
+            className="h-[2px] bg-[#D6AD62] my-4 md:my-5"
           />
 
           {/* Compact Description */}
@@ -92,15 +107,15 @@ export function ContactHero() {
               delay: 0.32,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="font-sans font-normal text-[14px] sm:text-[15px] lg:text-[17px] leading-[1.68] text-[#F0EAE0] max-w-[370px] drop-shadow-[0_2px_12px_rgba(6,22,43,0.4)]"
+            className="font-sans font-normal text-[14px] sm:text-[15px] lg:text-[17px] leading-[1.68] text-[#F0EAE0] max-w-[380px] drop-shadow-[0_2px_12px_rgba(6,22,43,0.4)]"
           >
             Call or WhatsApp our front desk on +91 82748 81279 for direct room rates, directions &amp; instant reservations.
           </motion.p>
         </div>
       </div>
 
-      {/* Seamless Bottom Wave Transition */}
-      <div className="relative z-10">
+      {/* Desktop Seamless Bottom Wave Transition */}
+      <div className="hidden md:block relative z-10">
         <CoastalWaveDivider fill="#FAF8F4" />
       </div>
     </section>

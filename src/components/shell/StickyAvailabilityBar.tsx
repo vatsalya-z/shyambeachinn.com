@@ -6,7 +6,7 @@ import { QuickAvailabilityBar } from "@/components/sections/QuickAvailabilityBar
 
 export function StickyAvailabilityBar() {
   return (
-    <div className="fixed inset-x-0 bottom-3 z-40 hidden lg:block px-6 pointer-events-none">
+    <div className="fixed inset-x-0 bottom-3.5 z-40 hidden lg:block px-6 pointer-events-none">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

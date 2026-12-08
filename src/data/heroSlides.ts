@@ -8,7 +8,7 @@ import type { GlassShatterSlide } from "@/components/motion/WebGLGlassShatter";
 export const HOME_HERO_SLIDES: GlassShatterSlide[] = [
   {
     desktopSrc: "/images/hero/home-hero-beachside.jpg",
-    mobileSrc: "/images/hero/home-hero-beachside.jpg",
+    mobileSrc: "/images/hero/home-hero-beachside-mobile.jpg",
     alt: "Shyam Beach Inn coastal twilight facade beside Golden Beach, Puri",
     caption: "Shyam Beach Inn · Golden Beach, Puri",
     subcaption: "C1, New Marine Drive Rd · Near Sagar Vihar",
@@ -28,7 +28,7 @@ export const ABOUT_HERO_SLIDES: GlassShatterSlide[] = [
 export const ROOMS_HERO_SLIDES: GlassShatterSlide[] = [
   {
     desktopSrc: "/images/rooms/shyam_beach_inn_rooms_hero.jpg",
-    mobileSrc: "/images/rooms/shyam_beach_inn_rooms_hero.jpg",
+    mobileSrc: "/images/rooms/shyam_beach_inn_rooms_hero_mobile.jpg",
     alt: "Luxury sea-view room and balcony overlooking Puri Beach at Shyam Beach Inn",
     caption: "Rooms & Suites · Shyam Beach Inn Puri",
     subcaption: "Spotless Newly Built AC Interiors",
@@ -38,7 +38,7 @@ export const ROOMS_HERO_SLIDES: GlassShatterSlide[] = [
 export const GALLERY_HERO_SLIDES: GlassShatterSlide[] = [
   {
     desktopSrc: "/images/rooms/shyam_beach_inn_gallery_hero.jpg",
-    mobileSrc: "/images/rooms/shyam_beach_inn_gallery_hero.jpg",
+    mobileSrc: "/images/rooms/shyam_beach_inn_gallery_hero_mobile.jpg",
     alt: "Twilight ocean-view terrace dining and coastal lounge at Shyam Beach Inn Puri",
     caption: "18 Verified Shyam Beach Inn Photos",
     subcaption: "Real Google Business Profile Property Tour",

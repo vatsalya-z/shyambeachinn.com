@@ -67,14 +67,14 @@ export function HomeHero() {
     <section
       ref={heroSectionRef}
       aria-label="Shyam Beach Inn Hero"
-      className="relative overflow-hidden bg-[#071829]"
+      className="relative overflow-hidden bg-[#06162B]"
     >
-      {/* ================= UNIFIED RESPONSIVE HERO CANVAS ================= */}
-      <div className="relative h-[440px] sm:h-[480px] md:h-auto md:min-h-[580px] lg:min-h-[calc(100svh-73px)]">
-        {/* Full-Bleed HD Hero Background Image */}
+      {/* ================= UNIFIED RESPONSIVE HERO (Stacked Image+Navy Panel on Mobile, Full-Bleed on Desktop) ================= */}
+      <div className="relative md:min-h-[580px] lg:min-h-[calc(100svh-73px)] md:flex md:flex-col md:justify-between">
+        {/* Top Clean HD Hero Image on Mobile (aspect-[16/10]) -> Full-Bleed Background on Desktop/Tablet */}
         <div
           ref={heroBackdropRef}
-          className="absolute inset-0 will-change-transform"
+          className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-auto md:absolute md:inset-0 will-change-transform"
         >
           <Image
             src={HOME_HERO_IMAGE}
@@ -83,33 +83,35 @@ export function HomeHero() {
             priority
             unoptimized
             sizes="100vw"
-            className="object-cover object-[70%_center] md:object-center"
+            className="object-cover object-[64%_center] md:object-center"
           />
 
-          {/* Subtle Left-Side Dark Blue Readability Gradient (Desktop & Tablet) */}
+          {/* Mobile: Seamless bottom fade into the #06162B navy panel below (zero text over image) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none md:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#06162B] via-[#06162B]/45 to-transparent"
+          />
+
+          {/* Desktop & Tablet: Subtle Left-Side Dark Blue Readability Gradient */}
           <div
             aria-hidden="true"
             className="pointer-events-none hidden md:block absolute inset-y-0 left-0 w-[56%] lg:w-[50%] bg-gradient-to-r from-[#05152b]/80 via-[#071d3a]/45 to-transparent"
           />
-
-          {/* Subtle Top-Left Dark Blue Readability Gradient (Mobile) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none md:hidden absolute inset-0 bg-gradient-to-b from-[#05152b]/82 via-[#071d3a]/42 to-[#05152b]/18"
-          />
         </div>
 
-        {/* Semantic Text Overlay: Upper-Left on Mobile, Left-Aligned & Vertically Centered on Tablet/Desktop */}
-        <div className="relative z-10 flex flex-col justify-start md:justify-between h-full md:min-h-[580px] lg:min-h-[calc(100svh-73px)] px-5 pt-7 md:pt-8 md:pb-12 lg:pb-24 xl:pb-28 md:pl-[6%] lg:pl-[6.5%] xl:pl-[7%] md:pr-6">
-          <div className="md:my-auto w-full max-w-[350px] sm:max-w-[400px] md:max-w-[42%] lg:max-w-[41%] xl:max-w-[520px]">
-            {/* Brand Name */}
+        {/* Text Panel: Clean #06162B Panel Below Image on Mobile -> Left Overlay on Tablet/Desktop */}
+        <div className="relative z-10 bg-[#06162B] md:bg-transparent flex flex-col justify-start md:justify-between md:min-h-[580px] lg:min-h-[calc(100svh-73px)] px-5 sm:px-8 pt-2 pb-8 md:pt-8 md:pb-12 lg:pb-24 xl:pb-28 md:pl-[6%] lg:pl-[6.5%] xl:pl-[7%] md:pr-6">
+          <div className="md:my-auto w-full md:max-w-[42%] lg:max-w-[41%] xl:max-w-[520px]">
+            {/* Brand Eyebrow */}
             <motion.p
               initial={fadeInitial}
               animate={fadeAnimate}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[10px] sm:text-[11px] lg:text-xs font-semibold uppercase tracking-[0.26em] text-[#D9AD62] mb-2.5 md:mb-3.5"
+              className="text-[11px] lg:text-xs font-semibold uppercase tracking-[0.24em] text-[#D9AD62] mb-2.5 md:mb-3.5"
             >
               SHYAM BEACH INN
+              <span className="md:hidden text-white/45 mx-2">/</span>
+              <span className="md:hidden text-[#F8F5EF]">PURI, ODISHA</span>
             </motion.p>
 
             {/* Single Semantic Main Heading */}
@@ -121,7 +123,7 @@ export function HomeHero() {
                 delay: 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="font-display font-medium text-[#F8F5EF] text-[34px] sm:text-[40px] md:text-[46px] lg:text-[58px] xl:text-[66px] leading-[1.12] tracking-[-0.01em] drop-shadow-[0_4px_24px_rgba(3,12,26,0.5)]"
+              className="font-display font-medium text-[#F8F5EF] text-[34px] sm:text-[40px] md:text-[46px] lg:text-[58px] xl:text-[66px] leading-[1.12] tracking-[-0.01em] drop-shadow-[0_4px_24px_rgba(3,12,26,0.45)]"
             >
               <span className="block">A Comfortable Stay</span>
               <span className="block">
@@ -158,7 +160,7 @@ export function HomeHero() {
                 delay: 0.3,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="text-[14px] sm:text-[15px] md:text-[16px] lg:text-[18px] text-[#EAE8E2] font-normal leading-relaxed max-w-[460px] drop-shadow-[0_2px_12px_rgba(3,12,26,0.45)]"
+              className="text-[14px] sm:text-[15px] md:text-[16px] lg:text-[18px] text-[#EAE8E2] font-normal leading-relaxed max-w-[460px] drop-shadow-[0_2px_12px_rgba(3,12,26,0.4)]"
             >
               Experience warm hospitality, modern comfort and{" "}
               <br className="hidden lg:inline" />
@@ -229,9 +231,7 @@ export function HomeHero() {
       </div>
 
       {/* ================= MOBILE QUICK ACTION DOCK & AVAILABILITY BAR (< md) ================= */}
-      <div className="md:hidden relative z-10 -mt-7 rounded-t-[28px] bg-[#FAF8F4] px-4 sm:px-6 pt-4 pb-6 shadow-[0_-10px_30px_rgba(7,24,41,0.24)]">
-        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[#526273]/25" />
-
+      <div className="md:hidden relative z-10 bg-[#FAF8F4] px-4 sm:px-6 pt-5 pb-6 border-t border-[#E7E1D6]">
         {/* Android 4-Tile Tonal Quick Action Dock */}
         <div className="grid grid-cols-4 gap-2">
           <button
