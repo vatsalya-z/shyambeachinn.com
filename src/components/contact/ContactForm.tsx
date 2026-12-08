@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { FaCheckCircle, FaUsers, FaWhatsapp } from "react-icons/fa";
 import {
   IoBed,
@@ -10,8 +10,14 @@ import {
   IoSend,
 } from "react-icons/io5";
 import { HOTEL, ROOMS, getWhatsAppUrl } from "@/data/hotel";
+import {
+  trackContactClick,
+  trackFormSubmit,
+  trackGenerateLead,
+} from "@/lib/analytics";
 
 export function ContactForm() {
+  const fieldId = useId();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [roomType, setRoomType] = useState(ROOMS[0].name);
@@ -52,6 +58,8 @@ export function ContactForm() {
       if (!res.ok || !data.ok) {
         setError(data.error || "Unable to submit right now. Please WhatsApp or Call.");
       } else {
+        trackFormSubmit("contact_inquiry", roomType);
+        trackGenerateLead("contact_form", roomType);
         setResult({
           referenceId: data.referenceId,
           whatsappUrl: data.whatsappUrl,
@@ -121,12 +129,18 @@ export function ContactForm() {
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
             <div>
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+              <label
+                htmlFor={`${fieldId}-name`}
+                className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5"
+              >
                 <IoPerson className="h-3.5 w-3.5 text-[#0F6D72]" aria-hidden="true" />
                 <span>Guest Full Name *</span>
               </label>
               <input
+                id={`${fieldId}-name`}
+                name="name"
                 type="text"
+                autoComplete="name"
                 required
                 placeholder="Your full name"
                 value={name}
@@ -135,12 +149,18 @@ export function ContactForm() {
               />
             </div>
             <div>
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+              <label
+                htmlFor={`${fieldId}-phone`}
+                className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5"
+              >
                 <IoCall className="h-3.5 w-3.5 text-[#0F6D72]" aria-hidden="true" />
                 <span>Mobile / WhatsApp Number *</span>
               </label>
               <input
+                id={`${fieldId}-phone`}
+                name="phone"
                 type="tel"
+                autoComplete="tel"
                 required
                 placeholder="+91 98XXXXXXXX"
                 value={phone}
@@ -152,11 +172,16 @@ export function ContactForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
             <div>
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+              <label
+                htmlFor={`${fieldId}-room`}
+                className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5"
+              >
                 <IoBed className="h-3.5 w-3.5 text-[#C9973E]" aria-hidden="true" />
                 <span>Preferred Room Type</span>
               </label>
               <select
+                id={`${fieldId}-room`}
+                name="roomType"
                 value={roomType}
                 onChange={(e) => setRoomType(e.target.value)}
                 className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:ring-2 focus:ring-[#0F6D72]/15 focus:outline-none transition cursor-pointer"
@@ -172,11 +197,16 @@ export function ContactForm() {
               </select>
             </div>
             <div>
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+              <label
+                htmlFor={`${fieldId}-guests`}
+                className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5"
+              >
                 <FaUsers className="h-3.5 w-3.5 text-[#0F6D72]" aria-hidden="true" />
                 <span>Number of Guests</span>
               </label>
               <select
+                id={`${fieldId}-guests`}
+                name="guests"
                 value={guests}
                 onChange={(e) => setGuests(e.target.value)}
                 className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-[#FAF8F4] px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:bg-white focus:ring-2 focus:ring-[#0F6D72]/15 focus:outline-none transition cursor-pointer"
@@ -193,11 +223,16 @@ export function ContactForm() {
 
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <div>
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+              <label
+                htmlFor={`${fieldId}-checkin`}
+                className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5"
+              >
                 <IoCalendar className="h-3.5 w-3.5 text-[#0F6D72]" aria-hidden="true" />
                 <span>Check-in Date</span>
               </label>
               <input
+                id={`${fieldId}-checkin`}
+                name="checkIn"
                 type="date"
                 value={checkIn}
                 onChange={(e) => setCheckIn(e.target.value)}
@@ -205,11 +240,16 @@ export function ContactForm() {
               />
             </div>
             <div>
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+              <label
+                htmlFor={`${fieldId}-checkout`}
+                className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5"
+              >
                 <IoCalendar className="h-3.5 w-3.5 text-[#C9973E]" aria-hidden="true" />
                 <span>Check-out Date</span>
               </label>
               <input
+                id={`${fieldId}-checkout`}
+                name="checkOut"
                 type="date"
                 value={checkOut}
                 onChange={(e) => setCheckOut(e.target.value)}
@@ -219,10 +259,15 @@ export function ContactForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
+            <label
+              htmlFor={`${fieldId}-message`}
+              className="block text-xs font-semibold text-[#12202E] mb-1.5"
+            >
               Special Requests / Train Arrival Time
             </label>
             <textarea
+              id={`${fieldId}-message`}
+              name="message"
               rows={3}
               placeholder="e.g., Need side sea-view room, glass balcony, free breakfast plan, or early train arrival..."
               value={message}
@@ -252,6 +297,7 @@ export function ContactForm() {
                 href={instantWhatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackContactClick("whatsapp", "contact_form")}
                 className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] hover:bg-[#1EB956] px-4 text-xs sm:text-sm font-semibold text-white shadow-xs active:scale-[0.98] transition"
               >
                 <FaWhatsapp className="h-4 w-4 text-white shrink-0" />
@@ -260,6 +306,7 @@ export function ContactForm() {
 
               <a
                 href={HOTEL.phoneHref}
+                onClick={() => trackContactClick("phone", "contact_form")}
                 className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0F6D72] hover:bg-[#0B2239] px-4 text-xs sm:text-sm font-semibold text-white shadow-xs active:scale-[0.98] transition"
               >
                 <IoCall className="h-4 w-4 text-[#C9973E] shrink-0" />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GALLERY_IMAGES, HOME_FAQS, HOTEL, ROOMS } from "@/data/hotel";
 import { KEYWORD_MAP } from "@/data/seo/keywordMap";
 import {
+  getBreadcrumbSchema,
   getFaqSchema,
   getGallerySchema,
   getHotelSchema,
@@ -69,6 +70,7 @@ export default function HomePage() {
       <JsonLd data={getRoomsItemListSchema(ROOMS)} />
       <JsonLd data={getGallerySchema(GALLERY_IMAGES)} />
       <JsonLd data={getFaqSchema(HOME_FAQS)} />
+      <JsonLd data={getBreadcrumbSchema([{ name: "Home", path: "/" }])} />
 
       {/* Section 1: Existing Hero Section (Completely Untouched) */}
       <HomeHero />

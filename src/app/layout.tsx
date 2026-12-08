@@ -1,3 +1,4 @@
+import React from "react";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
@@ -54,6 +55,24 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/",
+    languages: {
+      "en-IN": "/",
+      "x-default": "/",
+    },
+  },
+  verification: {
+    google:
+      process.env.NEXT_PUBLIC_GSC_VERIFICATION ||
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      undefined,
+    other:
+      process.env.NEXT_PUBLIC_BING_VERIFICATION ||
+      process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+        ? {
+            "msvalidate.01": (process.env.NEXT_PUBLIC_BING_VERIFICATION ||
+              process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION)!,
+          }
+        : undefined,
   },
   icons: {
     icon: [
@@ -95,12 +114,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
-    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
-      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
-      : undefined,
   },
 };
 

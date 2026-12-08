@@ -1,10 +1,15 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { FaCheckCircle, FaUsers, FaWhatsapp } from "react-icons/fa";
 import { IoCalendar, IoCall, IoClose } from "react-icons/io5";
 import { HOTEL, ROOMS, getWhatsAppUrl } from "@/data/hotel";
 import type { BookingPrefill } from "@/components/booking/BookingProvider";
+import {
+  trackContactClick,
+  trackFormSubmit,
+  trackGenerateLead,
+} from "@/lib/analytics";
 
 interface BookingBottomSheetProps {
   isOpen: boolean;
@@ -17,6 +22,7 @@ export function BookingBottomSheet({
   prefill,
   onClose,
 }: BookingBottomSheetProps) {
+  const fieldId = useId();
   const [roomType, setRoomType] = useState(prefill.roomName || ROOMS[0].name);
   const [checkIn, setCheckIn] = useState(prefill.checkIn || "");
   const [checkOut, setCheckOut] = useState(prefill.checkOut || "");
@@ -76,6 +82,8 @@ export function BookingBottomSheet({
       if (!res.ok || !data.ok) {
         setError(data.error || "Could not submit inquiry. Please try WhatsApp or Call.");
       } else {
+        trackFormSubmit("booking_sheet", roomType);
+        trackGenerateLead("booking_sheet", roomType);
         setConfirmation({
           referenceId: data.referenceId,
           whatsappUrl: data.whatsappUrl || whatsappDirectUrl,
@@ -137,7 +145,7 @@ export function BookingBottomSheet({
                   Thank you, {name}
                 </h3>
                 <p className="mt-2 text-sm text-[#526273]">
-                  For fastest room allocation (especially 4th & 5th floor sea-view rooms), send this request directly to our reception on WhatsApp or call us now.
+                  For fastest room allocation (especially upper-floor side sea-view and glass-balcony rooms), send this request directly to our reception on WhatsApp or call us now.
                 </p>
               </div>
               <div className="flex flex-col gap-2.5 pt-2">
@@ -145,6 +153,7 @@ export function BookingBottomSheet({
                   href={confirmation.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackContactClick("whatsapp", "booking_sheet_confirmation")}
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#128C7E] px-5 text-sm font-semibold text-white shadow-sm active:scale-[0.98] transition"
                 >
                   <FaWhatsapp className="h-4 w-4 text-white" />
@@ -152,6 +161,7 @@ export function BookingBottomSheet({
                 </a>
                 <a
                   href={HOTEL.phoneHref}
+                  onClick={() => trackContactClick("phone", "booking_sheet_confirmation")}
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-[#0B2239]/20 bg-white px-5 text-sm font-semibold text-[#0B2239] active:scale-[0.98] transition"
                 >
                   <IoCall className="h-4 w-4 text-[#0284C7]" />
@@ -162,10 +172,15 @@ export function BookingBottomSheet({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
+                <label
+                  htmlFor={`${fieldId}-room`}
+                  className="block text-xs font-semibold text-[#12202E] mb-1.5"
+                >
                   Room Preference
                 </label>
                 <select
+                  id={`${fieldId}-room`}
+                  name="roomType"
                   value={roomType}
                   onChange={(e) => setRoomType(e.target.value)}
                   className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-white px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:outline-none"
@@ -180,11 +195,16 @@ export function BookingBottomSheet({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+                  <label
+                    htmlFor={`${fieldId}-checkin`}
+                    className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5"
+                  >
                     <IoCalendar className="h-3.5 w-3.5 text-[#2563EB]" />
-                    Check-in (9 AM)
+                    Check-in (10 AM)
                   </label>
                   <input
+                    id={`${fieldId}-checkin`}
+                    name="checkIn"
                     type="date"
                     value={checkIn}
                     onChange={(e) => setCheckIn(e.target.value)}
@@ -192,11 +212,16 @@ export function BookingBottomSheet({
                   />
                 </div>
                 <div>
-                  <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+                  <label
+                    htmlFor={`${fieldId}-checkout`}
+                    className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5"
+                  >
                     <IoCalendar className="h-3.5 w-3.5 text-[#2563EB]" />
-                    Check-out (7 AM)
+                    Check-out (8 AM)
                   </label>
                   <input
+                    id={`${fieldId}-checkout`}
+                    name="checkOut"
                     type="date"
                     value={checkOut}
                     onChange={(e) => setCheckOut(e.target.value)}
@@ -207,11 +232,16 @@ export function BookingBottomSheet({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5">
+                  <label
+                    htmlFor={`${fieldId}-guests`}
+                    className="flex items-center gap-1.5 text-xs font-semibold text-[#12202E] mb-1.5"
+                  >
                     <FaUsers className="h-3.5 w-3.5 text-[#0F6D72]" />
                     Guests
                   </label>
                   <select
+                    id={`${fieldId}-guests`}
+                    name="guests"
                     value={guests}
                     onChange={(e) => setGuests(e.target.value)}
                     className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-white px-3 text-sm text-[#12202E] focus:border-[#0F6D72] focus:outline-none"
@@ -225,11 +255,17 @@ export function BookingBottomSheet({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
+                  <label
+                    htmlFor={`${fieldId}-phone`}
+                    className="block text-xs font-semibold text-[#12202E] mb-1.5"
+                  >
                     Phone / WhatsApp *
                   </label>
                   <input
+                    id={`${fieldId}-phone`}
+                    name="phone"
                     type="tel"
+                    autoComplete="tel"
                     required
                     placeholder="+91 98XXXXXXXX"
                     value={phone}
@@ -240,11 +276,17 @@ export function BookingBottomSheet({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
+                <label
+                  htmlFor={`${fieldId}-name`}
+                  className="block text-xs font-semibold text-[#12202E] mb-1.5"
+                >
                   Full Name *
                 </label>
                 <input
+                  id={`${fieldId}-name`}
+                  name="name"
                   type="text"
+                  autoComplete="name"
                   required
                   placeholder="Enter guest name"
                   value={name}
@@ -254,12 +296,17 @@ export function BookingBottomSheet({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#12202E] mb-1.5">
+                <label
+                  htmlFor={`${fieldId}-notes`}
+                  className="block text-xs font-semibold text-[#12202E] mb-1.5"
+                >
                   Special Requests (Optional)
                 </label>
                 <input
+                  id={`${fieldId}-notes`}
+                  name="notes"
                   type="text"
-                  placeholder="e.g., 4th/5th floor sea view, early train arrival"
+                  placeholder="e.g., side sea-view room, glass balcony, free breakfast plan"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   className="w-full h-11 rounded-xl border border-[#E7E1D6] bg-white px-3.5 text-sm text-[#12202E] focus:border-[#0F6D72] focus:outline-none"
@@ -286,6 +333,7 @@ export function BookingBottomSheet({
                     href={whatsappDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackContactClick("whatsapp", "booking_sheet")}
                     className="inline-flex h-11 items-center justify-center gap-1.5 rounded-2xl bg-[#128C7E] px-3 text-xs sm:text-sm font-semibold text-white active:scale-[0.98] transition"
                   >
                     <FaWhatsapp className="h-4 w-4 text-white" />
@@ -293,6 +341,7 @@ export function BookingBottomSheet({
                   </a>
                   <a
                     href={HOTEL.phoneHref}
+                    onClick={() => trackContactClick("phone", "booking_sheet")}
                     className="inline-flex h-11 items-center justify-center gap-1.5 rounded-2xl border border-[#E7E1D6] bg-white px-3 text-xs sm:text-sm font-semibold text-[#0B2239] active:scale-[0.98] transition"
                   >
                     <IoCall className="h-4 w-4 text-[#0284C7]" />

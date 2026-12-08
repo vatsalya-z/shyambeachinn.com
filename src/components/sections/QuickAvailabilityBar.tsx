@@ -10,6 +10,7 @@ import {
 } from "react-icons/io5";
 import { ROOMS } from "@/data/hotel";
 import { useBooking } from "@/components/booking/BookingProvider";
+import { trackAvailabilitySearch } from "@/lib/analytics";
 
 interface QuickAvailabilityBarProps {
   variant?: "inline" | "sticky";
@@ -36,6 +37,7 @@ export function QuickAvailabilityBar({
 
   function handleCheck(e: React.FormEvent) {
     e.preventDefault();
+    trackAvailabilitySearch(roomName, guests, variant);
     openBookingSheet({ roomName, checkIn, checkOut, guests });
   }
 
