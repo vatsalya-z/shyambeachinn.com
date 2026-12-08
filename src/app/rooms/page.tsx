@@ -1,20 +1,16 @@
 import type { Metadata } from "next";
-import { FaWhatsapp } from "react-icons/fa";
-import { IoCall } from "react-icons/io5";
-import { HOTEL, ROOMS, ROOM_FAQS, getWhatsAppUrl } from "@/data/hotel";
-import { ROOMS_HERO_SLIDES } from "@/data/heroSlides";
+import { ROOMS, ROOM_FAQS } from "@/data/hotel";
 import {
   getBreadcrumbSchema,
   getFaqSchema,
   getRoomsItemListSchema,
 } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
-import { PremiumHero } from "@/components/motion/PremiumHero";
+import { RoomsHero } from "@/components/rooms/RoomsHero";
 import {
   CenterFocusBand,
   EditorialHeadline,
 } from "@/components/motion/MotionPrimitives";
-import { BookTriggerButton } from "@/components/sections/BookTriggerButton";
 import { RoomsClient } from "@/components/rooms/RoomsClient";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { CtaBanner } from "@/components/sections/CtaBanner";
@@ -38,43 +34,8 @@ export default function RoomsPage() {
         ])}
       />
 
-      {/* ART-DIRECTED RESPONSIVE GLASS-SHATTER HERO */}
-      <PremiumHero
-        slides={ROOMS_HERO_SLIDES}
-        eyebrow="Newly Built AC Rooms · 4.9★ Rated"
-        title={
-          <>
-            Rooms &amp; <span className="text-[#C9973E]">Family Suites</span> at Shyam Beach Inn
-          </>
-        }
-        description="Spotless designer marble-accent rooms with split AC, flat-screen TVs, electric kettles, glass balconies, and 3/4-bed family options — call or WhatsApp directly for today's best rate."
-        actions={
-          <>
-            <BookTriggerButton label="Request Best Direct Rate" />
-            <a
-              href={getWhatsAppUrl("Hello Shyam Beach Inn Puri, please share current room tariffs and availability.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 sm:h-12 items-center gap-2 rounded-2xl bg-[#128C7E] px-4 sm:px-5 text-xs sm:text-sm font-semibold text-white hover:bg-[#0f7a6d] transition"
-            >
-              <FaWhatsapp className="h-4 w-4 text-white" />
-              WhatsApp Tariff
-            </a>
-            <a
-              href={HOTEL.phoneHref}
-              className="inline-flex h-10 sm:h-12 items-center gap-2 rounded-2xl bg-white/12 border border-white/25 px-4 sm:px-5 text-xs sm:text-sm font-semibold text-white hover:bg-white/20 transition"
-            >
-              <IoCall className="h-4 w-4 text-[#38BDF8]" />
-              {HOTEL.phoneDisplay}
-            </a>
-          </>
-        }
-        stats={[
-          { label: "Room Types", value: "5 Categories" },
-          { label: "Starting From", value: "₹2,037 / Night" },
-          { label: "Breakfast", value: "Free Plans" },
-        ]}
-      />
+      {/* COMPACT EDITORIAL ROOMS HERO */}
+      <RoomsHero />
 
       {/* FILTERABLE ROOMS GRID */}
       <RoomsClient />

@@ -27,7 +27,7 @@ interface PremiumHeroProps {
   badge?: React.ReactNode;
   title: React.ReactNode;
   description: React.ReactNode;
-  actions: React.ReactNode;
+  actions?: React.ReactNode;
   stats?: HeroStat[];
   bottomSlot?: React.ReactNode;
   waveFill?: string;
@@ -108,7 +108,7 @@ export function PremiumHero({
             priority
             unoptimized
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[72%_center] md:object-center"
           />
         ) : (
           <WebGLGlassShatter
@@ -223,14 +223,16 @@ export function PremiumHero({
             {description}
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.52, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3 pt-0.5"
-          >
-            {actions}
-          </motion.div>
+          {actions ? (
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.52, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-auto flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3 pt-0.5"
+            >
+              {actions}
+            </motion.div>
+          ) : null}
 
           {stats && stats.length > 0 ? (
             <motion.div

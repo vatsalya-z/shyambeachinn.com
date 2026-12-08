@@ -27,72 +27,30 @@ export const ABOUT_HERO_SLIDES: GlassShatterSlide[] = [
 
 export const ROOMS_HERO_SLIDES: GlassShatterSlide[] = [
   {
-    desktopSrc: "/images/hero/shyam-deluxe-suite-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-deluxe-suite-mobile.jpg",
-    alt: "Executive Balcony Deluxe Room with blue-gold marble wall and cove lighting at Shyam Beach Inn",
-    caption: "Executive Balcony Deluxe Rooms",
+    desktopSrc: "/images/rooms/shyam_beach_inn_rooms_hero.jpg",
+    mobileSrc: "/images/rooms/shyam_beach_inn_rooms_hero.jpg",
+    alt: "Luxury sea-view room and balcony overlooking Puri Beach at Shyam Beach Inn",
+    caption: "Rooms & Suites · Shyam Beach Inn Puri",
     subcaption: "Spotless Newly Built AC Interiors",
-  },
-  {
-    desktopSrc: "/images/hero/shyam-family-suite-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-family-suite-mobile.jpg",
-    alt: "4-Bed Family Suite with two full double beds at Shyam Beach Inn Puri",
-    caption: "4-Bed Twin-Double Family Suites",
-    subcaption: "Spacious Comfort for Temple Families & Groups",
-  },
-  {
-    desktopSrc: "/images/hero/shyam-triple-room-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-triple-room-mobile.jpg",
-    alt: "Triple Family Room with double bed, single bed and marble accent wall at Shyam Beach Inn",
-    caption: "Triple Family AC Rooms (3-Bed)",
-    subcaption: "Double + Single Bed · Sofa Lounge & Kettle Tray",
   },
 ];
 
 export const GALLERY_HERO_SLIDES: GlassShatterSlide[] = [
   {
-    desktopSrc: "/images/hero/shyam-deluxe-king-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-deluxe-king-mobile.jpg",
-    alt: "Designer Deluxe King Room interior at Shyam Beach Inn Puri",
+    desktopSrc: "/images/rooms/shyam_beach_inn_gallery_hero.jpg",
+    mobileSrc: "/images/rooms/shyam_beach_inn_gallery_hero.jpg",
+    alt: "Twilight ocean-view terrace dining and coastal lounge at Shyam Beach Inn Puri",
     caption: "18 Verified Shyam Beach Inn Photos",
     subcaption: "Real Google Business Profile Property Tour",
-  },
-  {
-    desktopSrc: "/images/hero/shyam-balcony-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-balcony-mobile.jpg",
-    alt: "Night balcony seating and coastal lounge at Shyam Beach Inn Puri",
-    caption: "Evening Balconies & Indoor Lounges",
-    subcaption: "Glass-Railing Seating & Warm Cove Lighting",
-  },
-  {
-    desktopSrc: "/images/hero/shyam-tea-tray-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-tea-tray-mobile.jpg",
-    alt: "In-room complimentary electric kettle, Tata Tea Premium and packaged water bottles at Shyam Beach Inn",
-    caption: "Thoughtful In-Room Amenities",
-    subcaption: "Electric Kettle · Packaged Water · Rain Showers",
   },
 ];
 
 export const CONTACT_HERO_SLIDES: GlassShatterSlide[] = [
   {
-    desktopSrc: "/images/hero/shyam-facade-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-facade-mobile.jpg",
-    alt: "Shyam Beach Inn front entrance on New Marine Drive Road, Puri",
+    desktopSrc: "/images/contact/shyam_beach_inn_contact_hero.jpg",
+    mobileSrc: "/images/contact/shyam_beach_inn_contact_hero.jpg",
+    alt: "Golden sunrise over Puri Beach waves near Shyam Beach Inn, Odisha",
     caption: "Direct Reservations & Front Desk",
     subcaption: "Call or WhatsApp +91 82748 81279",
-  },
-  {
-    desktopSrc: "/images/hero/shyam-reception-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-reception-mobile.jpg",
-    alt: "Shyam Beach Inn modern marble reception lobby in Baliapanda, Puri",
-    caption: "Near Sagar Vihar · Baliapanda",
-    subcaption: "Plus Code: QRQ2+6F Sipasurubili, Odisha 752001",
-  },
-  {
-    desktopSrc: "/images/hero/shyam-sea-view-desktop.jpg",
-    mobileSrc: "/images/hero/shyam-sea-view-mobile.jpg",
-    alt: "Upper-floor Golden Beach and ocean panorama from Shyam Beach Inn Puri",
-    caption: "1–2 Min Walk to Golden Beach",
-    subcaption: "Dedicated Front Car & Bike Parking",
   },
 ];
