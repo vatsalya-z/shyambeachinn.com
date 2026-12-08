@@ -32,6 +32,10 @@ export function ContactForm() {
     whatsappUrl: string;
   } | null>(null);
 
+  const instantWhatsapp = getWhatsAppUrl(
+    `Hello Shyam Beach Inn Puri,\nName: ${name.trim() || "Guest"}\nPhone: ${phone.trim() || "Not shared"}\nRoom: ${roomType}\nCheck-in: ${checkIn || "Flexible"}\nCheck-out: ${checkOut || "Flexible"}\nGuests: ${guests}${message.trim() ? `\nMessage: ${message.trim()}` : ""}`
+  );
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
@@ -40,6 +44,7 @@ export function ContactForm() {
       return;
     }
     setSubmitting(true);
+    let redirectUrl = instantWhatsapp;
     try {
       const res = await fetch("/api/inquiry", {
         method: "POST",
@@ -55,26 +60,25 @@ export function ContactForm() {
         }),
       });
       const data = await res.json();
-      if (!res.ok || !data.ok) {
-        setError(data.error || "Unable to submit right now. Please WhatsApp or Call.");
-      } else {
+      if (res.ok && data.ok) {
         trackFormSubmit("contact_inquiry", roomType);
         trackGenerateLead("contact_form", roomType);
+        redirectUrl = data.whatsappUrl || instantWhatsapp;
         setResult({
           referenceId: data.referenceId,
-          whatsappUrl: data.whatsappUrl,
+          whatsappUrl: redirectUrl,
         });
+      } else {
+        trackContactClick("whatsapp", "contact_form_fallback");
       }
     } catch {
-      setError(`Network error. Please call ${HOTEL.phoneDisplay} or message on WhatsApp.`);
+      trackContactClick("whatsapp", "contact_form_fallback");
     } finally {
       setSubmitting(false);
     }
-  }
 
-  const instantWhatsapp = getWhatsAppUrl(
-    `Hello Shyam Beach Inn Puri,\nName: ${name || "Guest"}\nPhone: ${phone || "Not shared"}\nRoom: ${roomType}\nCheck-in: ${checkIn || "Flexible"}\nCheck-out: ${checkOut || "Flexible"}\nGuests: ${guests}${message ? `\nMessage: ${message}` : ""}`
-  );
+    window.location.assign(redirectUrl);
+  }
 
   return (
     <div className="rounded-2xl sm:rounded-3xl bg-white border border-[#E7E1D6] border-t-4 border-t-[#0F6D72] p-5 sm:p-8 shadow-sm">
