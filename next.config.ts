@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
     turbopackPluginRuntimeStrategy: "forceWorkerThreads",
   },
   images: {
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
   },
   async headers() {
