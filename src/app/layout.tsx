@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     google:
       process.env.NEXT_PUBLIC_GSC_VERIFICATION ||
       process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
-      undefined,
+      "QKX28rKXs-D2mz2obylYV_DsLfCelKJWQlfjDpaX0uw",
     other:
       process.env.NEXT_PUBLIC_BING_VERIFICATION ||
       process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
@@ -123,6 +123,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-NJRV6VC7";
 
   return (
     <html
@@ -134,6 +135,14 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-[#FAF8F4] text-[#12202E]"
       >
+        <Script
+          id="gtm-loader"
+          src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-datalayer" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}
+        </Script>
         {gaId ? (
           <>
             <Script
