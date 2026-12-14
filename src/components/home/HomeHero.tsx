@@ -262,7 +262,7 @@ export function HomeHero() {
           </a>
 
           <a
-            href={HOTEL.directionsUrl}
+            href={HOTEL.mapsPlaceUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col items-center justify-center gap-1.5 rounded-2xl bg-white border border-[#E7E1D6] py-3 px-1 text-[#0B2239] shadow-2xs active:scale-95 transition"

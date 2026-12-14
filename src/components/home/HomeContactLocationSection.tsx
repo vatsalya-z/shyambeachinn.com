@@ -145,7 +145,7 @@ export function HomeContactLocationSection() {
             <div className="relative w-full flex-1 min-h-[280px] sm:min-h-[380px] lg:min-h-full overflow-hidden">
               <iframe
                 title="Shyam Beach Inn Google Maps Location (19.7880892, 85.8012439)"
-                src="https://maps.google.com/maps?q=19.7880892,85.8012439&z=16&output=embed"
+                src={HOTEL.mapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="absolute inset-0 h-full w-full max-w-full border-0"
@@ -162,7 +162,7 @@ export function HomeContactLocationSection() {
                 </p>
               </div>
               <a
-                href={HOTEL.gmbUrl}
+                href={HOTEL.mapsPlaceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-9 sm:h-10 items-center gap-1.5 rounded-xl bg-[#FAF8F4] border border-[#E7E1D6] px-3 sm:px-4 text-[11px] sm:text-xs font-semibold text-[#0B2239] hover:border-[#0F6D72] hover:text-[#0F6D72] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6D72] transition shrink-0 touch-manipulation"

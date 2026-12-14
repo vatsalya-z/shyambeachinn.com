@@ -26,7 +26,7 @@ export function getHotelEntity(includeContext = true) {
     checkoutTime: "08:00:00",
     currenciesAccepted: "INR",
     paymentAccepted: "Cash, UPI, Credit Card, Debit Card",
-    hasMap: HOTEL.gmbUrl,
+    hasMap: HOTEL.mapsPlaceUrl,
     sameAs: [HOTEL.gmbUrl, HOTEL.mapsPlaceUrl],
     parentOrganization: { "@id": ORG_ID },
     areaServed: ["Puri", "Baliapanda", "Sipasurubili", "Odisha", "India"],

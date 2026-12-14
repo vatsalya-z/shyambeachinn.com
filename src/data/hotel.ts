@@ -58,9 +58,9 @@ export const HOTEL = {
   gmbUrl:
     "https://www.google.com/maps/place/Shyam+Beach+Inn,+C1,+New+Marine+Drive+Rd,+near+Sagar+Vihar,+Baliapanda+Housing+Board+Colony,+Sipasurubili,+Odisha+752001/data=!4m2!3m1!1s0x3a19c598e90207f1:0x9bb74bf8983a950a",
   mapsPlaceUrl:
-    "https://www.google.com/maps/place/Shyam+Beach+Inn/@19.7880892,85.8012439,17z/",
+    "https://www.google.com/maps/place/Shyam+Beach+Inn/@19.7880892,85.8012439,819m/data=!3m1!1e3!4m20!1m10!3m9!1s0x3a19c598e90207f1:0x9bb74bf8983a950a!2sShyam+Beach+Inn!5m2!4m1!1i2!8m2!3d19.7880892!4d85.8012439!16s%2Fg%2F11zxs2k40d!3m8!1s0x3a19c598e90207f1:0x9bb74bf8983a950a!5m2!4m1!1i2!8m2!3d19.7880892!4d85.8012439!16s%2Fg%2F11zxs2k40d?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
   mapsEmbedUrl:
-    "https://maps.google.com/maps?q=19.7880892,85.8012439&z=16&output=embed",
+    "https://maps.google.com/maps?q=Shyam+Beach+Inn,+New+Marine+Drive+Rd,+Puri,+Odisha&ll=19.7880892,85.8012439&cid=11220520527694828810&z=17&output=embed",
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=19.7880892,85.8012439",
   address: {
